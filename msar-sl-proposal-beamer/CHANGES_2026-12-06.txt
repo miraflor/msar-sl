@@ -1,0 +1,226 @@
+Changes of 6 December 2026: the deck redone from the proposal of 6 December 2026
+
+Look
+- Frame titles: light grey band (grey 93%) with dark blue text, instead of a dark blue band with white text.
+- Beyond the request, for the same reason (ink): the current part on the outline slides is a light grey band
+  (was dark blue), the other parts have no band (were pale blue); the bars of the work plan are lighter.
+- The footer now names the section of the proposal each slide comes from ("Proposal: Section 4.3").
+
+Title
+- "Multivariate Spatial Autoregressive Decomposition for Structure Learning" (was "Spatial Durbin Decomposition
+  for Causal Discovery").
+
+Parts: 1 Motivation, 2 The problem, 3 The model, 4 Plan, A Appendix (the derivations; backup). 46 slides.
+
+Removed (no longer in the proposal)
+- Range of spatial dependence (precision between sites, Omega_y).
+- Spatial Durbin model per variable; When is filtering alone enough?; Three cases.
+- The draft calculations of 2 December: Generating model with Gamma, Lemma 1 (spatial Durbin system),
+  What a learner reads (Definition 5), Propositions 1-3, Examples 1-2, the ring example, the joint-table
+  attempted proposition, Evidence in samples, Status and open questions.
+- Backup "what the thesis needs at minimum" in its old form (comparison methods, population level).
+- The guide "recalibrate / the local parts may be enough / keep the field parts too".
+
+New or rewritten, following the proposal
+- Inside one row: the linear Gaussian model (Section 1.1, Figure 1).
+- Causal structure learning: the target is the skeleton (Section 2).
+- Spatial dependence: the two quantities, the shift Delta-bar and the variance factor kappa (Section 1.2).
+- The rows repeat each other: kappa (Section 3.1); The covariance shifts: Delta-bar (Section 1.2), theta as in
+  the proposal.
+- Research gap: strategy 6 "undirected, from a precision matrix"; asked here "skeleton of a DAG, from PC and GES";
+  the gap question of Section 3.5.
+- Research questions: the wording of Section 1.4.
+- The generating model; Assumptions and target (Section 4.1, Assumptions 1 and 2, Definition 1).
+- The decomposition and the three tables (Section 4.2).
+- What the learner reads (1) and (2), and a summary (Section 4.3, Table 3; Appendix B.5).
+- An illustrative simulation: Table 4 of the proposal, with r_AC|B in M_Y.
+- Research design; Questions, methods, expected results (Table 5).
+- Derivations, and what the thesis needs at minimum (Section 5.2).
+- Simulation study: design (Table 6) and predictions (Section 5.3).
+- Empirical application, data and weights (Section 5.4): no covariates; one radius fixed in advance.
+- Expected contributions (Section 6.1); Work plan (Table 7, status on 5 December).
+- Appendix: the route and the named assumptions of the derivations; eight slides with the main steps of
+  Appendices A and B, in the proposal's notation.
+- Backup: the closest works (Section 3.4); limitations (Sections 1.7 and 6.2); software (Section 5.5).
+
+Kept
+- Data and target; Unit of observation (Table 1); Related work (the six strategies); Statement on AI assistance.
+
+Second pass, same day: the wording of the HTML presentation, and a check against common AI-writing patterns
+  Source of the wording: the HTML presentation (version 4 of 6 December 2026). Where a frame has a counterpart in it, the frame now uses its wording; this includes the requests made on the HTML (the decay line and the removed sentence on the unit of observation; the three lines on the equivalence class; RQ2 split into RQ2A and RQ2B) and the lines rephrased there against the tropes.fyi list.
+  Frames with no counterpart (the outline frames, the appendix and the backup frames) were checked against the same list (tropes.md): "we" in the outline, an arrow used as a word, counts announced before a list, quotation marks in a block title, and "first effect / second effect" labels.
+  Kept as in the HTML, although the list flags them: the frame titles that start with "What" ("What the learner reads (1)", "(2)" and "summary"); the title "Spatial dependence: two quantities"; the bold labels at the start of items (the counterpart of the orange labels of the HTML); technical contrasts such as "the CPDAG, not a single DAG" and "kappa, not the shift".
+  Not added: the question and the context, problem and proposal lines of the HTML title slide; the line "G is a CPDAG" of HTML slide 6.
+  Layout, so that every frame stays inside the page: smaller type for the list of "Data and target" and for the right column of "Spatial dependence: two quantities"; the application note of "Data and target" moved under the figure; the closing line of "Causal structure learning" moved under its right column; tighter spacing in four frames; each outline line kept to one line.
+  Every changed line (text only; formulas written out):
+  Outline:
+    - was: outline, Motivation: tables of sites, and the graph we want
+    - was: outline, The problem: what spatial dependence does to a learner
+    - was: outline, The model: the decomposition; what the learner reads
+    - was: outline, Plan: derivations, simulations, Philippine data
+      now: outline, Motivation: tables of sites, and the target graph
+      now: outline, The problem: correlated rows and a shifted covariance
+      now: outline, The model: each column split in two; what the learner reads
+      now: outline, Plan: derivations, simulations, real data; work plan
+  Data and target:
+    - was: • rows: n sites; columns: p measured quantities
+    - was: • W: who is a neighbour of whom; row i = weights of i's neighbours
+    - was: • question: which columns depend on which, once the others are held fixed?
+    - was: • wanted: a graph G over the columns
+      now: • every row: one site; every column: one quantity, recorded at every site
+      now: • the table: the sites stacked up; n rows, p columns, both of them large
+      now: • W: row i says how much each other site counts for site i
+      now: • target: a graph G over the columns, learned from the rows
+      now: • edge: two columns dependent even after accounting for the others
+    - was: (note) Application: about 1,600 Philippine towns; 72 columns of establishment counts (18 industry sections times 4 size classes).
+      now: (note) Application: about 1,600 Philippine towns; 72 columns of establishment counts (18 industry sections times 4 size classes).
+  Unit of observation: spatial site:
+    - was: frame title: Unit of observation: one site, five fields
+      now: frame title: Unit of observation: spatial site
+    - was: • something carries influence from site to site; what it is differs by field
+    - was: • the rows are not independent: that is where the difficulty starts
+      now: • connection: something carries influence from site to site; what it is differs by field
+      now: • decay: influence weakens with the distance it travels along the network
+      now: • caution: the rows are not independent
+  Causal structure learning:
+    - was: • independences identify G only up to its equivalence class: same skeleton, same unshielded colliders
+    - was: • the target in this thesis: the skeleton, the edges without directions
+    - was: • the table alone; both learners assume independent rows
+      now: • independencies identify an equivalence class of DAGs, not a unique G
+      now: • DAGs share the same skeleton and colliders with nonadjacent parents
+      now: • the target is the skeleton of G: its edges, without directions
+      now: • input: the table only; both learners assume independent rows
+    - was: PC: drop edge j–k when a test does not reject r_jk|S = 0 for some S
+      now: PC: removes edge j–k when a test does not reject r_jk|S = 0 for some S
+    - was: GES: add, then remove, edges while the BIC improves
+      now: GES: adds, then removes, edges while the BIC improves
+      now: Both read the table only through its sample covariance; anything that changes it reaches both.
+    - was: Both read the table only through its sample covariance to whatever changes it reaches both.
+  Spatial dependence: two quantities:
+    - was: frame title: Spatial dependence
+      now: frame title: Spatial dependence: two quantities
+    - was: • every site varies with every other
+    - was: • rows not independent: n sites neq n independent draws
+      now: • every value is a mix of all the shocks
+      now: • the rows are not independent: n such sites carry less information than n independent rows
+    - was: Two quantities reach the learner
+    - was: • the covariance shifts, Δ̄: a column acts on another column at a neighbouring site; the partial correlations of the table are no longer those of the graph
+    - was: • the rows repeat each other, κ = n/n_eff: the sample correlation of unrelated columns varies more than the test assumes
+      now: Through which quantities does spatial dependence reach the learner?
+      now: • the variance factor, κ = n/n_eff: neighbouring rows are correlated; a correlation varies κ times more than the test assumes, so unrelated columns are called related too often
+      now: • the shift of the covariance, Δ̄: a column at one site acts on another column at a neighbouring site; the path adds Δ̄ to the covariance, so the table's partial correlations are not the graph's
+    - was: A method can repair one and not the other, so the two are kept apart throughout.
+      now: A method can correct one quantity without correcting the other, so the proposal treats them separately, although both can occur at once.
+  The variance factor: κ:
+    - was: frame title: The rows repeat each other: κ
+      now: frame title: The variance factor: κ
+    - was: • neighbouring rows repeat each other, so r̂ spreads more than the test assumes
+      now: • neighbouring rows are correlated, so r̂ spreads more than the test assumes
+    - was: • the test keeps edges that should go
+    - was: • a corrected spread repairs this; it does not repair the shift Δ̄
+      now: • unrelated columns are called related too often
+      now: • correcting the variance of r̂ accounts for κ, not for the shift Δ̄
+  The shift of the covariance: Δ̄:
+    - was: frame title: The covariance shifts: Δ̄
+      now: frame title: The shift of the covariance: Δ̄
+    - was: • w_ih: how much site h counts for site i; θ: the spillover
+    - was: • the path runs between sites: no single row contains it
+    - was: • in the table, A and C stay dependent with B held fixed: exact tests still return A–C
+      now: • w_ih: how much site h counts for site i; θ: the strength of the spillover
+      now: • the path leaves site h and arrives in site i: no single row contains it
+      now: • A and C stay dependent given B: a false edge A–C; exact tests still return it, although it is in no site's own model
+  Related work: structure learning with dependent rows:
+    - was: & Strategy & What is done & Example works
+      now: & Strategy & Method & Example works
+  Research gap:
+    - was: The question: through which quantities does spatial dependence reach the decisions of PC and GES, and how much does removing it, with the effects between columns estimated, bring the learned graph closer to the graph inside a site?
+      now: Not settled: through which quantities does spatial dependence reach the decisions of PC and GES, and how much does removing it, with the effects between columns estimated, bring the learned graph closer to the graph inside a site? The question concerns PC and GES only.
+  Research questions:
+    - was: to by derivation; tables Y and L
+    - was: RQ2: In simulations with a known graph, how much closer to the true graph is the graph learned from the local parts than the graph learned from the original columns, as spatial dependence grows? Does adding the field parts as columns change the graph among the local parts?
+    - was: to by simulation; tables Y, L and [L, F]
+      now: by derivation; tables Y and L
+      now: RQ2A: In simulations with a known graph, how much closer to the true graph is the graph learned from the local parts than the graph learned from the original columns, as spatial dependence grows?
+      now: by simulation; tables Y and L
+      now: RQ2B: Does adding the field parts as columns change the graph among the local parts?
+      now: by simulation; table [L, F]
+    - was: to one application to Philippine establishment counts; no causal claim
+      now: by one application, to Philippine establishment counts; no causal claim
+      now: (note) Showing where the method does not help, and under which conditions, also answers the questions.
+  The decomposition and the three tables:
+    - was: • the model makes the split; the split is not evidence of two causes
+      now: • the split follows from the model; it does not show that two separate causes exist
+    - was: • identification of Λ assumed; columns centred before the fit
+      now: • identification of Λ assumed (Yang and Lee 2017 give conditions); columns centred before the fit
+  What the learner reads: summary:
+    - was: • single tests and single score changes; the whole graph needs one more step: PC removes an edge as soon as one test accepts, GES takes the best move available
+      now: • the table covers single tests and single score changes; PC removes an edge as soon as one test accepts, and GES takes the best move available, so the whole graph needs one more step
+  An illustrative simulation:
+    - was: • (b), (c): Δ̄ makes r_AC|B non-zero: false edge A–C; (a): it stays zero, and Y loses through correlated rows (the test rejects in 48.9% of data sets, not 5%)
+      now: • (b), (c): the shift makes r_AC|B non-zero, so Y shows a false edge A–C; (a): r_AC|B stays zero, but the rows of Y are correlated, so the test rejects in 48.9% of data sets, not 5%
+  Research design: derivations, simulations, real data:
+    - was: • real data: the method on one real table; the true graph is unknown
+      now: • real data: the method on one real table, establishment counts by town; the relations that pass every check are reported; the true graph is unknown, so no causal claim is made
+  Questions, methods, expected results:
+    - was: RQ2, second part [L, F] & Does adding the field parts as columns change the graph among the local parts? & The same simulation; exact and estimated filters. & Hypothesis: with exact filters, the block of local parts of [L, F] at the benchmark; with estimated filters, closer than Y.
+      now: RQ2, second part [L, F] & Does adding the field parts as columns change the graph among the local parts? & The same simulation; exact and estimated filters. & Hypothesis: with exact filters, the local block of [L, F] at the benchmark; with estimated filters, closer than Y.
+    - was: RQ3 a real table & Which relations appear, and which remain when the settings change? & Five graphs on one real table. Four checks. & The relations that pass every check, how often each appears, and the cost of running it. No causal claim.
+      now: RQ3 a real table & Which relations appear, and which remain when the settings change? & Five graphs on one real table; checks: band radius, PC against GES, learner settings, aggregation. & The relations that pass every check, and how often each appears; the cost of running the method. No causal claim.
+  Derivations and the minimum for the thesis:
+    - was: frame title: Derivations, and what the thesis needs at minimum
+      now: frame title: Derivations and the minimum for the thesis
+    - was: block title: At minimum
+      now: block title: The minimum for the thesis
+  Simulation study: design:
+    - was: • no three-column graphs: for a skeleton, chain and fork imply the same independences
+      now: • no three-column graphs: for a skeleton, the chain and the fork imply the same independences
+  Empirical data: establishment counts by town:
+    - was: • rows: towns, about 1,600, taken from the matched records
+      now: • rows: towns, about 1,600 of them, counted from the matched records
+    - was: • why here: an archipelago, where towns close on a map may be far apart by road and ferry, or not connected at all
+      now: • setting: an archipelago, where towns close on a map may be far apart by road and ferry, or not connected at all
+    - was: (note) No true graph is known for these columns. Nothing in this workstream validates the method.
+      now: (note) No true graph is known for these columns, so the application does not validate the method.
+  Empirical spatial weights: road-and-ferry distance:
+    - was: • W follows the network that carries influence, here roads and ferries; regions that share a border count for nothing unless the network joins them
+    - was: • d_ih: shortest route on the road-and-ferry network, in kilometres (net-distance-ph); a ferry kilometre counts as a road kilometre; no route, no weight
+    - was: • each row is a share, not a count: a spillover means the same for a town with two neighbours and for one with twenty
+      now: • W follows the network that carries influence, here roads and ferries; regions that share a border get no weight unless the network joins them
+      now: • d_ih: shortest route on the road-and-ferry network, in kilometres (net-distance-ph); a ferry kilometre counts as a road kilometre; a pair with no route gets no weight
+      now: • each row that is not empty adds to one, so each weight is a share of its row: a spillover means the same for a town with two neighbours and for one with twenty
+  Expected contributions:
+    - was: • an open implementation, sfsl, and a reproducible application to a fragmented geography
+      now: • an open implementation, sfsl, and a reproducible application to an archipelago
+    - was: The application can show: that the method runs on an archipelago, how much spatial dependence the split removes, and which dependencies survive every check.
+    - was: It cannot show: that the learned graph is the true one; supplier and buyer links stay a hypothesis.
+      now: The application can show: that the method runs on an archipelago, how much spatial dependence the split removes, and which dependencies survive every check at their own resolution.
+      now: The application cannot show: that the learned graph is the true one, since the truth is unknown; reading its edges as supplier and buyer links stays a hypothesis.
+  B: partial correlations:
+    - was: block title: ``Not zero in general''
+      now: block title: Not zero in general: the argument
+  Backup: the closest works:
+    - was: • three works are closest: Flaxman et al. (2015), strategy 2; Li et al. (2024), strategy 3; Hermes et al. (2025), strategy 6
+      now: • the closest works: Flaxman et al. (2015), strategy 2; Li et al. (2024), strategy 3; Hermes et al. (2025), strategy 6
+
+  B: Fisher's z-test, used by PC; B: the BIC, used by GES:
+    - was: First effect, the shift / Second effect, correlated rows
+      now: The shift / Correlated rows (the labels only; the formulas are unchanged)
+  Checked: pdfLaTeX, twice, without errors; 46 pages; every changed frame looked at as an image. The four overfull boxes reported by LaTeX (under 5 pt each) are the same as before the change and are not visible.
+
+Third pass, same day: American spelling; derivations and simulations as just started
+Follows the proposal of 6 December 2026, version 4 (sdd_thesis_proposal_6_v4), where the results for RQ1 and RQ2 are preliminary and in the appendix.
+  - American spelling in the whole deck (analyze, center, centered, colors, defense, gray, kilometer, modeling, neighbor).
+  - The four slides with results are marked as preliminary, and their footers point to the new places in the proposal:
+      was: What the learner reads (1): the shift Delta-bar          now: Preliminary results for RQ1 (1): the shift Delta-bar (Appendices A and C)
+      was: What the learner reads (2): the variance factor kappa    now: Preliminary results for RQ1 (2): the variance factor kappa (Appendices A and C)
+      was: What the learner reads: summary                          now: Preliminary results for RQ1: summary (Appendix A, Table 6; Appendix C.5)
+      was: An illustrative simulation                               now: Preliminary results for RQ2: an illustrative simulation (Appendix D, Table 7)
+  - Research design: the derivations box reads "just started" (was "written").
+  - Questions, methods, expected results: RQ1 "Derived:" becomes "Preliminary:"; the method cites Appendices B and C; footer Table 3 (was Table 5).
+  - Derivations and the minimum for the thesis: "written: Appendices A and B ...; each formula checked against exact covariance matrices" becomes "just started: Appendices B and C ...; preliminary results, every step still to be checked; a first numerical check against exact covariance matrices"; "essential: Appendices B and C".
+  - Simulation study, design: footer Table 4 (was Table 6).
+  - Work plan: the derivations bar is "started" (was "written", drawn as done); the note reads "done: data assembly; started: the derivations and the simulations, with preliminary results in Appendices A to D"; footer Table 5 (was Table 7).
+  - Outline: part 3 "each column split in two; preliminary results"; the appendix "preliminary derivations, step by step; backup".
+  - Appendix of the deck: the proposal's old Appendices A and B are now B and C. Titles "A: ..." and "B: ..." become "Appendix B: ..." and "Appendix C: ..."; the route slide is "Preliminary derivations: route and assumptions", with the section numbers B.2 to B.7 and C.1 to C.4; the footers follow. Backup, software: the checks of Appendices B and C, and the illustrative simulation (Appendix D).
+  - Not changed: sfsl, still the name of the package on three slides; the proposal's two wording sweeps of this evening.
+  Checked: pdfLaTeX, twice, without errors; 46 pages; the same four overfull boxes as before (under 5 pt each, not visible); every changed slide looked at as an image.

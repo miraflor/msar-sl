@@ -1,0 +1,40 @@
+Changes of 7 December 2026, version 2: corrections from the merged review of the same day (msar_sl_merged_review.md)
+
+Follows the proposal of 7 December 2026, version 2 (msar_sl_thesis_proposal_2026-12-07_v2), and the HTML presentation of the same version. Slide numbers are those of the compiled PDF. The reasons for each change are in the change log of the proposal.
+Result: 46 slides, as before, in the same order. Three of the four overfull boxes of version 1 remain (one of 1.4 pt in height on slide 30, two in width under 5 pt); the fourth was on slide 27, which is rewritten; there is no new one. Every changed slide was examined as an image.
+Decisions of the author: the joint table stays; 36 columns of counts are the plan, the 18 sections the fallback, the 72 columns an extension; the logarithm of population is a column.
+
+The two quantities
+- Slide 8: the partial correlations of the table "can differ from the graph's" (was "are, in general, not the graph's"); "the variance of a correlation is kappa times what the test assumes; when kappa > 1, unrelated columns are called related too often"; "every value is a mix of the shocks of the sites connected to it" (was "of all the shocks").
+- Slide 9: "Var(r-hat) is kappa/n, not the 1/n of the test"; "here kappa > 1: unrelated columns called related too often".
+- Slide 10: "The shocks of every site follow A -> B -> C; A at the neighbors also acts on C".
+
+The model
+- Slide 15: lambda_aj is "the coefficient of column a at the neighboring sites, W y_a, in the equation of column j". Caption of the drawing: black is "the graph that the shocks follow inside each site"; orange is "through W and Lambda, the columns at the neighboring site h enter the columns at site i".
+- Slide 16, Definition 1: "the graph G that the shocks of the columns follow inside one site".
+- Slide 17: with the exact filter, "L = E* by the definition of the model".
+
+Preliminary results
+- Slide 18: a zero partial correlation "can be non-zero in M_Y; with Lambda = rho I it stays zero, because M_Y is then a multiple of Sigma_G"; the statements with probability tending to one hold "where it is non-zero and stays away from zero as n grows".
+- Slide 19: "the first probability exceeds alpha when kappa > 1"; "kappa multiplies its variance" (was "widens its spread").
+- Slide 20: new first note, "'tending to one' holds for Y where the shifted partial correlation stays away from zero as n grows"; "as soon as one test does not reject" (was "accepts"). The notes are set one size smaller, so that the slide still fits.
+- Slide 21: in case (a), "M_Y is a multiple of Sigma_G, so r_AC|B stays zero"; for [L,F], more sets to condition on "can also remove a true edge (not here: both edges are strong)". The notes are set one size smaller.
+
+The plan
+- Slide 23: "the associations that remain when the band radius changes are reported".
+- Slide 24, the table: RQ1, "neither is in L, by definition"; RQ2A, "the exact filter on L as the reference" and "No gain is assumed. Reported: the paired differences between Y and L, and between L and the reference"; RQ2B, "the local block of [L,F] against L, on the same data sets" and "No prediction: more columns to hold fixed can remove a false edge or a true edge. Reported: false and missed edges separately"; RQ3, "one check, the band radius; PC and GES compared" and "The associations that remain at all three radii, and which learner finds each". The lines of the table are a little closer, so that it still fits.
+- Slide 25: the runs on L with the exact filter "are reported as the reference for the cost of estimating Lambda" (was "check the code and are not reported as a result").
+- Slide 26: edge weights and noise variances, and the size and sign of the entries between columns, are "stated with the levels"; the exact filter is the "reference on L; also [L,F]"; the measure is the "structural Hamming distance; false and missed edges apart; paired differences" (the relative reduction is removed).
+- Slide 27, new content under a new title, "Simulation study: questions and rule, fixed before the first run": the four questions of Section 5.3 of the proposal in place of the table of predictions, with the reference, the rule of comparison, the count of data sets and the treatment of failed runs.
+- Slide 28: 37 columns; "the single entries of Lambda-hat are not interpreted"; 74 nodes in [L,F]; "one check, the band radius: the model is fitted again with a shorter and a longer radius, and the graphs from L and [L,F] are learned again; PC and GES are compared side by side"; the drawing and the list of what is reported follow.
+- Slide 29: "18 industry sections x 2 size classes = 36 ...; classes: fewer than 200 workers, 200 or more"; "a 37th column: the logarithm of population, because town size acts on every column"; p = 37; a note for the fallback and the extension. The item "no covariates; the columns are centered before the fit" is removed from this slide to make room; slides 15 and 17 say the same. Slide 3: the note on the application follows.
+- Slide 31: contribution 1 ends at "the shift and the variance factor"; contribution 2 has "its questions and its rule of comparison" and "of where it does not"; "which associations remain when the radius changes".
+- Slide 32: "fix the rules of the study"; the risks name the 37 columns, the 18 sections and the 74-node joint table.
+
+The appendix of the deck
+- Slide 40: "it can be non-zero"; the block is now "Non-zero in one example, zero in another" (the ring example, and Lambda = rho I). The argument with real analytic functions is removed.
+- Slides 41 and 42: the condition "and it stays away from zero as n grows". Slide 42: "a normal approximation"; the remark is shorter.
+- Slide 43: "does not reject independence"; the clause on almost all parameter values is removed.
+- Slides 44 and 45: 1,369 entries for the 37 columns; "the radius check"; town size and the logarithm of population; aggregation of sites and of columns. "and the joint table does not repair it ..." is removed.
+
+Not changed, because each needs a decision from the author: the level of PC (0.05 on slide 26; 0.01 in the proposal for the application); "defense" on slide 32.

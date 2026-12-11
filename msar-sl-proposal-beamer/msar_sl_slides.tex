@@ -1,0 +1,1429 @@
+% Multivariate Spatial Autoregressive Filtering for Structure Learning -- thesis proposal slides.
+% The look follows the earlier Beamer deck of this thesis, with a light gray header to save ink.
+% The content follows the thesis proposal of 11 December 2026, version 3: the parts follow its sections, and the footer of each
+% slide names the section it comes from.
+% Compile with pdfLaTeX, twice:  pdflatex msar_sl_slides.tex ; pdflatex msar_sl_slides.tex
+\documentclass[11pt,aspectratio=169]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ================= colors, as in the earlier deck =================
+\definecolor{scldeep}{HTML}{0D2342}
+\definecolor{scldark}{HTML}{173A63}
+\definecolor{sclnavy}{HTML}{27537C}
+\definecolor{sclmid}{HTML}{3E669B}
+\definecolor{sclpale}{HTML}{A4C0E5}
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{localc}{HTML}{3E669B}   % local parts
+\definecolor{fieldc}{HTML}{C05621}   % field parts, spatial terms
+\definecolor{badc}{HTML}{C53030}
+\definecolor{soft}{HTML}{EDF2F9}
+\definecolor{donec}{HTML}{496832}
+\definecolor{headbg}{gray}{0.93}     % light gray header, to save ink
+
+\setbeamercolor{title}{fg=scldark}
+\setbeamercolor{structure}{fg=sclnavy}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{block title}{bg=sclpale!45,fg=scldeep}
+\setbeamercolor{block body}{bg=soft}
+\setbeamerfont{block title}{series=\bfseries,size=\small}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \hspace*{-\beamer@leftmargin}%
+  \makebox[0pt][l]{\setlength{\fboxsep}{0pt}%
+   \colorbox{headbg}{%
+     \begin{minipage}[c][8mm][c]{\paperwidth}%
+       \hspace*{\beamer@leftmargin}\usebeamerfont{frametitle}{\color{scldeep}\insertframetitle}%
+     \end{minipage}}}%
+  \par\vspace{2mm}%
+}
+\makeatother
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---- where each slide comes from in the proposal: shown in the footer ----
+\newcommand{\srctext}{}
+\newcommand{\src}[1]{\gdef\srctext{#1}}
+
+% ---- five parts and an appendix, after the sections of the proposal: a strip in the footer, and an outline at the start of each part ----
+\newcounter{secnum}\setcounter{secnum}{0}
+\newcommand{\navitem}[2]{\ifnum\value{secnum}=#1\relax{\color{scldark}$\bullet$\,\textbf{#2}}\else{\color{black!30}#2}\fi}
+\newcommand{\navstrip}{\tiny\navitem{1}{Background}\hspace{2.5mm}\navitem{2}{Problem statement}\hspace{2.5mm}\navitem{3}{The model}\hspace{2.5mm}\navitem{4}{Methodology}\hspace{2.5mm}\navitem{5}{Contributions}\hspace{2.5mm}\navitem{6}{Appendix}}
+\newcommand{\outrow}[4]{\begin{tabular}{@{}>{\small\bfseries\raggedright\arraybackslash}p{50mm}@{\hspace{2mm}}>{\footnotesize\raggedright\arraybackslash}p{54mm}@{\hspace{2mm}}>{\scriptsize\raggedleft\arraybackslash}p{25mm}@{}}#1\enspace #2 & #3 & #4\end{tabular}}
+\newcommand{\outitem}[5]{%
+  \ifnum\value{secnum}=#1\relax
+    {\setlength{\fboxsep}{2.2pt}\colorbox{headbg}{\parbox{0.97\textwidth}{\color{scldeep}\outrow{#2}{#3}{#4}{#5}}}}%
+  \else
+    {\setlength{\fboxsep}{2.2pt}\colorbox{white}{\parbox{0.97\textwidth}{\color{black!45}\outrow{#2}{#3}{#4}{#5}}}}%
+  \fi\par\vspace{0.4mm}}
+\newcommand{\outlineframe}{%
+\begin{frame}{Outline}
+\src{}
+\centering
+\parbox{0.97\textwidth}{\hspace{52mm}{\scriptsize\color{black!55}what the part holds}\hfill{\scriptsize\color{black!55}in the proposal}}\par\vspace{0.5mm}
+\outitem{1}{1}{Background}{tables of sites; the target graph; how PC and GES read a table}{Sections 1.1, 2}
+\outitem{2}{2}{Problem statement}{the problem; earlier work; research questions, objectives and scope}{Sections 1.2, 1.4~to~1.7, 3}
+\outitem{3}{3}{The model and the filter}{the generating model; the decomposition and the input tables}{Sections 1.3, 4}
+\outitem{4}{4}{Methodology}{derivations, simulations, the application; preliminary results}{Section 5; Appendices A, D}
+\outitem{5}{5}{Contributions and work plan}{contributions, limitations, work done and work plan}{Section 6}
+\outitem{6}{A}{Appendix}{step-by-step derivations; backup slides}{Appendices A to C}
+\end{frame}}
+\newcommand{\startpart}[2]{\setcounter{secnum}{#1}\section{#2}\outlineframe}
+\newcommand{\rql}[1]{\textbf{\color{fieldc}#1}}
+
+% ---- logos ----
+\newcommand{\logobox}[3]{%
+  \IfFileExists{#1.pdf}{\includegraphics[height=#2]{#1.pdf}}{%
+  \IfFileExists{#1.png}{\includegraphics[height=#2]{#1.png}}{#3}}}
+\newcommand{\sclmark}{\logobox{logos/scl}{4.2mm}{{\color{scldark}\scriptsize\textbf{SCL}}}}
+\setbeamertemplate{footline}{\hspace{4mm}\raisebox{-1.2mm}{\sclmark}\hspace{3mm}\navstrip\hfill{\color{black!45}\tiny\ifx\srctext\empty\else Proposal: \srctext\hspace{4mm}\fi}{\color{black!40}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2.5mm}}
+
+% ---- notation, as in the proposal ----
+\newcommand{\G}{\mathcal G}
+\newcommand{\SigG}{\Sigma_{\mathcal G}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\LF}{[\,L,F\,]}
+\newcommand{\loc}[1]{{\color{localc}#1}}
+\newcommand{\fld}[1]{{\color{fieldc}#1}}
+\newcommand{\smallnote}[1]{{\par\smallskip\scriptsize\color{black!55}#1\par}}
+
+\tikzset{
+  nd/.style={circle,draw=ink,thick,minimum size=7mm,inner sep=0pt,font=\small},
+  nds/.style={circle,draw=ink,thick,minimum size=5.5mm,inner sep=0pt,font=\scriptsize},
+  ndl/.style={nd,draw=localc,fill=localc!10},
+  ndf/.style={nd,draw=fieldc,fill=fieldc!10},
+  ar/.style={-{Stealth[length=2.2mm]},thick,draw=ink},
+  ed/.style={thick,draw=ink},
+  box/.style={draw=sclmid!55,rounded corners=3pt,fill=sclpale!22,align=center,inner sep=4pt,font=\small},
+  flow/.style={-{Stealth[length=2.6mm]},very thick,draw=sclnavy!65},
+}
+
+% one row of the work plan: row number, task, start, end, style, status
+\newcommand{\ganttrow}[6]{%
+  \node[font=\scriptsize,anchor=east] at (-0.1,-#1+0.5) {#2};
+  \path[#5] (#3,-#1+0.15) rectangle (#4,-#1+0.85);
+  \node[font=\scriptsize,text=black!65,anchor=west] at (5.05,-#1+0.5) {#6};}
+
+\title{Multivariate Spatial Autoregressive Filtering for Structure Learning}
+\subtitle{Thesis proposal}
+\author{James Matthew Miraflor}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+\vspace{8mm}
+\centering
+{\usebeamerfont{title}\usebeamercolor[fg]{title}\LARGE\bfseries Multivariate Spatial Autoregressive\\[1mm] Filtering for Structure Learning\par}
+\vspace{3mm}
+{\color{sclnavy}\large Thesis proposal\par}
+\vspace{6mm}
+James Matthew Miraflor\\[1mm]
+{\small MS Computer Science\\ Scientific Computing Laboratory, Department of Computer Science\\ College of Engineering, University of the Philippines Diliman\\[1mm] Adviser: Prof.\ Adrian Roy L.\ Valdez\par}
+\vfill
+\logobox{logos/upd}{15mm}{{\color{gray}\footnotesize UP}}\hspace{11mm}
+\logobox{logos/dcs}{15mm}{{\color{gray}\footnotesize Department of Computer Science}}\hspace{11mm}
+\logobox{logos/scl}{14mm}{{\color{gray}\footnotesize Scientific Computing Laboratory}}
+\vspace{3mm}
+\end{frame}
+
+% =====================================================================
+\startpart{1}{Background}
+
+\begin{frame}{From a table to a graph}
+\src{Section 1.1, Figure 1}
+\centering
+\begin{tikzpicture}[scale=0.95,transform shape]
+  \node[font=\scriptsize\bfseries,color=black!55] at (0.75,0.45) {TABLE GIVEN};
+  \foreach \r in {0,...,5} \foreach \c in {0,...,3}
+    \fill[black!35] (\c*0.42,-\r*0.27) rectangle ++(0.36,-0.2);
+  \node[font=\small] at (2.05,-0.75) {$Y$};
+  \node[font=\scriptsize,color=black!55] at (0.75,-1.85) {$n$ sites $\times$ $p$ columns};
+  \node[box,minimum width=32mm,minimum height=11mm] (L) at (5.0,-0.75) {\textbf{structure learner}\\[-1pt]{\scriptsize PC or GES}};
+  \node[draw=fieldc,text=fieldc,rounded corners=6pt,font=\scriptsize\bfseries,inner sep=2.5pt] at (5.0,-1.75) {ASSUMES I.I.D.\ ROWS};
+  \draw[flow] (2.4,-0.75)--(L.west);
+  \node[font=\scriptsize\bfseries,color=black!55] at (8.9,0.45) {GRAPH RETURNED};
+  \node[nds] (a) at (8.1,-0.75) {$A$}; \node[nds] (b) at (8.9,-0.75) {$B$}; \node[nds] (c) at (9.7,-0.75) {$C$};
+  \draw[ed] (a)--(b); \draw[ed] (b)--(c);
+  \draw[flow] (L.east)--(7.7,-0.75);
+  \node[font=\scriptsize,color=black!55] at (8.9,-1.35) {edges, without directions};
+\end{tikzpicture}\par\medskip
+\raggedright
+\begin{columns}[T]
+\column{0.48\textwidth}
+\small
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{given:} only the table; $n$ sites in rows, $p$ measured quantities in columns
+\item \textbf{returned:} a graph over the columns; for the chain $A\to B\to C$ the learner keeps $A-B$ and $B-C$, removes $A-C$, and gives the edges without directions, because the same data fit $A\to B\to C$, $C\to B\to A$ and $A\leftarrow B\to C$
+\end{itemize}
+\column{0.48\textwidth}
+\small
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{assumed:} the rows are independent and identically distributed (i.i.d.)
+\end{itemize}\smallskip
+\begin{block}{The question}
+What if the rows are not i.i.d.? In space they are not: neighboring sites influence each other. The problem statement explores this case.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Data and target}
+\src{Section 1.1}
+\begin{columns}[c]
+\column{0.53\textwidth}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{4pt}
+\[Y=[\,y_1,\dots,y_p\,]\in\mathbb R^{n\times p},\quad W\in\mathbb R^{n\times n}\]
+\small
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item every row: one site; every column: one quantity, recorded at every site
+\item the table: the sites stacked up; $n$ rows, $p$ columns
+\item $W$: the spatial weights matrix; row $i$ says how much each other site counts for site $i$
+\item target: a graph $\G$ over the columns, learned from the rows
+\item edge: two columns dependent even after accounting for the others
+\end{itemize}
+\column{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85,transform shape]
+  \foreach \r in {0,...,6} \foreach \c in {0,...,3}
+    \fill[sclpale!60] (\c*0.42,-\r*0.27) rectangle ++(0.36,-0.2);
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (-0.1,0.02)--(-0.1,-1.85) node[midway,left=3pt,font=\scriptsize]{$n$ sites};
+  \draw[decorate,decoration={brace,amplitude=3pt}] (0,0.12)--(1.62,0.12) node[midway,above=3pt,font=\scriptsize]{$p$ columns};
+  \node[box,minimum height=9mm] (L) at (3.0,-0.9) {structure\\ learner};
+  \draw[flow] (1.75,-0.9)--(L.west);
+  \node[nds] (a) at (4.75,-0.25) {$A$}; \node[nds] (b) at (4.75,-0.95) {$B$}; \node[nds] (c) at (4.75,-1.65) {$C$};
+  \node[nds] (d) at (5.45,-0.6) {$D$};
+  \draw[ed] (a)--(b); \draw[ed] (b)--(c); \draw[ed] (d)--(b);
+  \draw[flow] (L.east)--(4.35,-0.9);
+\end{tikzpicture}
+\smallnote{Application: about 1,600 Philippine towns; 36 columns of establishment counts (18 industry sections $\times$ 2 size classes) and the logarithm of population.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Unit of observation: spatial site}
+\src{Section 1.1, Table 1}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the unit: one site, a place where every column is measured
+\item connection: something carries influence from site to site; what it is differs by field
+\item decay: influence weakens with the distance it travels along the network
+\item caution: the rows are not independent
+\end{itemize}\medskip
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Field & One row is & One column is & Network that carries influence\\
+\midrule
+Ecology & a forest plot & a count for one species & wildlife corridors\\
+Microbiome & a sampling point in a sewer & an abundance for one taxon & sewer pipes\\
+Physiology & a region of tissue & a concentration of one molecule & blood vessels\\
+Hydrology & a station on a river & a concentration of one pollutant & the river\\
+Economy & a municipality & a count for one industry & roads and ferries\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Inside one row: the linear Gaussian model}
+\src{Section 1.1, equations (1) and (2)}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\small
+Chain $A\to B\to C$ at site $i$: each column as an equation, and \fld{as a distribution given its parents}:
+\[\begin{array}{ccc}
+A_i=\varepsilon_{iA} & B_i=\beta_{BA}A_i+\varepsilon_{iB} & C_i=\beta_{CB}B_i+\varepsilon_{iC}\\[3pt]
+\fld{P(A_i)=\mathcal N(A_i;\,0,\sigma_A^2)} & \fld{P(B_i\mid A_i)=\mathcal N(B_i;\,\beta_{BA}A_i,\sigma_B^2)} & \fld{P(C_i\mid B_i)=\mathcal N(C_i;\,\beta_{CB}B_i,\sigma_C^2)}
+\end{array}\]
+\[\fld{P(A_i,B_i,C_i)=P(A_i)\,P(B_i\mid A_i)\,P(C_i\mid B_i)}\]
+In general, column $j$ at site $i$, and \fld{the density of the row, the product of the distributions}:
+\[\begin{aligned}
+y_{ij}&=\textstyle\sum_{k\in\pa(j)}\beta_{jk}\,y_{ik}+\varepsilon_{ij},\qquad \varepsilon_{ij}\sim\mathcal N(0,\sigma_j^2)\\
+\fld{P(y_{i1},\dots,y_{ip})}&\fld{{}=\textstyle\prod_{j=1}^{p}P\bigl(y_{ij}\mid y_{i,\pa(j)}\bigr)=\prod_{j=1}^{p}\mathcal N\bigl(y_{ij};\,\sum_{k\in\pa(j)}\beta_{jk}\,y_{ik},\ \sigma_j^2\bigr)}
+\end{aligned}\]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $A$ is not in the equation of $C$: no arrow $A\to C$; with $B$ held fixed, $A$ and $C$ are uncorrelated, so the learner removes $A-C$
+\item noise independent across sites: rows are independent draws
+\end{itemize}
+\smallnote{$\mathcal N(x;\mu,\sigma^2)$: the normal density with mean $\mu$ and variance $\sigma^2$, at $x$. $\pa(j)$: the parents of column $j$.}
+\end{frame}
+
+\begin{frame}{The target: a DAG and its equivalence class}
+\src{Section 2.1}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\footnotesize
+A directed acyclic graph (DAG) $\G$, one node per column, describes a row when the density factorizes over parents, $P(y_1,\dots,y_p)=\prod_{j}P\bigl(y_j\mid y_{\pa(j)}\bigr)$ (equation 4).
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Markov property:} d-separation by a set $S$ implies independence given $y_S$; \textbf{faithfulness} is the converse, fragile in finite samples when coefficients nearly cancel (Uhler et al.\ 2013)
+\item two DAGs give the same independencies exactly when they share the skeleton and the unshielded colliders (Verma and Pearl 1990); the class is drawn as one \textbf{CPDAG}: an arrow where all its DAGs agree, a line where they differ
+\item from observational data, a learner recovers at most the CPDAG (acyclic graph, faithful distribution, no hidden variable that causes two columns)
+\end{itemize}
+\column{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8,transform shape]
+  \node[font=\scriptsize\bfseries,color=black!55] at (1,0.6) {one equivalence class};
+  \node[nds] (a1) at (0,0) {$A$}; \node[nds] (b1) at (1,0) {$B$}; \node[nds] (c1) at (2,0) {$C$};
+  \draw[ar] (a1)--(b1); \draw[ar] (b1)--(c1);
+  \node[nds] (a2) at (0,-0.8) {$A$}; \node[nds] (b2) at (1,-0.8) {$B$}; \node[nds] (c2) at (2,-0.8) {$C$};
+  \draw[ar] (c2)--(b2); \draw[ar] (b2)--(a2);
+  \node[nds] (a3) at (0,-1.6) {$A$}; \node[nds] (b3) at (1,-1.6) {$B$}; \node[nds] (c3) at (2,-1.6) {$C$};
+  \draw[ar] (b3)--(a3); \draw[ar] (b3)--(c3);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (2.45,0.25)--(2.45,-1.85);
+  \draw[flow] (2.7,-0.8)--(3.3,-0.8);
+  \node[font=\scriptsize\bfseries,color=black!55] at (4.5,-0.2) {CPDAG};
+  \node[nds] (a4) at (3.7,-0.8) {$A$}; \node[nds] (b4) at (4.5,-0.8) {$B$}; \node[nds] (c4) at (5.3,-0.8) {$C$};
+  \draw[ed] (a4)--(b4); \draw[ed] (b4)--(c4);
+  \node[font=\scriptsize\bfseries,color=black!55] at (2.65,-2.35) {a collider is alone in its class};
+  \node[nds] (a5) at (0,-2.95) {$A$}; \node[nds] (b5) at (1,-2.95) {$B$}; \node[nds] (c5) at (2,-2.95) {$C$};
+  \draw[ar] (a5)--(b5); \draw[ar] (c5)--(b5);
+  \draw[flow] (2.7,-2.95)--(3.3,-2.95);
+  \node[nds] (a6) at (3.7,-2.95) {$A$}; \node[nds] (b6) at (4.5,-2.95) {$B$}; \node[nds] (c6) at (5.3,-2.95) {$C$};
+  \draw[ar] (a6)--(b6); \draw[ar] (c6)--(b6);
+\end{tikzpicture}\par\medskip
+\raggedright
+\begin{block}{The target of this thesis}
+\footnotesize The skeleton of $\G$: its edges without directions. Directions are not studied (Section 1.7).
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Partial correlations and the precision matrix}
+\src{Section 2.2}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\footnotesize
+Inside one row, a linear structural equation model; $B_{jk}\neq0$ exactly when $k\to j$ is an edge of $\G$ (equations 5 and 6):
+\[x=Bx+e,\qquad e\sim\mathcal N(0,D),\quad D\ \text{diagonal}\]
+\[\SigG=(I-B)^{-1}D\,(I-B)^{-\top}\]
+For Gaussian variables, a conditional independence is a zero partial correlation (equation 7):
+\[r_{jk\mid S}=\frac{-K_{jk}}{\sqrt{K_{jj}K_{kk}}},\qquad K=\bigl(\Sigma_{\{j,k\}\cup S}\bigr)^{-1}\]
+\[y_j\perp y_k\mid y_S\iff r_{jk\mid S}=0\]
+\column{0.43\textwidth}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item the precision matrix $\Omega=\Sigma^{-1}$ gives the partial correlations given all other columns
+\item a zero in $\Omega$ is a missing edge of $\G$; but two parents of a common child are joined in $\Omega$
+\item so the skeleton is decided by the partial correlations for all sets $S$, not by $\Omega$ alone
+\end{itemize}\smallskip
+\centering
+\begin{tikzpicture}[scale=0.78,transform shape]
+  \node[font=\scriptsize\bfseries,color=black!55] at (1,0.55) {$\G$: a collider};
+  \node[nds] (a) at (0,0) {$A$}; \node[nds] (b) at (1,-0.8) {$B$}; \node[nds] (c) at (2,0) {$C$};
+  \draw[ar] (a)--(b); \draw[ar] (c)--(b);
+  \node[font=\scriptsize\bfseries,color=black!55] at (4.35,0.55) {zeros of $\Omega$};
+  \foreach \i/\n in {0/A,1/B,2/C} {\node[font=\scriptsize,color=black!55] at (3.65+\i*0.5,0.22) {$\n$}; \node[font=\scriptsize,color=black!55] at (3.25,-0.15-\i*0.5) {$\n$};}
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2} \draw[black!30,fill=sclpale!55] (3.42+\j*0.5,-\i*0.5) rectangle ++(0.46,-0.46);
+  \foreach \i/\j in {0/0,1/1,2/2} \fill[black!12] (3.44+\j*0.5,-0.02-\i*0.5) rectangle ++(0.42,-0.42);
+  \draw[fieldc,very thick] (4.42,0) rectangle ++(0.46,-0.46); \draw[fieldc,very thick] (3.42,-1) rectangle ++(0.46,-0.46);
+  \node[font=\scriptsize,text=fieldc,anchor=north] at (2.9,-1.55) {$A$ and $C$: joined in $\Omega$, not adjacent in $\G$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The PC algorithm and Fisher's $z$-test}
+\src{Section 2.3}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\footnotesize
+\textbf{PC} (Spirtes et al.\ 2000)
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item start from the complete undirected graph
+\item for each adjacent pair $j,k$ and sets $S$ of growing size from their current neighbors: remove the edge when a test does not reject $r_{jk\mid S}=0$, and record $S$
+\item orient $j-m-k$ as $j\to m\leftarrow k$ when $j$ and $k$ are not adjacent and $m$ is not in their recorded set; further arrows by the rules of Meek (1995)
+\end{enumerate}\smallskip
+The order-independent version is used (Colombo and Maathuis 2014). At most $2\binom{p}{2}\sum_{s=0}^{q}\binom{p-2}{s}$ tests when no column has more than $q$ neighbors (equation 8): 3,330 for $p=10$, $q=2$.
+\column{0.47\textwidth}
+\footnotesize
+\textbf{Fisher's $z$-test} (equation 9)
+\[z=\tfrac12\ln\frac{1+\hat r_{jk\mid S}}{1-\hat r_{jk\mid S}}\]
+\[\sqrt{n-|S|-3}\;z\ \approx\ \mathcal N(0,1)\quad\text{when } r_{jk\mid S}=0\]
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item at $\alpha=0.05$ it rejects independence when $|\hat r_{jk\mid S}|>\tanh\bigl(1.96/\sqrt{n-|S|-3}\bigr)$
+\item the number of rows enters only through $\sqrt{n-|S|-3}$, and the approximation assumes that the $n$ rows are independent draws
+\item with independent rows, PC is consistent under conditions (Kalisch and B\"uhlmann 2007)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The BIC, GES, and the covariance both learners read}
+\src{Sections 2.4 and 2.5}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{0pt}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\footnotesize
+\textbf{The BIC}, Bayesian information criterion (Schwarz 1978), equation (10):
+\[\mathrm{score}_{\mathrm{BIC}}(\G:\mathcal D)=\log P(\mathcal D\mid\hat{\boldsymbol\theta}_{\G},\G)-\tfrac{\log n}{2}\,\mathrm{Dim}[\G]\]
+\vspace{-2mm}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\mathrm{Dim}[\G]$: one parameter per edge, one variance per column
+\item linear Gaussian: at its maximum, $\log P$ is $-\tfrac n2\sum_j\log\hat\sigma^2_{j\mid\pa(j)}$ plus a constant
+\item equivalent graphs get the same score: the score identifies the CPDAG
+\end{itemize}\smallskip
+\textbf{GES}, greedy equivalence search (Chickering 2002): from the empty graph it adds the best edge until none raises the score, then removes edges the same way. With independent rows, fixed $p$ and faithfulness: the true CPDAG with probability tending to one (growing $p$: Nandy et al.\ 2018).
+\column{0.39\textwidth}
+\begin{block}{The covariance both learners read}
+\footnotesize
+Partial correlations, and the Gaussian log-likelihood at its maximum, depend on the table $\mathcal D$ only through $n$ and its sample covariance (columns centered), $S_{\mathcal D}=\tfrac1n\,\mathcal D^{\top}\mathcal D$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item anything that changes the second moments of the table reaches both learners
+\item they need not fail in the same way: tests and a greedy search over scores differ, so the derivation takes one more step for PC and one for the BIC (Appendices A and C)
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\startpart{2}{Problem statement}
+
+\begin{frame}{Problem statement: spatial dependence}
+\src{Section 1.2, Figure 2}
+{\small\textbf{Through which quantities does spatial dependence reach the learner?}\par}\smallskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\centering
+{\footnotesize\bfseries 1. The variance factor, $\kappa$\par}\smallskip
+\begin{tikzpicture}[x=0.72cm,y=0.72cm]
+  \draw[->,color=ink] (-3.1,0) -- (3.3,0) node[right,font=\scriptsize,color=black!55] {$\hat r$};
+  \fill[fieldc!14] (-3,0) -- plot[domain=-3:3,samples=60] (\x,{0.62*exp(-(\x*\x)/(2*1.25*1.25))}) -- (3,0) -- cycle;
+  \draw[fieldc,thick] plot[domain=-3:3,samples=60] (\x,{0.62*exp(-(\x*\x)/(2*1.25*1.25))});
+  \draw[localc,thick] plot[domain=-1.6:1.6,samples=60] (\x,{1.9*exp(-(\x*\x)/(2*0.4*0.4))});
+  \draw[dashed,ink] (-0.8,0) -- (-0.8,2.15); \draw[dashed,ink] (0.8,0) -- (0.8,2.15);
+  \node[font=\scriptsize,color=ink] at (0,2.42) {limits of the test};
+  \node[font=\scriptsize,color=localc,anchor=west] at (0.95,1.6) {independent sites};
+  \node[font=\scriptsize,color=fieldc,anchor=west] at (1.45,0.72) {neighboring sites};
+\end{tikzpicture}\par\smallskip
+\raggedright\footnotesize
+Neighboring rows are correlated. The variance of the sample correlation of two unrelated columns is then $\kappa=n/n_{\mathrm{eff}}$ times what the test assumes; when $\kappa>1$, unrelated columns are called related too often.
+\column{0.48\textwidth}
+\centering
+{\footnotesize\bfseries 2. The shift of the covariance, $\bar\Delta$\par}\smallskip
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,sn/.style={circle,draw=ink,thick,minimum size=4.6mm,inner sep=0pt,font=\scriptsize}]
+  \draw[black!30,rounded corners=3pt,fill=soft] (-2.5,-0.3) rectangle (-0.7,2.6); \node[font=\scriptsize,color=black!55] at (-1.6,2.35) {site $h$};
+  \draw[black!30,rounded corners=3pt,fill=soft] (0.7,-0.3) rectangle (2.5,2.6); \node[font=\scriptsize,color=black!55] at (1.6,2.35) {site $i$};
+  \node[sn] (hA) at (-1.6,1.75) {$A$}; \node[sn] (hB) at (-1.6,0.95) {$B$}; \node[sn] (hC) at (-1.6,0.15) {$C$};
+  \node[sn] (iA) at (1.6,1.75) {$A$}; \node[sn] (iB) at (1.6,0.95) {$B$}; \node[sn] (iC) at (1.6,0.15) {$C$};
+  \draw[ar] (hA)--(hB); \draw[ar] (hB)--(hC); \draw[ar] (iA)--(iB); \draw[ar] (iB)--(iC);
+  \draw[ar,fieldc,very thick] (hA) to[out=-10,in=170] (iC);
+\end{tikzpicture}\par\smallskip
+\raggedright\footnotesize
+A column at one site can act on a column at a neighboring site, the same column or another; the path is in no single row. It adds $\bar\Delta$ to the covariance the learner reads, so partial correlations can differ from the graph's, even for exact tests.
+\end{columns}\par\medskip
+\footnotesize
+A method can correct one quantity without the other, so the thesis treats them separately. A frequent response is to remove spatial dependence before the analysis: filtering (strategy 2, Section 3.3).
+\end{frame}
+
+\begin{frame}{Spatial econometric models}
+\src{Section 3.2}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\footnotesize
+The spatial weights matrix $W$, $n\times n$ (Anselin 1988): row $i$ says how much each other site counts for site $i$. The diagonal is zero, and each row is usually scaled to add to one, so that $(Wy)_i$, the spatial lag, is an average of the neighbors' values.\par\medskip
+One column, the spatial autoregressive process (equation 12), with $\varepsilon\sim\mathcal N(0,\sigma^2I)$:
+\[y=\rho Wy+\varepsilon\iff y=(I-\rho W)^{-1}\varepsilon\]
+\[\Cov(y)=\sigma^2(I-\rho W)^{-1}(I-\rho W)^{-\top}\]
+Every site takes a share $\rho$ of its neighbors' average, so it varies with every site it is connected to, directly or through other sites: the rows are not independent.
+\column{0.46\textwidth}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{estimation:} maximum likelihood, with the Jacobian term $\log\lvert\det(I-\rho W)\rvert$, because $Wy$ contains the site's own shock (Ord 1975)
+\item the quasi-maximum likelihood estimator is consistent and asymptotically normal under conditions on $W$ that include uniformly bounded row and column sums (Lee 2004)
+\item \textbf{several equations:} the researcher states which variable enters which equation (Kelejian and Prucha 2004), or each column at a site can depend on every column at the neighboring sites (Yang and Lee 2017), the model of this thesis (Section 4.1)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The variance factor: $\kappa$}
+\src{Section 3.1}
+\begin{columns}[c]
+\column{0.46\textwidth}
+\small
+Two unrelated spatial columns (Clifford, Richardson and H\'emon 1989):
+\[\Var(\hat r)\approx\frac{\tr(R_1R_2)}{n^{2}},\qquad n_{\mathrm{eff}}=\frac{1}{\Var(\hat r)}\]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item neighboring rows are correlated: $\Var(\hat r)$ is $\kappa/n$, not the $1/n$ of the test
+\item $30\times30$ grid, $\rho=0.9$ in both columns: $n_{\mathrm{eff}}\approx109$ of 900; here $\kappa>1$: unrelated columns called related too often
+\item correcting the variance of $\hat r$ accounts for $\kappa$, not for the shift $\bar\Delta$
+\item along a social network: the same false associations, and invalid inference (Lee and Ogburn 2021)
+\end{itemize}
+\column{0.5\textwidth}
+\centering
+{\scriptsize\bfseries How often a 5\% test is wrong, 900 sites\par}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=4.2cm,ybar,bar width=0.55cm,ymin=0,ymax=75,axis lines=left,
+  xtick={1,2,3,4},xticklabels={$0.5$,$0.7$,$0.9$,$0.95$},xmin=0.4,xmax=4.6,
+  ytick={0,20,40,60},yticklabels={0\%,20\%,40\%,60\%},tick label style={font=\scriptsize},
+  xlabel={\scriptsize $\rho$},ylabel={\scriptsize type I error},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=0]{\pgfplotspointmeta}\%},
+  nodes near coords style={font=\scriptsize},clip=false]
+  \addplot[fill=fieldc!45,draw=fieldc] coordinates {(1,10) (2,20) (3,49) (4,64)};
+  \draw[dashed,localc,thick] (axis cs:0.4,5)--(axis cs:4.6,5) node[right,font=\scriptsize] {5\%};
+\end{axis}
+\end{tikzpicture}\par
+{\scriptsize\color{black!60}from formula (11), which is first order, with a normal approximation; the direction depends on the two columns: the test can also be too strict\par\smallskip
+$R_1$, $R_2$: covariance between sites of each column, divided by its average variance\par}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The shift of the covariance: $\bar\Delta$}
+\src{Section 1.2, Figure 2}
+{\small\textbf{The question:} if $A$ and $C$ are unrelated inside every site, can they still look related in the observed table?\par}\smallskip
+\begin{columns}[c]
+\column{0.6\textwidth}
+\small The shocks of every site follow $A\to B\to C$; $A$ at the neighbors also acts on $C$:
+\[C_i=\beta_{CB}B_i+\lambda_{AC}\sum_h w_{ih}A_h+\varepsilon_{iC}\]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $w_{ih}$: the spatial weight of site $h$ for site $i$; $\lambda_{AC}$: the strength of the spillover; the path between sites is in no single row
+\item $A$ is spatially dependent, so $A_h$ is close to $A_i$: $A$ and $C$ stay dependent given $B$, a false edge $A$--$C$ in no site's own model; exact tests still return it
+\item correcting for correlated rows, through $n_{\mathrm{eff}}$, cannot remove it: the shift is in the covariance itself
+\end{itemize}
+\column{0.36\textwidth}
+\centering
+\begin{tikzpicture}
+  \node[nd] (A) at (0,2) {$A$}; \node[nd] (B) at (0,1) {$B$}; \node[nd] (C) at (0,0) {$C$};
+  \node[ndf,minimum size=9mm,font=\footnotesize] (WA) at (1.5,1.5) {$WA$};
+  \draw[ar] (A)--(B); \draw[ar] (B)--(C);
+  \draw[ar,fieldc] (WA)--node[right,font=\scriptsize]{$\lambda_{AC}$}(C);
+  \node[font=\scriptsize,anchor=north] at (0.7,-0.45) {generating};
+  \draw[flow] (2.25,1)--(3.0,1);
+  \node[nd] (A2) at (3.7,2) {$A$}; \node[nd] (B2) at (3.7,1) {$B$}; \node[nd] (C2) at (3.7,0) {$C$};
+  \draw[ed] (A2)--(B2); \draw[ed] (B2)--(C2);
+  \draw[ed,badc,dashed] (A2) to[bend left=45] (C2);
+  \node[font=\scriptsize,anchor=north] at (3.9,-0.45) {learned};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Related work (1): correct, filter, or model the dependence among rows}
+\src{Section 3.3, strategies 1 to 3}
+\setbeamerfont{block title}{size=\footnotesize}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{block}{1\enspace Correct the test}
+\scriptsize
+\textbf{Method.} Keep the table as it is. Test each pair with an effective sample size $n_{\mathrm{eff}}$ in place of $n$, from the spatial autocorrelation of both columns.\par
+{\color{black!55}Clifford, Richardson \& H\'emon 1989; Dutilleul 1993\par}\smallskip
+\textbf{Not covered.} One pair at a time, with no column held fixed: no graph. It corrects the variance factor $\kappa$, not the shift $\bar\Delta$.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{2\enspace Remove the spatial pattern first}
+\scriptsize
+\textbf{Method.} Each column is filtered on its own (a local statistic, eigenvectors of $W$, or a Gaussian process of location); then kernel tests, as in PC, on the residuals: filter first, then learn a graph.\par
+{\color{black!55}Getis \& Griffith 2002; Tiefelsdorf \& Griffith 2007; Flaxman, Neill \& Smola 2015\par}\smallskip
+\textbf{Not covered.} No filter estimates an effect of one variable on another at a neighboring site.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{3\enspace Model one dependence among rows}
+\scriptsize
+\textbf{Method.} A matrix normal distribution: one covariance among the rows, one among the columns; an undirected graph for each (Zhou), or a Gaussian DAG among the columns (Li et al.).\par
+{\color{black!55}Zhou 2014; Li, Madrid Padilla \& Zhou 2024\par}\smallskip
+\textbf{Not covered.} One correlation among the rows, shared by every column: in this thesis's model, only a $\Lambda$ that is a multiple of the identity.
+\end{block}
+\end{columns}\par\medskip
+\footnotesize\textbf{This thesis} estimates the whole spillover matrix $\Lambda$, including $A$ at the neighbors acting on $C$.
+\end{frame}
+
+\begin{frame}{Related work (2): time, stated effects, and effects between sites}
+\src{Section 3.3, strategies 4 to 6}
+\setbeamerfont{block title}{size=\footnotesize}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{block}{4\enspace Use time}
+\scriptsize
+\textbf{Method.} Each site or region has a series over time. Lagged values are tested, and the order in time helps to give the direction: PC at several lags; PCMCI; Mapped-PCMCI, on regional modes.\par
+{\color{black!55}Ebert-Uphoff \& Deng 2012; Runge et al.\ 2019; Tibau et al.\ 2022\par}\smallskip
+\textbf{Not covered.} Needs observations over time; a table with one row per site has none.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{5\enspace Study a stated effect, system or pair}
+\scriptsize
+\textbf{Method.} Stated in advance: the treatment and the outcome (with confounders that vary over space, and interference), the equations, or the pair whose direction or strength is tested.\par
+{\color{black!55}Reich et al.\ 2021; Akbari et al.\ 2023; Kelejian \& Prucha 2004; Herrera et al.\ 2016; Gao et al.\ 2023; Lyu et al.\ 2026\par}\smallskip
+\textbf{Not covered.} What acts on what, or which pair is tested, is decided before the analysis; no graph over all columns is learned.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{6\enspace Model the effects between sites}
+\scriptsize
+\textbf{Method.} One multivariate spatial autoregression for the whole table (Yang \& Lee); Hermes et al.\ read a graph inside a site from the precision matrix of what remains after the spatial terms (Bayesian estimation).\par
+{\color{black!55}Yang \& Lee 2017; Hermes, van Heerwaarden \& Behrouzi 2025\par}\smallskip
+\textbf{Not covered.} The graph is read from a precision matrix, not learned with PC or GES; the effects between sites are identified through restrictions, or prior knowledge of some of them.
+\end{block}
+\end{columns}\par\medskip
+\footnotesize\textbf{This thesis:} a related model, no restriction on $\Lambda$ (assumed identified); the graph from PC and GES.
+\end{frame}
+
+\begin{frame}{Research gap}
+\src{Section 3.5, Table 2}
+\scriptsize
+\renewcommand{\arraystretch}{0.8}\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}r >{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+ & Strategy & Data needed & Graph over all columns & An effect between sites is\\
+\midrule
+1 & Correct the test & one table & none & not separated\\
+2 & Remove the spatial pattern first & one table & with directions & not estimated\\
+3 & Model one dependence among rows & one table & with or without directions & not in the model\\
+4 & Use time & observations over time & with directions & in the model\\
+5 & Study a stated effect, system or pair & one table & none learned & in the model, as stated\\
+6 & Model the effects between sites & one table & undirected, from a precision matrix & estimated, under restrictions\\
+\bottomrule
+\end{tabular}\par\vspace{0.5mm}
+\raggedright
+{\setlength{\fboxsep}{2pt}\colorbox{soft}{\parbox{0.97\textwidth}{\footnotesize\raggedright\textbf{Asked here:} one table; the skeleton of a DAG, from PC and GES; effects between sites estimated without restrictions (identification assumed), then removed; kept as columns in an exploratory analysis.}}}\par\vspace{0.4mm}
+{\scriptsize\color{black!60}\emph{True graph:} the graph the shocks follow inside a site. \emph{Effect between sites:} a column acting on a column at a neighboring site.\par}\vspace{0.4mm}
+\footnotesize
+\textbf{Not settled:} through which quantities does spatial dependence reach the decisions of PC and GES, and how much does removing it, with the effects between columns estimated, bring the learned graph closer to the graph inside a site?
+\end{frame}
+
+\begin{frame}{Research questions}
+\src{Section 1.4}
+\begin{description}[RQ2B]\setlength{\itemsep}{3pt}
+\item[\rql{RQ1}] Through which quantities does spatial autocorrelation reach the decisions of PC and BIC?\\
+{\small\color{black!60}by derivation; tables $Y$ and $L$}
+\item[\rql{RQ2A}] In simulations with a known graph, how much closer to the true graph is the graph learned from the local parts than the graph learned from the original columns, as spatial dependence grows?\\
+{\small\color{black!60}by simulation; tables $Y$ and $L$; RQ2A and RQ2B together are called RQ2}
+\item[\rql{RQ2B}] Does adding the field parts as columns change the graph among the local parts?\\
+{\small\color{black!60}by simulation; table $\LF$; exploratory: no result assumed, no claim depends on it}
+\item[\rql{RQ3}] On real data, which associations does the method find, and which of them remain when the settings of the analysis change?\\
+{\small\color{black!60}by one application, to Philippine establishment counts; no causal claim}
+\end{description}
+\smallnote{Showing where the method does not help, and under which conditions, also answers the questions.}
+\end{frame}
+
+\begin{frame}{Objectives}
+\src{Section 1.5}
+\begin{block}{General objective}
+To show through which quantities spatial dependence reaches PC and the BIC of GES, how much removing it brings the learned graph closer to the graph inside a site, and what the method finds on one real table.
+\end{block}\medskip
+\textbf{Specific objectives}\par\smallskip
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item to define the generating model, the target graph, the decomposition, the filter and the input tables {\color{black!55}(Section 4)}
+\item to answer RQ1 by derivation from the model, for Fisher's $z$-test of PC and the BIC of GES {\color{black!55}(Appendices B and C)}
+\item to answer RQ2 by a simulation study with known graphs {\color{black!55}(Section 5.3)}
+\item to answer RQ3 by an application to establishment counts in Philippine cities and municipalities {\color{black!55}(Section 5.4)}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Significance; scope and limitations}
+\src{Sections 1.6 and 1.7}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\textbf{Significance}\par\smallskip
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{for methodology:} it names what a user of PC or GES on spatial data must consider: a variance factor of correlated rows, which an effective sample size corrects for a pair of columns, and a shift of the covariance, which no correction of the test removes; it measures how much an estimated filter helps
+\item \textbf{for the fields that collect such tables:} one cross-section with a network between the sites, often without a time dimension; weights built from that network
+\item \textbf{for practice:} an open package, \texttt{msar-sl}, being implemented
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{Scope and limitations}\par\smallskip
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{model class:} the multivariate spatial autoregression; linear Gaussian inside a site; known $W$; no covariates; one graph in every site
+\item \textbf{target:} the skeleton; directions are not studied
+\item \textbf{learners:} PC, and GES with the BIC; not FCI (hidden common causes)
+\item \textbf{spatial step:} one model for all columns, by quasi-maximum likelihood; $\Lambda$ assumed identified; no joint estimator of $\Lambda$ and the graph
+\item \textbf{real data:} truth unknown: feasibility and stability, not validation; no causal claim
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\startpart{3}{The model and the filter}
+
+\begin{frame}{The generating model}
+\src{Section 4.1}
+\begin{columns}[T]
+\column{0.55\textwidth}
+Multivariate spatial autoregression (Yang and Lee 2017), no covariates:
+\[Y=WY\Lambda+E^{*},\qquad \SigG=(I-B)^{-1}D\,(I-B)^{-\top}\]
+\small
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $\Lambda$: the $p\times p$ spillover matrix; $\lambda_{aj}$ is the coefficient of column $a$ at the neighboring sites, $Wy_a$, in the equation of column $j$ (source first; in $\beta_{jk}$, child first)
+\item row $i$ of $E^{*}$: the shocks at site $i$, independent across sites, $\mathcal N(0,\SigG)$; inside a site they follow the graph $\G$
+\item solved for the shocks (Appendix B, step 7): $Y=E^{*}+WE^{*}\Lambda+W^{2}E^{*}\Lambda^{2}+\cdots$
+\end{itemize}
+\column{0.41\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92,transform shape]
+  \draw[black!35,rounded corners=3pt,fill=soft] (-0.6,-0.5) rectangle (0.6,2.5); \node[font=\scriptsize,color=black!55] at (0,2.25) {site $h$};
+  \draw[black!35,rounded corners=3pt,fill=soft] (2.4,-0.5) rectangle (3.6,2.5); \node[font=\scriptsize,color=black!55] at (3,2.25) {site $i$};
+  \node[nds] (hA) at (0,1.6) {$A$}; \node[nds] (hB) at (0,0.8) {$B$}; \node[nds] (hC) at (0,0) {$C$};
+  \node[nds] (iA) at (3,1.6) {$A$}; \node[nds] (iB) at (3,0.8) {$B$}; \node[nds] (iC) at (3,0) {$C$};
+  \draw[ar] (hA)--(hB); \draw[ar] (hB)--(hC); \draw[ar] (iA)--(iB); \draw[ar] (iB)--(iC);
+  \draw[ar,fieldc,dashed] (hA)--(iA); \draw[ar,fieldc,dashed] (hB)--(iB); \draw[ar,fieldc,dashed] (hC)--(iC);
+  \draw[ar,fieldc,dashed] (hA)--(iC);
+  \node[font=\scriptsize,fieldc] at (1.5,-0.8) {through $W$ and $\Lambda$};
+\end{tikzpicture}\par\smallskip
+{\scriptsize black: the graph of the shocks inside each site; orange: through $W$ and $\Lambda$, columns at site $h$ enter columns at site $i$. Equation (3) is that of $C$ when only $\lambda_{AA}$, $\lambda_{AC}$ are non-zero.\par}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Assumptions and target}
+\src{Section 4.1}
+\small
+\begin{block}{Assumption 1 (spatial weights)}
+The spatial weights matrix $W$ is known, non-negative, with $w_{ii}=0$. Each row adds to one, or is zero for a site that no other site reaches. As $n\to\infty$, the absolute row and column sums of $W$ and of $(I-\Lambda^{\top}\otimes W)^{-1}$ are bounded uniformly in $n$ (Lee 2004; Yang and Lee 2017).
+\end{block}
+\begin{block}{Assumption 2 (structure)}
+$\G$ is acyclic. The shocks are Gaussian with mean zero and independent across sites; no hidden variable acts on two columns at the same site. $\SigG$ is faithful to $\G$. The largest absolute eigenvalue of $W$ times the largest absolute eigenvalue of $\Lambda$ is below one.
+\end{block}
+\begin{block}{Definition 1 (target)}
+The graph $\G$ that the shocks of the columns follow inside one site, the same in every site; more precisely, its skeleton: its edges without directions.
+\end{block}
+\end{frame}
+
+\begin{frame}{The decomposition and the input tables}
+\src{Sections 1.3 (Figure 3) and 4.2}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\[\fld{F}=WY\Lambda,\qquad \loc{L}=Y-\fld{F},\qquad Y=\loc{L}+\fld{F}\]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \fld{field part}: what the neighbors account for, through every column
+\item \loc{local part}: what is left; nothing is discarded
+\item \textbf{filtering}: the learner is given $L$ in place of~$Y$
+\item the decomposition follows from the model; it does not show that two separate causes exist
+\end{itemize}
+\column{0.48\textwidth}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{exact filter}, true $\Lambda$: $L=E^{*}$ by the definition of the model; rows independent draws from $\mathcal N(0,\SigG)$
+\item \textbf{estimated filter}: $\hat\Lambda$ by quasi-maximum likelihood (Yang and Lee 2017), $W$ known; $\hat L=Y-WY\hat\Lambda$
+\item identification of $\Lambda$ assumed (conditions: Yang and Lee 2017); no intercept: columns centered before the fit; an empty row of $W$: a zero field part
+\item $\LF$, both parts side by side, for RQ2B; a zero column of $F$ is removed and reported
+\end{itemize}
+\end{columns}
+\centering
+\begin{tikzpicture}[scale=0.78,transform shape]
+  \node[box,minimum width=9mm] (Y) at (0,0) {$Y$};
+  \node[box,align=center] (S) at (2.9,0) {one multivariate spatial\\[-1pt] model for all columns};
+  \node[box,minimum width=9mm,draw=localc,fill=localc!10] (L) at (5.7,0.55) {$L$};
+  \node[box,minimum width=9mm,draw=fieldc,fill=fieldc!10] (F) at (5.7,-0.55) {$F$};
+  \node[box] (P) at (7.7,0) {PC, GES};
+  \node[box,align=left,font=\scriptsize] (O) at (10.2,0) {graph from $Y$\\ graph from $L$\\ graph from $\LF$};
+  \draw[flow] (Y)--(S); \draw[flow] (S.east)--(L.west); \draw[flow] (S.east)--(F.west);
+  \draw[flow] (L.east)--(P.west); \draw[flow] (F.east)--(P.west); \draw[flow] (P)--(O);
+  \draw[flow,dashed] (Y.south)--++(0,-0.85)-|(P.south);
+\end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+\startpart{4}{Methodology}
+
+\begin{frame}{Research design: derivations, simulations, real data}
+\src{Section 5.1}
+\centering
+\begin{tikzpicture}[node distance=9mm, ws/.style={box,text width=31mm,minimum height=16mm}]
+  \node[ws] (p) {\textbf{Derivations}\\ RQ1\\ {\scriptsize just started}};
+  \node[ws,right=of p] (s) {\textbf{Simulations}\\ RQ2\\ {\scriptsize known graphs}};
+  \node[ws,right=of s] (a) {\textbf{Real data}\\ RQ3\\ {\scriptsize truth unknown}};
+  \draw[flow] (p)--(s); \draw[flow] (s)--(a);
+\end{tikzpicture}\par\medskip
+\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{the derivations answer RQ1:} what PC and the BIC of GES read from the original columns and from the local parts, shown from the model
+\item \textbf{the simulations answer RQ2:} sites generated from a known graph; how far the graph learned from each table is from it. No result is assumed for RQ2A and RQ2B: the questions and the rule of comparison are fixed before the first run
+\item \textbf{the application answers RQ3:} the method on one real table, establishment counts by town, where the truth is unknown; the expected result is a description of what it finds, with no causal claim
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Questions, methods, expected results}
+\src{Section 5.1, Table 3}
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+RQ, tables & Question & Method & Expected result\\
+\midrule
+\rql{RQ1}\newline $Y$ and $L$ & Through which quantities does spatial autocorrelation reach the decisions of PC and BIC? & Derivation from the model (Appendices B and C), checked against exact covariance matrices. & Preliminary, to be checked (Appendix A): the variance factor $\kappa$ and the shift $\bar\Delta$; with the exact filter, neither is in $L$, by definition.\\
+\addlinespace[0pt]
+\rql{RQ2A}\newline $Y$ and $L$ & How much closer to the true graph is the graph from $L$ than the graph from $Y$, as spatial dependence grows? & Simulation with known graphs; estimated filters; the exact filter on $L$ as the reference. & No gain is assumed. Reported for every cell: the paired differences between $Y$ and $L$, and between $L$ and the reference.\\
+\addlinespace[0pt]
+\rql{RQ2B}\newline $\LF$, exploratory & Does adding the field parts as columns change the graph among the local parts? & The same simulation; exact and estimated filters; the local block of $\LF$ against $L$, on the same data sets. & Exploratory: no prediction, and no claim depends on it. More columns to hold fixed can remove a false or a true edge. Reported: the paired difference; false and missed edges apart.\\
+\addlinespace[0pt]
+\rql{RQ3}\newline a real table & Which associations appear, and which remain when the settings change? & PC and GES on $Y$ and $L$; GES on $\LF$, exploratory. The band radius is checked; PC and GES compared. & The associations in the graphs from $L$ that remain at every radius tested, which learner finds each, and the cost of running the method.\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Derivations and the minimum for the thesis}
+\src{Section 5.2}
+\small
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{just started:} Appendices B and C, step by step from the model to the decisions of Fisher's $z$-test and of the BIC; preliminary results, every step still to be checked; a first numerical check against exact covariance matrices
+\item \textbf{assumed, not proved:} the normal limit of $\hat r$ with correlated rows, and the first-order variance of $\hat r$; both for a special case
+\item \textbf{stated, not derived:} the consequences for the whole graph returned by PC and GES
+\end{itemize}\medskip
+\begin{block}{The minimum for the thesis}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{essential:} Appendices B and C; the simulation study of $Y$ and of $L$ with estimated filters
+\item with the exact filter $L=E^{*}$, so the runs on $L$ have independent rows by construction: they are reported as the reference for the cost of estimating $\Lambda$
+\item \textbf{exploratory, outside the minimum:} RQ2B, table $\LF$, exact and estimated filters
+\item \textbf{demonstration:} the Philippine application: feasibility, stability, hypotheses
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Preliminary results for RQ1 (1): the variance factor $\kappa$}
+\src{Appendix A, equation (16)}
+{\small\textbf{The question:} when two columns are unrelated, how often does the test still call them related? It should be 5\% of the time.\par}\smallskip
+\begin{columns}[T]
+\column{0.6\textwidth}
+\footnotesize
+Special case: two columns with uncorrelated shocks, no conditioning column, no spillover between different columns; $R_j$, $R_k$ as in formula (11).
+\[\Var(\hat r)\approx\frac{\kappa}{n},\qquad \kappa=\frac{\tr(R_jR_k)}{n}=\frac{n}{n_{\mathrm{eff}}}\]
+\[\begin{aligned}\Pr(\text{test rejects a true zero})&\approx2\bigl(1-\Phi(\zeta/\sqrt\kappa)\bigr)\\ \Pr(\text{BIC adds an unneeded parent})&\approx2\bigl(1-\Phi(\sqrt{\ln n/\kappa})\bigr)\end{aligned}\]
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\zeta$: the critical value of the test; the first probability exceeds $\alpha$ when $\kappa>1$; on $L$, $\kappa=1$
+\item $30\times30$ grid, spillover $0.9$ in each column: $\kappa=8.2$, $n_{\mathrm{eff}}=109$; a 5\% test rejects a true zero about 49\% of the time (simulated: 50\%)
+\end{itemize}
+\column{0.36\textwidth}
+\begin{block}{Both learners decide by $\hat r$}
+\vspace{-1mm}
+\[\text{Fisher's } z\text{: } n\hat r^{2}>\zeta^{2}\]
+\[\text{BIC: } n\hat r^{2}>\ln n\]
+\end{block}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item in the special case, $\kappa$ multiplies the variance of $\hat r$, approximately
+\item $\bar\Delta$ can move the value that $\hat r$ is close to
+\item the test uses a fixed number; the BIC uses $\ln n$, which grows with $n$
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Preliminary results for RQ1 (2): the shift $\bar\Delta$}
+\src{Appendix A, equations (17) and (18)}
+{\small\textbf{The question:} if $A$ and $C$ are unrelated inside every site, can they still look related in the observed table?\par}\smallskip
+For large $n$, the covariance that the tests read:
+\[M_Y=\SigG+\bar\Delta,\qquad M_L=\SigG\]
+\[\bar\Delta=\sum_{(t,t')\neq(0,0)} c_{tt'}\,(\Lambda^{t})^{\top}\,\SigG\,\Lambda^{t'},\qquad c_{tt'}=\frac1n\tr\!\left((W^{t})^{\top}W^{t'}\right)\]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $t$ and $t'$ count the moves of a shock: one move takes it through $W$ to the neighboring sites and through $\Lambda$ to other columns; $c_{tt'}$ depends only on $W$; the pair with no moves is $\SigG$ itself; $\bar\Delta=0$ when $W=0$ or $\Lambda=0$
+\item a partial correlation that is zero in $\SigG$ can be non-zero in $M_Y$; with $\Lambda=\rho I$ it stays zero, because $M_Y$ is then a multiple of $\SigG$
+\item where it is non-zero and stays away from zero as $n$ grows, on $Y$: Fisher's $z$-test rejects, and the BIC adds the parent, with probability tending to one; on $L$: the test rejects with probability tending to $\alpha$, and the BIC leaves the parent out with probability tending to one
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Preliminary results for RQ1: summary}
+\src{Appendix A, Table 6; Appendix C.5}
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+ & Original columns $Y$ & Local parts $L$\\
+\midrule
+Rows & can be correlated & independent\\
+Variance of $\hat r$ (special case) & about $\kappa/n$ & about $1/n$\\
+Covariance the tests read & $\SigG+\bar\Delta$ & $\SigG$\\
+Test where $\SigG$ has a zero partial correlation that $\bar\Delta$ removes & rejects with probability tending to one & rejects with probability tending to $\alpha$\\
+BIC change from such a parent & positive with probability tending to one & negative with probability tending to one\\
+\bottomrule
+\end{tabular}\par\medskip
+\raggedright\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item ``tending to one'' holds for $Y$ where the shifted partial correlation stays away from zero as $n$ grows
+\item the table covers single tests and single score changes; PC removes an edge as soon as one test does not reject, and GES takes the best move available, so the whole graph needs one more step
+\item the guarantees of PC and GES assume a covariance faithful to a DAG; $\SigG+\bar\Delta$ need not be
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Simulation study: design}
+\src{Section 5.3, Table 4}
+\footnotesize\vspace{-2mm}
+Design as in Morris et al.\ (2019); the levels are fixed before the first run.\par\smallskip
+\centering\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+Factor & Planned levels\\
+\midrule
+Within-site graph & a four-column graph with a collider and a chain ($A\to B\leftarrow C$, $B\to D$); random sparse DAGs with 10 columns and an expected one or two neighbors per column; edge weights and noise variances stated with the levels\\
+Shape of $\Lambda$ & zero (no spatial dependence), a negative control; a multiple of the identity; diagonal, with different entries; diagonal with entries between columns, on pairs of columns drawn at random, parents and non-parents; their size and sign stated with the levels\\
+Spatial strength & the largest absolute eigenvalue of $\Lambda$ in $\{0.3,0.6,0.9\}$; the entries are drawn at random and the matrix is scaled to this value, which does not measure the entries between columns: matrices (a) and (c) of Appendix D have the same eigenvalues\\
+Sites and $W$ & square grids of 400 and 1,600 sites with adjacent neighbors; the road-and-ferry $W$ of the application at one radius, with simulated columns\\
+Filter & estimated (quasi-maximum likelihood $\hat\Lambda$); exact (true $\Lambda$): on $L$ as the reference, and on $\LF$\\
+Learner & PC, order-independent, Fisher's $z$ at $\alpha=0.05$; GES with the BIC score\\
+\bottomrule
+\end{tabular}\par\smallskip
+\raggedright\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item not the full product of the levels: the four-column graph under all shapes of $\Lambda$ first, then a compact core design for the 10-column graphs; combinations that violate Assumption 2 are rejected and counted
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Simulation study: methods, targets and measures}
+\src{Section 5.3}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{methods:} each simulated data set gives the tables $Y$, $L$ and $\LF$, and each table is given to PC and to GES; all tables and learners in a cell use the same data sets, with the same seeds
+\item \textbf{target:} the skeleton of $\G$; on $\LF$ only the block of local parts is compared, with the true graph and with the graph from $L$ on the same data sets
+\item \textbf{main measure:} the skeleton version of the structural Hamming distance (Tsamardinos et al.\ 2006): the number of edges to add or remove to turn one skeleton into the other, that is, false edges plus missed edges, which are also reported apart
+\item \textbf{comparison of tables:} the paired difference of their distances on the same data sets, with its mean and its standard error
+\item \textbf{further measures:} how often the learner returns exactly the true skeleton; the running time; failed or untestable tests and failed fits
+\item \textbf{replications:} every rate with its Monte Carlo standard error $\sqrt{\hat p(1-\hat p)/N}$, every mean with its standard error; $N=625$ data sets per cell keep the standard error of any rate at most $0.02$
+\item \textbf{no three-column graphs:} for a skeleton, the chain and the fork imply the same independencies; the chain is used only in the illustration of Appendix D
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Simulation study: questions and rules, fixed before the first run}
+\src{Section 5.3}
+\small
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item What does the estimated filter cost where there is nothing to remove, $\Lambda=0$?
+\item How does the distance from $Y$ change with the shape and the strength of $\Lambda$? With a multiple of the identity only the variance factor acts (Appendix C.3).
+\item From which strength is $L$ with the estimated filter closer to the true graph than $Y$, and how far does it stay from the reference?
+\item RQ2B, exploratory: does the local block of $\LF$ differ from $L$, in false or missed edges?
+\end{enumerate}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item no answer is assumed; the same questions for PC and GES; the error of $\hat\Lambda$ stays in the local parts, so no equality with the reference is expected
+\item \emph{reference}: $L$ with the exact filter, whose rows are independent
+\item \emph{rule}: the paired difference of the distances on the same data sets, read against a margin in edges per graph fixed before the first run; a smaller mean difference is reported as no difference
+\item \emph{failure rules}: untestable partial correlations, failed fits of $\hat\Lambda$, and zero or nearly collinear columns of $F$ are recorded and reported, never repaired; unfinished or restricted searches are reported as such
+\item failed runs stay in the denominator of every rate; means and paired differences use the data sets where both tables gave a graph (their share is reported)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Preliminary results for RQ2}
+\src{Appendix D, Table 7}
+\footnotesize
+{\small\textbf{The question:} from which table does PC find the true graph? Here, from $L$ in about 95\% of data sets; from $Y$ in 51\%, 10\% and 0\%.\par}\smallskip
+Chain $A\to B\to C$, $\beta=0.8$, unit noise variances, $30\times30$ grid; exact filters; PC, Fisher's $z$ at 5\%; at most one column held fixed on $Y$ and $L$, three on $\LF$; 1,000 data sets per row\par\smallskip
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Spillover matrix $\Lambda$ & $r_{AC\mid B}$ in $M_Y$ & $Y$, original & $L$, local parts & $\LF$, both parts\\
+\midrule
+(a) $0.9\,I$ & 0.000 & 51.1\% & \loc{94.9\%} & \loc{97.8\%}\\
+(b) $\diag(0.95,\,0.5,\,0.9)$ & 0.213 & \fld{9.8\%} & \loc{95.1\%} & \loc{97.4\%}\\
+(c) $0.9\,I$ and $\lambda_{AC}=0.72$ & 0.710 & \fld{0.0\%} & \loc{95.8\%} & \loc{97.8\%}\\
+\bottomrule
+\end{tabular}\par\smallskip
+\raggedright\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item share of data sets in which PC returns the true skeleton $A-B-C$; in $\SigG$, $r_{AC\mid B}=0$
+\item (b), (c): the shift makes $r_{AC\mid B}$ non-zero, so $Y$ shows a false edge $A-C$; (a): $M_Y$ is a multiple of $\SigG$, so $r_{AC\mid B}$ stays zero, but the rows of $Y$ are correlated, so the test rejects in 48.9\% of data sets, not 5\%
+\item $L=E^{*}$: about 95\%, one minus the level of the test; $\LF$ slightly higher, with more columns to hold fixed, which can also remove a true edge (not here)
+\item an illustration with a short PC written for it, not a test; $\LF$ is the exploratory table
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Empirical application: pipeline}
+\src{Sections 5.4.3 and 5.4.4}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item fixed before any graph is looked at: data year, unit list, transform, radius of the spatial weights
+\item step 1: spatial weights from road-and-ferry distance (Section 5.4.2)
+\item step 2: one multivariate spatial autoregression for the 37 centered columns, by quasi-maximum likelihood; no convergence, or an eigenvalue of $\hat\Lambda$ of modulus one or more: a failed fit; it gives the field and local parts; the entries of $\hat\Lambda$ are not interpreted
+\item step 3: PC ($\alpha=0.01$) and GES (BIC) on $Y$ and $L$; exploratory: GES on $\LF$, 74 nodes, any restriction declared before the run
+\item step 4: the check of the band radius: the model fitted again at a shorter and a longer radius, the graphs from $L$ and $\LF$ learned again; PC and GES compared
+\end{itemize}
+\column{0.40\textwidth}
+\centering
+\begin{tikzpicture}[node distance=2.5mm, st/.style={box,text width=36mm,font=\scriptsize}]
+  \node[st] (a) {$W$ from road-and-ferry distance};
+  \node[st,below=of a] (b) {one multivariate spatial model for the 37 columns};
+  \node[st,below=of b] (c) {PC and GES on $Y$ and $L$;\\ exploratory: GES on $\LF$};
+  \node[st,below=of c] (d) {the check: the band radius};
+  \draw[flow] (a)--(b); \draw[flow] (b)--(c); \draw[flow] (c)--(d);
+\end{tikzpicture}\par\smallskip
+{\scriptsize reported: associations from $L$ that remain at every radius tested; for $\LF$, the edges among the local parts that differ; completed, restricted, failed and unfinished searches; Moran's $I$ before and after filtering; the cost. No causal claim.\par}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Empirical data: establishment counts by town}
+\src{Section 5.4.1}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item source: Philippine Statistics Authority, List of Establishments; every city and municipality
+\item rows: towns, about 1,600 of them, counted from the matched records
+\item columns: 18 industry sections $\times$ 2 size classes $=36$, each as $\log(1+\text{count})$; classes: fewer than 200 workers, 200 or more
+\item a 37th column: the logarithm of population, because town size acts on every column
+\item setting: an archipelago; towns close on a map may be far apart by road and ferry, or not connected
+\item known risks: suppressed cells; boundary changes; many zeros among large establishments; a transform that is not Gaussian
+\end{itemize}
+\column{0.36\textwidth}
+\centering
+\[Y\in\mathbb R^{n\times p}\]
+\[n\approx1600,\quad p=37\]
+{\scriptsize\color{black!60}$37\times36/2=666$ pairs of columns\par}
+\smallnote{No true graph is known for these columns, so the application does not validate the method.}
+\smallnote{Fallback: the 18 sections without size classes. Extension: four size classes, 72 columns of counts.}
+\smallnote{Data assembled; the distances are computed by \texttt{net-distance-ph}.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Empirical spatial weights: road-and-ferry distance}
+\src{Section 5.4.2}
+\[a_{ih}=\begin{cases}1/d_{ih}, & i\neq h,\ 0<d_{ih}\le d_{\max},\\ 0, & \text{otherwise},\end{cases}\qquad
+w_{ih}=\begin{cases}a_{ih}\big/\sum_g a_{ig}, & \text{if } \sum_g a_{ig}>0,\\ 0, & \text{otherwise}\end{cases}\]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $W$ follows the network that carries influence, here roads and ferries; regions that share a border get no weight unless the network joins them
+\item $d_{ih}$: shortest route on the road-and-ferry network, in kilometers (\texttt{net-distance-ph}, from OpenStreetMap; each town as points weighted by population); a ferry kilometer counts as a road kilometer; no route: no weight ($d_{ih}=\infty$); a zero distance between two towns: a data error, reported
+\item each row that is not empty adds to one, so each weight is a share of its row: a spillover means the same for a town with two neighbors and for one with twenty
+\item first power of distance: distance elasticities of flows center close to $-1$ (Disdier and Head 2008); a town with no other town inside the band has an empty row and a zero field part
+\item one radius for all columns, fixed in advance, with a shorter and a longer one for the check
+\end{itemize}
+\end{frame}
+
+\startpart{5}{Contributions and work plan}
+
+\begin{frame}{Expected contributions}
+\src{Section 6.1}
+\small
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item a derivation, step by step from the multivariate spatial autoregression, of how spatial autocorrelation reaches the decisions of PC and of the BIC of GES: through the variance factor $\kappa$ of correlated rows and through the shift $\bar\Delta$ of the covariance
+\item a simulation study, with its questions and its rule of comparison fixed before the first run and Monte Carlo errors reported, of how much filtering with an estimated spillover matrix reduces the structural Hamming distance to the true graph as the spatial dependence grows, and of where it does not; and, as an exploratory analysis, of whether keeping the field parts as columns changes the graph among the local parts
+\item an open implementation, \texttt{msar-sl}, and a reproducible application to an archipelago
+\end{enumerate}\medskip
+\textbf{The application can show:} that the method runs on an archipelago, how much spatial dependence the filter removes, and which associations remain when the radius changes.\par\smallskip
+\textbf{The application cannot show:} that the learned graph is the true one, since the truth is unknown; reading its edges as supplier and buyer links stays a hypothesis.
+\end{frame}
+
+\begin{frame}{Limitations}
+\src{Section 6.2}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item \textbf{the transform:} counts after $\log(1+\text{count})$ are neither Gaussian nor free of zeros, so the application is read as an approximation to the model class (Section 1.7)
+\item \textbf{the spatial weights:} in the application $W$ is a modeling choice: a ferry kilometer counts like a road kilometer, and road quality, schedules and fares are ignored; the radius check shows how much the results depend on it, it does not make it correct
+\item \textbf{the spillover matrix:} with 37 columns it has 1,369 entries, estimated from about 1,600 sites; an estimate that is poor in some entries leaves an error in the local parts
+\item \textbf{hidden common causes:} causal sufficiency is assumed inside a site; unmeasured regional factors that act on several columns are not removed by the filter; the size of a town would be one, so the logarithm of its population is a column
+\item \textbf{aggregation:} towns are administrative units, and the columns group establishments by section and size class; results can change with either grouping, and the application does not test this
+\item \textbf{the derivations:} $\kappa$ is derived to first order in a special case, and the normal limit with correlated rows is assumed (Section 5.2); the effect on the whole graph returned by PC and GES is stated, not derived
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Work done so far and work plan, August to mid-December 2026}
+\src{Sections 6.3 and 6.4, Table 5}
+\centering
+\begin{tikzpicture}[x=1.45cm,y=0.405cm]
+  \tikzset{dn/.style={fill=donec!45},pt/.style={fill=sclmid!35},rm/.style={draw=sclmid,thick}}
+  \foreach \m [count=\k from 0] in {Aug,Sep,Oct,Nov,Dec} \node[font=\scriptsize,text=black!60] at (\k+0.5,0.75) {\m};
+  \draw[black!20] (0,0.35)--(5,0.35);
+  \ganttrow{1}{literature; model and definitions}{0}{2}{pt}{partly done}
+  \ganttrow{2}{assemble the data}{0}{3}{dn}{done}
+  \ganttrow{3}{code: net-distance-ph, msar-sl}{0}{4.45}{pt}{partly done}
+  \ganttrow{4}{derivations, RQ1}{1}{4.45}{pt}{started}
+  \ganttrow{5}{fix the rules of the study}{4}{4.45}{rm}{remaining}
+  \ganttrow{6}{simulations, RQ2}{4}{4.45}{pt}{started}
+  \ganttrow{7}{application, RQ3}{4}{4.45}{rm}{remaining}
+  \ganttrow{8}{writing; defense}{3}{4.45}{pt}{partly done}
+  \draw[badc,thick,dashed] (4.13,0.45)--(4.13,-8.1) node[anchor=north east,font=\scriptsize,text=badc,inner sep=1pt] {now (5 Dec)};
+  \draw[ink,thick] (4.45,0.45)--(4.45,-8.1) node[anchor=north west,font=\scriptsize,inner sep=1pt] {defense};
+\end{tikzpicture}\par\smallskip
+\raggedright\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item done: data assembly; started: the derivations and the simulations, with preliminary results in Appendices A to D
+\item partly done: code (multivariate estimator of $\Lambda$ remaining); literature (relational and network-dependent discovery to complete); this proposal
+\item risks: if the fit fails on the 37 columns, the application runs on the 18 sections alone; an exploratory search on the 74-node joint table that does not finish is reported as not finished
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Statement on AI assistance}
+\src{Statement on AI assistance}
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item \textbf{models}: Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; \mbox{GPT-6.2} Astra and \mbox{GPT-6.2} Sol, by OpenAI
+\item \textbf{used for}: coding, writing drafts, and algebraic derivations
+\item \textbf{the author's own}: the conceptualization of the research and of its questions; its direction, including the choice of model, methods, data and application; the orchestration of the work, including the tasks given to the AI models and the decisions on what to keep from their output; the final writing; and the decisions on what this proposal claims and what it leaves open
+\item \textbf{responsibility}: the author is responsible for the whole content of this proposal, including any errors
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\startpart{6}{Appendix}
+
+\begin{frame}{Preliminary derivations: the route}
+\src{Appendix A, Figure 4}
+\centering
+\begin{tikzpicture}[
+  rtb/.style={draw=sclmid!60,rounded corners=2pt,fill=white,align=flush center,inner sep=2.5pt,font=\scriptsize,minimum height=6.5mm},
+  rhd/.style={font=\scriptsize,align=flush left,anchor=west,text width=2.85cm,inner sep=0pt},
+  rar/.style={-{Stealth[length=1.8mm]},thick,draw=sclnavy!65}]
+\fill[soft,rounded corners=3pt] (-0.12,-0.8) rectangle (13.85,-3.02);
+\fill[soft,rounded corners=3pt] (-0.12,-3.16) rectangle (13.85,-6.4);
+% the model
+\node[rhd] at (0,0) {\textbf{The model}\\ equation (13)};
+\node[rtb,text width=10.52cm] (M) at (8.4,0) {$Y=WY\Lambda+E^{*}$; the shocks $E^{*}$ follow the graph inside a site: covariance $\SigG$, independent rows};
+% each table written with the shocks
+\node[rhd] at (0,-1.35) {\textbf{With the shocks}\\ Appendix B, steps 1--8};
+\node[rtb,text width=6.22cm] (Y) at (6.25,-1.35) {Original columns:\\ $Y=E^{*}+WE^{*}\Lambda+W^{2}E^{*}\Lambda^{2}+\cdots$};
+\node[rtb,text width=3.87cm] (L) at (11.725,-1.35) {Local parts:\\ $L=Y-WY\Lambda=E^{*}$};
+% what the learner reads
+\node[rhd] at (0,-2.45) {\textbf{The learner reads}\\ Appendix B, steps 9--19};
+\node[rtb,text width=6.22cm] (RY) at (6.25,-2.45) {rows that can be correlated\\ covariance $\SigG+\bar\Delta$};
+\node[rtb,text width=3.87cm] (RL) at (11.725,-2.45) {independent rows\\ covariance $\SigG$};
+% the sample partial correlation
+\node[rhd] at (0,-3.9) {\textbf{$\hat r$ for a true zero}\\ Appendix C, steps 8--19};
+\node[rtb,text width=2.92cm] (SH) at (7.9,-3.9) {the shift can remove the zero: $\hat r$ is then close to $r\neq0$};
+\node[rtb,text width=2.92cm] (VR) at (4.6,-3.9) {special case, true zero: the variance of $\hat r$ is about $\kappa/n$};
+\node[rtb,text width=3.87cm] (CL) at (11.725,-3.9) {$\hat r$ is close to $0$,\\ with variance about $1/n$};
+% one decision
+\node[rhd] at (0,-5.5) {\textbf{One decision}\\ Appendix C, steps 9, 10, 20 and 21};
+\node[rtb,text width=2.92cm] (DS) at (7.9,-5.5) {the test rejects and the BIC rises, with probability tending to one};
+\node[rtb,text width=2.92cm] (DV) at (4.6,-5.5) {a true zero is rejected with probability $2\bigl(1-\Phi(\zeta/\sqrt\kappa)\bigr)$, not~$\alpha$};
+\node[rtb,text width=3.87cm] (DL) at (11.725,-5.5) {a true zero is rejected with probability tending to $\alpha$; the BIC falls with probability tending to one};
+\draw[rar] (M.south -| Y) -- (Y);
+\draw[rar] (M.south -| L) -- (L);
+\draw[rar] (Y) -- (RY);
+\draw[rar] (L) -- (RL);
+\draw[rar] (RY.south -| SH) -- (SH);
+\draw[rar] (RY.south -| VR) -- (VR);
+\draw[rar] (RL) -- (CL);
+\draw[rar] (SH) -- (DS);
+\draw[rar] (VR) -- (DV);
+\draw[rar] (CL) -- (DL);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Preliminary derivations: assumptions and symbols}
+\src{Appendix B.2--B.3}
+\begin{columns}[T]
+\column{0.655\textwidth}
+\footnotesize
+\textbf{Assumptions (B.3)}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \textbf{Fixed parameters:} $W$ and $\Lambda$ are fixed matrices
+\item \textbf{Shocks:} mean zero; the rows of $E^{*}$ independent, each jointly normal with covariance $\SigG$, which has an inverse
+\item \textbf{Convergence:} $W^{t}X\Lambda^{t}\to0$ fast enough (Assumption 2)
+\item \textbf{Bounded dependence:} for each column, the absolute covariances of one site with all sites add to at most a fixed number
+\item \textbf{Large samples:} $n$ large, $p$ fixed; terms of order $1/n$ dropped; sample covariance close to its expectation; the inverses used for partial correlations stay bounded
+\item \textbf{Normal limit} (assumed): special case, true zero: $\hat r/\sqrt{\kappa/n}$ about standard normal
+\item \textbf{Special case for correlated rows:} no column held fixed; two columns with uncorrelated normal shocks; $\Lambda$ diagonal
+\end{enumerate}
+\column{0.315\textwidth}
+\scriptsize
+\textbf{Symbols added in the appendices}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $t$, $t'$: numbers of moves of a shock; one move: $W$ on the left, $\Lambda$ on the right
+\item $c_{tt'}=\frac1n\tr\bigl((W^{t})^{\top}W^{t'}\bigr)$: depends only on $W$
+\item $S_Y$, $S_L$: the sample covariance, with the column means subtracted
+\item $M_Y$, $M_L$: the covariance read for large $n$; $\bar\Delta=M_Y-\SigG$
+\item $G_j$, $R_j$: column $j$ in the special case is $G_je_j$; $R_j$ is its covariance between sites divided by its average variance
+\item $\kappa=\tr(R_jR_k)/n$, $\ n_{\mathrm{eff}}=n/\kappa$
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix B: which covariance does the learner read?}
+\src{Appendix B.1, Figure 5}
+\small
+The graph inside a site is in the covariance of the shocks, $\SigG$, so each table is written with the shocks. Below: one shock, $e^{*}_{hA}$; site $i$ is a neighbor of site $h$, with weight $w_{ih}$.\par\smallskip
+\centering
+\begin{tikzpicture}[scale=0.8,transform shape,>={Stealth[length=2mm]},
+  sk/.style={fill=black!15,inner sep=1.5pt,outer sep=0pt},
+  pt/.style={inner sep=0pt,outer sep=0pt},
+  mk/.style={circle,draw=ink,fill=white,inner sep=0.8pt,minimum size=4.2mm,font=\scriptsize\bfseries},
+  gl/.style={font=\scriptsize,color=black!55}]
+% the original columns
+\node[font=\small\bfseries] at (5.75,2.15) {Original columns $Y$};
+\node[gl] at (3.525,1.42) {column $A$};
+\node[gl] at (7.975,1.42) {column $C$};
+\node[gl,anchor=east] at (0.75,0.6) {site $h$};
+\node[gl,anchor=east] at (0.75,-0.6) {site $i$};
+\draw[ink] (1.3,-1.2) rectangle (10.2,1.2);
+\draw[ink] (1.3,0) -- (10.2,0);
+\draw[ink] (5.75,-1.2) -- (5.75,1.2);
+\node[sk] (g1) at (3.1,0.6) {$e^{*}_{hA}$};
+\node[pt,anchor=west] at (g1.east) {${}+\cdots$};
+\node at (7.975,0.6) {$e^{*}_{hC}+\cdots$};
+\node[sk] (g2) at (4.3,-0.6) {$e^{*}_{hA}$};
+\node[pt,anchor=east] at (g2.west) {$e^{*}_{iA}+w_{ih}\lambda_{AA}\,$};
+\node[pt,anchor=west] at (g2.east) {${}+\cdots$};
+\node[sk] (g3) at (8.75,-0.6) {$e^{*}_{hA}$};
+\node[pt,anchor=east] at (g3.west) {$e^{*}_{iC}+w_{ih}\lambda_{AC}\,$};
+\node[pt,anchor=west] at (g3.east) {${}+\cdots$};
+\draw[->,thick,fieldc] (g1.south) to[out=-90,in=100] (g2.north);
+\draw[->,thick,fieldc] (g1.south east) to[out=-35,in=140] (g3.north west);
+\draw[thick,ink] (g2.south |- 0,-1.3) -- ++(0,-0.14) -| (g3.south |- 0,-1.3);
+\node[mk] at (6.525,-1.44) {1};
+\draw[thick,ink] (1.18,0.6) -- ++(-0.14,0) |- (1.18,-0.6);
+\node[mk] at (1.04,0) {2};
+% the local parts
+\node[font=\small\bfseries] at (13.5,2.15) {Local parts $L$};
+\node[gl] at (12.625,1.42) {column $A$};
+\node[gl] at (14.375,1.42) {column $C$};
+\node[gl,anchor=east] at (11.6,0.6) {site $h$};
+\node[gl,anchor=east] at (11.6,-0.6) {site $i$};
+\draw[localc] (11.75,-1.2) rectangle (15.25,1.2);
+\draw[localc] (11.75,0) -- (15.25,0);
+\draw[localc] (13.5,-1.2) -- (13.5,1.2);
+\node[sk] at (12.625,0.6) {$e^{*}_{hA}$};
+\node at (14.375,0.6) {$e^{*}_{hC}$};
+\node at (12.625,-0.6) {$e^{*}_{iA}$};
+\node at (14.375,-0.6) {$e^{*}_{iC}$};
+% what follows
+\node[font=\footnotesize,anchor=north west,align=flush left,text width=10.0cm,inner sep=0pt] at (0.2,-2.0)
+  {\textbf{1.} In the row of site $i$, two columns hold the same shock. The covariance between the columns can then differ from the covariance of the graph: this is the shift $\bar\Delta$.\\[3pt]
+   \textbf{2.} In column $A$, two rows hold the same shock. The rows can then be correlated, which can change the variance of a sample correlation (the factor $\kappa$, in the special case of Appendix C).};
+\node[font=\footnotesize,anchor=north west,align=flush left,text width=4.3cm,inner sep=0pt] at (10.95,-2.0)
+  {Each shock is in one cell. The covariance between the columns is $\SigG$, and the rows are independent.};
+\end{tikzpicture}\par
+\raggedright\scriptsize\color{black!60}In $Y$: each cell's own shock, the shock after one move (step 7), and dots for all the other shocks.
+\end{frame}
+
+\begin{frame}{Appendix B: $Y$ written with the shocks; the local parts}
+\src{Appendix B.4--B.5, steps 1 to 10}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\footnotesize
+\textbf{Steps 1--4.} $Y$ is on both sides: put $WY\Lambda+E^{*}$ in place of the $Y$ on the right, and expand, twice.
+\[\begin{aligned}Y&=E^{*}+WE^{*}\Lambda+W^{2}\,Y\,\Lambda^{2}\\ &=E^{*}+WE^{*}\Lambda+W^{2}E^{*}\Lambda^{2}+W^{3}\,Y\,\Lambda^{3}\end{aligned}\]
+\textbf{Steps 5--6.} Each substitution adds one term in $E^{*}$; after $T$ of them:
+\[Y=\sum_{t=0}^{T}W^{t}E^{*}\Lambda^{t}+W^{T+1}\,Y\,\Lambda^{T+1}\]
+\textbf{Step 7.} By \textbf{Convergence}, the last term tends to zero:
+\[Y=\sum_{t=0}^{\infty}W^{t}E^{*}\Lambda^{t}=E^{*}+WE^{*}\Lambda+W^{2}E^{*}\Lambda^{2}+\cdots\]
+{\scriptsize\color{black!60}$t$: the number of moves of a shock, through $W$ and $\Lambda$.\par}
+\column{0.43\textwidth}
+\footnotesize
+\textbf{Step 8.} The local part, with the true $\Lambda$: the field part cancels.
+\[L=Y-WY\Lambda=(WY\Lambda+E^{*})-WY\Lambda=E^{*}\]
+\textbf{Step 9.} Entry $(j,k)$ of $\frac1nL^{\top}L$: an average, over the sites, of the product of two shocks of the same site.
+\[\Bigl[\tfrac1nL^{\top}L\Bigr]_{jk}=\frac1n\sum_{i=1}^{n}e^{*}_{ij}\,e^{*}_{ik}\]
+\textbf{Step 10.} By \textbf{Shocks}, each product has expectation $[\SigG]_{jk}$:
+\[M_L=\E\Bigl[\tfrac1nL^{\top}L\Bigr]=\SigG\]
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix B: one rule for the shocks; the original columns}
+\src{Appendix B.6--B.7, steps 11 to 19}
+\begin{columns}[T]
+\column{0.4\textwidth}
+\footnotesize
+\textbf{Steps 11--13.} For any fixed $n\times n$ matrix $A$:
+\[\bigl[E^{*\top}AE^{*}\bigr]_{jk}=\sum_{i=1}^{n}\sum_{i'=1}^{n}e^{*}_{ij}\,a_{ii'}\,e^{*}_{i'k}\]
+Shocks of two different sites are uncorrelated, so only the terms with $i'=i$ remain:
+\[\E\bigl[E^{*\top}AE^{*}\bigr]=\tr(A)\,\SigG\]
+{\scriptsize\color{black!60}Two sites: of the four terms, $a_{12}e^{*}_{1j}e^{*}_{2k}$ and $a_{21}e^{*}_{2j}e^{*}_{1k}$ have expectation zero; the other two give $(a_{11}+a_{22})\,[\SigG]_{jk}$.\par}
+\column{0.56\textwidth}
+\footnotesize
+\textbf{Steps 14--15.} Multiply the sum of step 7 by itself; the transpose of a product reverses the order:
+\[Y^{\top}Y=\sum_{t}\sum_{t'}(\Lambda^{t})^{\top}E^{*\top}(W^{t})^{\top}W^{t'}E^{*}\Lambda^{t'}\]
+\textbf{Step 16.} Take the expectation; the rule with $A=(W^{t})^{\top}W^{t'}$:
+\[\E\bigl[Y^{\top}Y\bigr]=\sum_{t}\sum_{t'}\tr\bigl((W^{t})^{\top}W^{t'}\bigr)\,(\Lambda^{t})^{\top}\SigG\,\Lambda^{t'}\]
+\textbf{Steps 17--19.} Divide by $n$; the pair $t=t'=0$, in which no shock moves, gives $\SigG$, because $c_{00}=\tr(I)/n=1$:
+\[M_Y=\SigG+\bar\Delta,\qquad \bar\Delta=\sum_{(t,t')\neq(0,0)}c_{tt'}\,(\Lambda^{t})^{\top}\SigG\,\Lambda^{t'}\]
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix B: column means; when the shift changes no correlation}
+\src{Appendix B.7--B.8, steps 20 and 21}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\footnotesize
+\textbf{Column means.} The learners subtract the column means $\bar y$ first:
+\[S_Y=\frac1n\,Y^{\top}Y-\bar y\,\bar y^{\top}\]
+Each mean is an average of $n$ values with mean zero; by \textbf{Bounded dependence} its variance is at most a fixed number divided by $n$. This term of order $1/n$ is dropped (\textbf{Large samples}): for large $n$ the learners read $M_Y=\SigG+\bar\Delta$ and $M_L=\SigG$.\par\medskip
+\textbf{Rows.} By step 7, a shock enters the rows of other sites, so the rows of $Y$ can be correlated; the rows of $L=E^{*}$ are independent (\textbf{Shocks}).
+\column{0.49\textwidth}
+\footnotesize
+\textbf{Step 20.} If $W=0$ or $\Lambda=0$, every term with a move contains a zero matrix: $\bar\Delta=0$.\par\medskip
+\textbf{Step 21.} If $\Lambda=\rho I$, then $(\Lambda^{t})^{\top}\SigG\,\Lambda^{t'}=\rho^{t+t'}\SigG$:
+\[M_Y=s\,\SigG,\qquad s=\sum_{t}\sum_{t'}c_{tt'}\,\rho^{t+t'}>0\]
+No partial correlation changes (Appendix C, step 11).
+\begin{block}{In general $M_Y$ is not a multiple of $\SigG$}
+\scriptsize A ring of 200 sites, weight $\tfrac12$ on each neighbor; $\SigG=I$; $\lambda_{11}=\lambda_{22}=0.5$, $\lambda_{12}=0.3$: the correlation of the two columns is $0$ in $M_L$ and $0.28$ in $M_Y$, computed exactly.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix C: how one decision can go wrong}
+\src{Appendix C.1, Figure 6}
+\footnotesize
+Both learners decide with the sample partial correlation $\hat r$: the test rejects independence, and the BIC favors a parent, when $\hat r$ is far from zero. Where the graph gives no dependence, the test expects center $0$ and variance $1/n$.\par\smallskip
+\centering
+\begin{tikzpicture}[font=\scriptsize,x=0.25cm,y=4.3cm]
+\def\axis{%
+  \draw[->,color=ink] (-7.4,0) -- (7.7,0) node[right,inner sep=1pt,color=black!55] {$\hat r$};
+  \draw[dashed,ink] (-1.96,0) -- (-1.96,0.45); \draw[dashed,ink] (1.96,0) -- (1.96,0.45);
+  \node[anchor=south,inner sep=1.5pt,color=ink] at (-2.6,0.45) {$-\zeta/\!\sqrt n$};
+  \node[anchor=south,inner sep=1.5pt,color=ink] at (2.4,0.45) {$\zeta/\!\sqrt n$};
+  \draw[ink] (0,0) -- (0,-0.012);
+  \node[anchor=north,inner sep=1.5pt,color=ink] at (0,-0.012) {$0$};}
+% what the test assumes; also the local parts
+\begin{scope}
+\node[font=\scriptsize\bfseries] at (0,0.7) {What the test assumes};
+\fill[localc!40] (1.96,0) -- plot[domain=1.96:7.2,samples=40] (\x,{0.39894*exp(-(\x*\x)/2)}) -- (7.2,0) -- cycle;
+\fill[localc!40] (-7.2,0) -- plot[domain=-7.2:-1.96,samples=40] (\x,{0.39894*exp(-(\x*\x)/2)}) -- (-1.96,0) -- cycle;
+\draw[thick,localc] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-(\x*\x)/2)});
+\axis
+\node[align=flush center,text width=4.3cm,anchor=north] at (0,-0.08) {center $0$, variance $1/n$\\ outside the limits: $\alpha$};
+\end{scope}
+% the shift
+\begin{scope}[xshift=4.7cm]
+\node[font=\scriptsize\bfseries] at (0,0.7) {1. The shift moves the center};
+\fill[fieldc!40] (1.96,0) -- plot[domain=1.96:7.2,samples=80] (\x,{0.39894*exp(-((\x-4.4)*(\x-4.4))/2)}) -- (7.2,0) -- cycle;
+\draw[localc!70,densely dashed] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-(\x*\x)/2)});
+\draw[thick,fieldc] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-((\x-4.4)*(\x-4.4))/2)});
+\axis
+\draw[ink] (4.4,0) -- (4.4,-0.012);
+\node[anchor=north,inner sep=1.5pt,color=ink] at (4.4,-0.012) {$r$};
+\node[align=flush center,text width=4.3cm,anchor=north] at (0,-0.08) {center $r\neq0$\\ outside the limits: tends to one as $n$ grows};
+\end{scope}
+% the correlated rows
+\begin{scope}[xshift=9.4cm]
+\node[font=\scriptsize\bfseries] at (0,0.7) {2. Correlated rows add variance};
+\fill[fieldc!40] (1.96,0) -- plot[domain=1.96:7.2,samples=60] (\x,{0.13904*exp(-(\x*\x)/16.466)}) -- (7.2,0) -- cycle;
+\fill[fieldc!40] (-7.2,0) -- plot[domain=-7.2:-1.96,samples=60] (\x,{0.13904*exp(-(\x*\x)/16.466)}) -- (-1.96,0) -- cycle;
+\draw[localc!70,densely dashed] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-(\x*\x)/2)});
+\draw[thick,fieldc] plot[domain=-7.2:7.2,samples=160] (\x,{0.13904*exp(-(\x*\x)/16.466)});
+\axis
+\node[align=flush center,text width=4.3cm,anchor=north] at (0,-0.08) {center $0$, variance $\kappa/n$\\ outside the limits: $2\bigl(1-\Phi(\zeta/\sqrt\kappa)\bigr)$};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+\raggedright\scriptsize\color{black!60}Shaded: the probability that the test rejects. Right: the special case of C.4, to scale for $\kappa=8.2$ (49\% outside the limits). For the BIC the limits are $\pm\sqrt{\ln n/n}$.
+\end{frame}
+
+\begin{frame}{Appendix C: both learners decide with $\hat r$}
+\src{Appendix C.2, steps 1 to 7}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\footnotesize
+\textbf{Steps 1--2. Fisher's $z$-test (PC).} For a set $S$ of columns held fixed, it rejects independence of $j$ and $k$ when
+\[\sqrt{n-|S|-3}\;|z|>\zeta,\qquad z=\tfrac12\ln\frac{1+\hat r}{1-\hat r}\]
+$\zeta$: the critical value of the level $\alpha$; $\zeta=1.96$ for $\alpha=0.05$. For a small $\hat r$, $z$ is close to $\hat r$; for a large $n$, $n-|S|-3$ is close to $n$. Square both sides:
+\[n\,\hat r^{2}>\zeta^{2}\]
+\column{0.51\textwidth}
+\footnotesize
+\textbf{Steps 3--7. The BIC (GES).} Adding the parent $m$ to column $j$ changes the score by
+\[\Delta\mathrm{BIC}=\frac n2\ln\frac{\hat\sigma^{2}_{j\mid\pa(j)}}{\hat\sigma^{2}_{j\mid\pa(j)\cup\{m\}}}-\frac12\ln n\]
+The new parent multiplies the residual variance by $1-\hat r^{2}$, with $\hat r=\hat r_{jm\mid\pa(j)}$ (Anderson 2003, Section 2.5):
+\[\Delta\mathrm{BIC}=-\frac n2\ln\bigl(1-\hat r^{2}\bigr)-\frac12\ln n\]
+The score rises, approximately, when
+\[n\,\hat r^{2}>\ln n\]
+\end{columns}\par\smallskip
+\scriptsize\color{black!60}Why $1-\hat r^{2}$: let $u$ and $v$ be what is left of columns $j$ and $m$ after their regressions on the parents; the new residual is $u-bv$, with $b=\overline{uv}/\overline{v^{2}}$, and $\overline{(u-bv)^{2}}=\overline{u^{2}}\,(1-\hat r^{2})$. Both rules use $n\hat r^{2}$: the test compares it with the fixed number $\zeta^{2}$, the BIC with $\ln n$, which grows with $n$.
+\end{frame}
+
+\begin{frame}{Appendix C: the shift}
+\src{Appendix C.3, steps 8 to 11}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\footnotesize
+\textbf{Step 8.} $\hat r$ is computed from the sample covariance by equation (7); for large $n$ it is close to the value from the covariance that is read:
+\[\begin{aligned}\text{from } Y&:\ \hat r_{jk\mid S}\approx r_{jk\mid S}(\SigG+\bar\Delta)\\ \text{from } L&:\ \hat r_{jk\mid S}\approx r_{jk\mid S}(\SigG)\end{aligned}\]
+\textbf{Steps 9--10.} The graph gives no dependence, $r_{jk\mid S}(\SigG)=0$, but the shift gives $r_{jk\mid S}(\SigG+\bar\Delta)=r\neq0$, away from zero as $n$ grows. From $Y$, $n\hat r^{2}$ then grows like $n$:
+\[\begin{aligned}
+\text{from } Y&:\ \Pr(n\hat r^{2}>\zeta^{2})\to1, &\Pr(n\hat r^{2}>\ln n)&\to1\\
+\text{from } L&:\ \Pr(n\hat r^{2}>\zeta^{2})\to\alpha, &\Pr(n\hat r^{2}>\ln n)&\to0
+\end{aligned}\]
+\column{0.41\textwidth}
+\footnotesize
+\textbf{Step 11.} With $\Lambda=\rho I$, $M_Y=s\,\SigG$ (Appendix B, step 21). Every entry of the matrix $K$ of equation (7) is divided by $s$, and $s$ cancels:
+\[\begin{aligned}r_{jk\mid S}(s\,\SigG)&=\frac{-K_{jk}/s}{\sqrt{(K_{jj}/s)\,(K_{kk}/s)}}\\ &=r_{jk\mid S}(\SigG)\end{aligned}\]
+The shift then changes no partial correlation; the correlated rows can still change the variance of $\hat r$.\par\medskip
+{\scriptsize\color{black!60}The exact rules of steps 1 and 6 give the conclusion of step 9 too: $|z|\ge|\hat r|$, $-\ln(1-\hat r^{2})\ge\hat r^{2}$, and $n-|S|-3$ grows like $n$.\par}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix C: the correlated rows, in a special case}
+\src{Appendix C.4, steps 12 to 19}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\footnotesize
+\textbf{Special case:} no column held fixed; the shocks of columns $j$ and $k$ uncorrelated and normal; $\Lambda$ diagonal, $\lambda_j$ the spillover of column $j$ on itself.\par\smallskip
+\textbf{Steps 12--13.} Column $j$ holds only the shocks $e_j$ of column $j$, so columns $j$ and $k$ are independent:
+\[y_j=\sum_{t=0}^{\infty}\lambda_j^{\,t}W^{t}e_j=G_j\,e_j,\qquad \E[y_{ij}\,y_{i'k}]=0\]
+\textbf{Steps 14--15.} The covariance of column $j$ between the sites, divided by its average variance:
+\[\E\bigl[y_jy_j^{\top}\bigr]=[\SigG]_{jj}\,G_jG_j^{\top},\qquad R_j=\frac{n\,G_jG_j^{\top}}{\tr\bigl(G_jG_j^{\top}\bigr)}\]
+For the local parts, $R_j=I$.
+\column{0.49\textwidth}
+\footnotesize
+\textbf{Step 16.} To first order: the means, of the order of $1/\sqrt n$, are dropped; $v_j$: the average variance of column $j$.
+\[\hat r\approx\frac{\frac1n\sum_i y_{ij}\,y_{ik}}{\sqrt{v_j\,v_k}}\]
+\textbf{Step 17.} With $q_i=y_{ij}\,y_{ik}$: the variance of a sum is the sum of the covariances of all pairs, and the two columns are independent:
+\[\Cov(q_i,q_{i'})=\E[y_{ij}\,y_{i'j}]\;\E[y_{ik}\,y_{i'k}]\]
+\textbf{Steps 18--19.} Formula (11) of Clifford et al.\ (1989), and the variance factor; for the local parts, $\kappa=1$:
+\[\Var(\hat r)\approx\frac{\tr(R_jR_k)}{n^{2}},\qquad \kappa=\frac{\tr(R_jR_k)}{n}=\frac{n}{n_{\mathrm{eff}}}\]
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix C: one decision with correlated rows}
+\src{Appendix C.4, steps 20 and 21}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\footnotesize
+\textbf{Step 20.} By \textbf{Normal limit}, $\sqrt n\,\hat r$ is about $\sqrt\kappa$ times a standard normal variable $Z$:
+\[\Pr\bigl(n\hat r^{2}>\zeta^{2}\bigr)\approx\Pr\bigl(\kappa Z^{2}>\zeta^{2}\bigr)=2\Bigl(1-\Phi\bigl(\zeta/\sqrt\kappa\bigr)\Bigr)\]
+With $\kappa=1$ this is $\alpha$, the level of the test; with $\kappa>1$ it is more than $\alpha$: the test finds a dependence between unrelated columns too often.\par\medskip
+\textbf{Step 21.} The same for the BIC: the probability that a parent that is not needed raises the score.
+\[\Pr\bigl(n\hat r^{2}>\ln n\bigr)\approx2\Bigl(1-\Phi\bigl(\sqrt{\ln n/\kappa}\bigr)\Bigr)\]
+A normal approximation: the threshold $\ln n$ grows with $n$, and a normal limit alone does not give its accuracy there.
+\column{0.41\textwidth}
+\begin{block}{The size of $\kappa$}
+\scriptsize $\tr(R_jR_k)$ adds, over all pairs of sites, the dependence of column $j$ between the two sites times that of column $k$. With non-negative weights, positive spillovers and equal variances at all sites, $\kappa\ge1$. When one column is alike over pairs of sites where the other alternates, $\kappa$ can be below one (Section 3.1).
+\end{block}
+\begin{block}{The running example}
+\scriptsize $30\times30$ grid, spillover $0.9$ in both columns: $\kappa=8.2$, $n_{\mathrm{eff}}=109$ of 900 sites; a 5\% test rejects a true zero about 49\% of the time (Appendix A).
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Appendix C: scope of these results}
+\src{Appendix C.5}
+\small
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item \textbf{PC.} PC removes the edge between $j$ and $k$ if the test does not reject independence for at least one conditioning set it tries. The shift keeps the edge in $Y$ only if $r_{jk\mid S}(\SigG+\bar\Delta)\neq0$ for every set $S$ that PC tests: a statement about all such $S$, not about one.
+\item \textbf{GES.} At each step GES makes the move with the largest score increase. A positive change in the BIC makes an addition available; whether GES makes it depends on the other moves available.
+\item \textbf{Guarantees.} The consistency results of PC and GES need further conditions, on the independence of the rows and on the graph. For $L$, the rows are independent and faithfulness concerns $\SigG$; with a test level that stays fixed as $n$ grows, the tests of PC alone still do not guarantee that the graph is recovered. For $Y$, the rows can be correlated and $\SigG+\bar\Delta$ need not be faithful to any DAG, so the guarantees cannot be used directly.
+\item \textbf{The likelihood.} The BIC adds the rows as if they were independent; for $Y$ this leaves out the correlation between rows. $\kappa$ describes the effect on the variance for one decision, approximately and in the special case only.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: the closest works}
+\src{Sections 3.4 and 3.5}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item the closest works: Flaxman et al.\ (2015), strategy 2; Li et al.\ (2024), strategy 3; Hermes et al.\ (2025), strategy 6
+\item the generating model of this thesis is a multivariate spatial autoregression of the kind studied by Yang and Lee (2017) and Hermes et al.\ (2025), with shocks that follow a DAG inside a site
+\item the local parts computed with the true spillover matrix are these shocks: covariance $\SigG$, independent rows
+\item the difference from Hermes et al.\ is the target and the route: the skeleton of the DAG inside a site, learned by PC and GES from the local parts
+\item $\Lambda$ has $p^2$ entries, 1,369 for the 37 columns; its identification needs conditions on $W$ and on the coefficients (Yang and Lee 2017); the thesis assumes identification and leaves its study to future work
+\item not the first work on dependent rows: relational causal discovery learns dependencies among the attributes of linked entities, also across a relation (Maier et al.\ 2013; Ahsan et al.\ 2022, 2023); the thesis does not use these methods, and a fuller search of that literature is in the work plan
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Backup: software and reproducibility}
+\src{Section 5.5}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item \texttt{msar-sl}, being implemented: decomposes the columns and runs PC and GES on $Y$, $L$ and $\LF$; the multivariate estimator of $\Lambda$ (Yang and Lee 2017) is to be added
+\item \texttt{net-distance-ph}: shortest road-and-ferry distances between towns, from OpenStreetMap
+\item PC and GES through the causal-learn library
+\item every run writes a manifest: software versions, seeds, configuration, and every failed or restricted step
+\item \texttt{appendix\_checks.py} reproduces the numerical checks of Appendices B and C; \texttt{illustrative\_sim.py} reproduces the illustrative simulation (Appendix D)
+\end{itemize}
+\end{frame}
+
+\end{document}

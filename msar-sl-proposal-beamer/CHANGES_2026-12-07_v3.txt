@@ -1,0 +1,37 @@
+Changes of 7 December 2026, version 3: the title, "filtering" as the name of the method, and the joint table as an exploratory analysis
+
+Follows the proposal of 7 December 2026, version 3 (msar_sl_thesis_proposal_2026-12-07_v3), and the HTML presentation of the same version. Slide numbers are those of the compiled PDF. The reasons for each change are in the change log of the proposal.
+Decisions of the author: the title is "Multivariate Spatial Autoregressive Filtering for Structure Learning", with no subtitle; the joint table [L,F] stays, in the simulation study and in the application, as an exploratory analysis. "Decomposition" names the step that gives the two parts of each column; "filtering" names the method: the learner is given L in place of Y. The wording of the four research questions is not changed.
+Result: 46 slides, as before, in the same order. The three overfull boxes of version 2 remain (one of 1.4 pt in height on slide 30; two in width under 5 pt, on slides 17 and 24); there is no new one. Every changed slide was examined as an image.
+
+The title
+- Slide 1 and the title stored in the PDF: "Multivariate Spatial Autoregressive Filtering for Structure Learning". README.txt: the first line, and "version 3" for the proposal and for the HTML presentation.
+
+"Filtering" as the name of the method
+- Slides 2, 7, 14, 22 and 34 (the outline): part 3, "The model", is described as "the decomposition and the filter; preliminary results" (was "each column decomposed into two parts; preliminary results").
+- Slide 17: a new item, "filtering: the learner is given L in place of Y".
+- Slide 28: step 3, "each column decomposed into a field part and a local part, the filtered table"; reported, "Moran's I before and after filtering" (was "before and after the decomposition").
+- Slide 31: "how much spatial dependence the filter removes" (was "the decomposition removes").
+
+The joint table and RQ2B as an exploratory analysis
+- Slide 12, row "Asked here": "estimated without restrictions, then removed" (was "estimated without restrictions, and kept as columns").
+- Slide 13: under RQ2B, "by simulation; table [L,F]; exploratory: no result assumed, no claim depends on it". The note "RQ2A and RQ2B together are called RQ2" is now under RQ2A.
+- Slide 17: a new item, "[L,F], both parts: an exploratory analysis".
+- Slide 21: the last item ends with "[L,F] is the table of the exploratory analysis".
+- Slide 24, row RQ2B: the label is "RQ2B, [L,F], exploratory"; the expected result is "Exploratory: no prediction. More columns held fixed can remove false or true edges. Reported: false and missed edges." Row RQ3: "Five graphs on one real table, the fifth exploratory; one check, the band radius; PC and GES compared."; "The associations from L that remain at all three radii, and which learner finds each; the cost. No causal claim."
+- Slide 25, the minimum for the thesis: "exploratory, outside the minimum: RQ2B, table [L,F], exact and estimated filters" (was "RQ2B: the joint table [L,F], with exact and estimated filters").
+- Slide 27, question 4: "RQ2B, exploratory: does the local block of [L,F] differ from L, in false or missed edges?"
+- Slide 28: step 4, "PC and GES on Y and on L; exploratory: GES on [L,F] (74 nodes); restrictions of the search declared first"; the drawing, "five graphs: PC, GES on Y and L; exploratory: GES on [L,F]"; reported, "associations from L that remain at all three radii; for [L,F], the edges among the local parts that differ; completed, restricted, failed and unfinished searches; Moran's I before and after filtering; the cost. No causal claim."
+- Slide 31, contribution 2: "and, as an exploratory analysis, of whether keeping the field parts as columns changes the graph among the local parts".
+- Slide 32, risks: "an exploratory search on the 74-node joint table that does not finish is reported as not finished" (was "if the searches on the 74-node joint table do not finish, the restriction is declared").
+
+Shorter than the proposal and the HTML presentation, so that each frame keeps its height
+- Slide 12: the cell does not add "kept as columns in an exploratory analysis"; slides 13 and 17 state it.
+- Slide 17: the two lists are set one size smaller; every earlier item keeps its wording.
+- Slide 24, row RQ2B: "no claim depends on it" is not repeated (slide 13 states it), and the sentence on the columns held fixed is shorter by a few words.
+- Slide 25: "table [L,F]" for "the joint table [L,F]". Slide 27: "in false or missed edges" for "in false edges and in missed edges".
+- Slide 28: step 4 no longer says "five graphs" (the drawing says it); step 5 ends with "PC and GES compared" (was "PC and GES are compared side by side").
+
+Not changed
+- The frame title of slide 17, "The decomposition and the three tables", and "nothing is discarded" on the same slide: both describe the decomposition.
+- Slide 46: "msar-sl ... decomposes the columns and runs PC and GES on Y, L and [L,F]".

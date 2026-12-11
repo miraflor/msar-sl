@@ -1,0 +1,67 @@
+Changes of 2 December 2026, to match the revised thesis proposal
+
+Slide 4, Causal structure learning: same skeleton and same unshielded colliders.
+Slide 6, Spatial dependence: effect 1 leaves the graph intact on its own; the two effects can occur together.
+Slide 7, Effect 1: the direction of the error depends on the covariance (factor 0.16 for strengths 0.9 and -0.9).
+Slide 9, Related work and the gap: strategy 6 publishes an undirected graph; its full Pi would also give the target.
+Slide 14, Lemma 1: rows of E* have covariance Sigma_G in all three cases; gamma_jk = 0 when rho_k = 0; every rho_j != 0 in (iii).
+Slide 16, What a learner reads: Definition 5 revised; the oracle reads the zeros of N(0, M_T); the two effects can occur together.
+Slide 19, Proposition 2: n/n_eff >= 1; the BIC stays consistent, slowly (0.29 at 10,000 sites, 0.19 at one million).
+Slide 21, Proposition 3: (iii) to first order the error of an estimated filter only rescales the columns; simulation 5.2% and 5.3%.
+Slide 22, Example 2: one exception, gamma = -beta' beta sigma_A^2 / kappa_A, where PC orients a false collider.
+Slide 25, Evidence in samples: the row "no field action, estimated filters" added; "misspecified" in place of "biased".
+Slide 26, Status and open questions: Proposition 3 (iii) first order; open questions 4 and 5 updated.
+Slide 29, Simulation study: calibration measured on true zeros fixed in advance, tested outside the search.
+Slide 30, Application: the weights formula (i != h, 0 < d_ih <= d_max, empty rows); the fixed mapping between 18, 36 and 72 columns.
+Slide 32, Work plan: title "August to mid-December 2026", as in Table 8 of the proposal; the status line now matches Section 6.3 of the proposal: Proposition 1, Lemma 1, Proposition 3 (i)-(ii) and Example 2 proved; Example 1 computed (was: Examples 1-2 proved); Propositions 2 and 3 (iii) to first order; joint-table argument drafted; literature partly done.
+Slide 33, Backup, closest works: a note on the full Pi.
+Slide 34, Backup, limitations: estimated filters are misspecified when a field part acts.
+
+
+Second set of changes, 2 December 2026: alignment with the HTML presentation (45 pages)
+=========================================================================================
+The HTML presentation is the reference. The Beamer keeps its own parts; its content now follows the presentation.
+
+Parts: 1 Motivation, 2 The problem, 3 The model, 4 Plan, A Appendix (draft calculations; backup).
+The former part "Results so far" is now the appendix of draft calculations.
+
+New slides (from the presentation)
+- 4  Unit of observation: one site, five fields.
+- 8  Range of spatial dependence: the precision between sites, Omega_y.
+- 11 Related work: the six strategies, what each does, example works (the presentation's names).
+- 12 Research gap: what each strategy provides, data needed, and the question that is not settled.
+- 16 Network-based spatial weight matrix.
+- 17 When is filtering alone enough?
+- 19 Graph recovery from three input tables: the presentation's simulation, run offline with a fixed seed
+     (1,000 data sets per case; the same numbers as Table 4 of the proposal).
+- 22 Questions, methods, expected results.
+- 23 Theoretical analysis: covariance under spatial dependence.
+- 26 Empirical data: establishment counts by town.
+- 27 Empirical spatial weights: road-and-ferry distance.
+
+Changed slides
+- 5, 7, 38: "independent rows" in place of "i.i.d.".
+- 7: the two effects named "the tests fail" and "the graph moves"; 9: title "Effect 1: the tests fail".
+- 13 Research questions: labelled RQ1, RQ2, RQ3, in the wording of the proposal and the presentation.
+- 15 Spatial Durbin model per variable (was: Spatial Durbin decomposition): notation beta^x, theta^x, u_j; the box
+     "spatial Durbin model per column" (was: SDM per column).
+- 18 Three cases: placed in part 3; the note points to the appendix.
+- 21 Research design (was: Three workstreams): RQ labels; the minimum thesis moved to the backup.
+- 24 Simulation study: three levels described; replications fixed before the first run, guided by N = 625.
+- 25 Empirical application: pipeline; log population as a context node.
+- 28 Expected contributions and limitations: the guide in the words of the proposal ("the local parts may be
+     enough"; "keep the field parts too; whether that is enough is open"); what the data can and cannot show.
+- 29 Work plan: rows "proofs, RQ1" and "proofs, RQ2".
+
+Appendix (draft calculations, unchanged content)
+- 31 Status and open questions; 32 Generating model; 33 Lemma 1; 34 What a learner reads; 35-39 Propositions 1-3 and
+  Examples 1-2; 40 The condition is sufficient, not necessary (RQ2 label); 41 The joint table; 42 Evidence in samples.
+- Backup: 43 What the thesis needs at minimum (with the comparison methods and the risks); 44 The closest works;
+  45 Limitations.
+
+Third change, 2 December 2026
+- 18 Three cases: the columns "Gamma" and "rho_j" written in words ("a field part acts on a local part": no, no, yes;
+  "spatial strength"), because Gamma is defined only in the appendix.
+
+Fourth change, 2 December 2026
+- 30 Statement on AI assistance (new), after the work plan. The appendix and the backup move one page later (31-46).

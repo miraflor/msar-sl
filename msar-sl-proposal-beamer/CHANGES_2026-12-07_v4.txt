@@ -1,0 +1,39 @@
+Changes of 7 December 2026, version 4: the slides follow Appendices A, B and C of version 4 of the proposal
+
+Instructions applied
+- Decision of the author on 7 December 2026: reflect in the slides the changes of version 4 of the proposal (msar_sl_thesis_proposal_2026-12-07_v4). In the proposal, Appendices A, B and C were replaced, and the sentences of Sections 4.1, 4.2 and 5.2 that point to them were changed.
+- The HTML presentation is not changed. It is still version 3.
+
+Result
+- 49 slides (version 3: 46). Slides 1 to 34 keep their numbers. The part with the derivations has 12 slides (version 3: 9), and the three backup slides follow as slides 47 to 49.
+- No new overfull box. The three small overfull boxes of version 3 remain, on slides 17, 24 and 30, which are not changed.
+- Figures 4, 5 and 6 of the proposal are drawn again for the slides, in the colors of the deck: blue for the local parts and for what the test assumes, orange for what moves through W and Lambda.
+
+Main part
+- Slide 15, "The generating model": the last bullet is now "solved for the shocks (Appendix B, step 7): Y = E* + W E* Lambda + W^2 E* Lambda^2 + ...". It was the model at one site, written entry by entry, which the proposal no longer writes.
+- Slide 18, "Preliminary results for RQ1 (1): the shift": the shift is one formula in W and Lambda, equation (17) of the proposal; t and t' count the moves of a shock; on L the test rejects "with probability tending to alpha" (was "with probability alpha"). Footer: "Appendix A, equations (16) and (17)".
+- Slide 19, "Preliminary results for RQ1 (2): the variance factor": kappa = tr(R_j R_k) / n = n / n_eff, equation (18), with R_j and R_k as in formula (11); "on L, kappa = 1". In the block "Both learners decide by r": "the shift can move the value that r is close to" and "in the special case, kappa multiplies the variance of r, approximately". The two probabilities are in one display. Footer: "Appendix A, equation (18)".
+- Slide 20, "Preliminary results for RQ1: summary" (Table 6): "can be correlated", "about kappa/n", "about 1/n", and "rejects with probability tending to alpha" for the local parts.
+- Slide 25, "Derivations and the minimum for the thesis": "assumed, not proved: the normal limit of r with correlated rows, and the first-order variance of r; both for a special case", as Section 5.2 of the proposal now says.
+
+The part with the derivations (slides 35 to 46; version 3: slides 35 to 43)
+- 35 "Preliminary derivations: the route": Figure 4.
+- 36 "Preliminary derivations: assumptions and symbols": the seven assumptions of Section B.3, and the symbols that the appendices add.
+- 37 "Appendix B: which covariance does the learner read?": Figure 5.
+- 38 "Appendix B: Y written with the shocks; the local parts": steps 1 to 10.
+- 39 "Appendix B: one rule for the shocks; the original columns": steps 11 to 19.
+- 40 "Appendix B: column means; when the shift changes no correlation": the column means and the rows (Section B.7), steps 20 and 21, and the example on a ring.
+- 41 "Appendix C: how one decision can go wrong": Figure 6.
+- 42 "Appendix C: both learners decide with r": steps 1 to 7, with the reason for the factor 1 - r^2.
+- 43 "Appendix C: the shift": steps 8 to 11.
+- 44 "Appendix C: the correlated rows, in a special case": steps 12 to 19.
+- 45 "Appendix C: one decision with correlated rows": steps 20 and 21, the size of kappa, and the running example.
+- 46 "Appendix C: scope of these results": the four points of Section C.5. New: with a test level that stays fixed as n grows, the tests of PC alone do not guarantee that the graph is recovered; and the point on the likelihood.
+- Removed: the slides that wrote the model, the covariance at one site, the covariance that the tests read and the partial correlations entry by entry, and the proof of convergence with Gelfand's formula (version 3, slides 36 to 40).
+- Not on the slides: the grid of products before step 14, and the six facts about matrices of Section B.2. Both are in the proposal.
+
+Not changed
+- Slides 1 to 14, 16, 17, 21 to 24 and 26 to 34, and the three backup slides (now 47 to 49).
+- The HTML presentation.
+
+README.txt: version 4 of the proposal; the slides that follow version 4 and not the HTML presentation.

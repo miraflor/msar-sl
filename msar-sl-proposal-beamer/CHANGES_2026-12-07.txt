@@ -1,0 +1,34 @@
+Changes of 7 December 2026: corrections from the review of the same day (msar_sl_review_report.md)
+
+Follows the proposal of 7 December 2026 (msar_sl_thesis_proposal_2026-12-07_v1) and the HTML presentation of the same day. Slide numbers are those of the compiled PDF.
+Files renamed: msar_sl_slides.tex (was sdd_slides.tex), in the folder msar_sl_slides.
+Result: 46 slides, as before. The same four overfull boxes as before (under 5 pt each); every changed slide was examined as an image.
+
+Errors (Part 3 of the review)
+- Slide 10, the shift: "A is spatially dependent, so A_h is close to A_i" is now part of the reason for the false edge. Without it the example gives no false edge. The formula uses beta_CB, lambda_AC (was theta) and the noise term of column C, as in the proposal; the drawing is labeled lambda_AC. "w_ih: the spatial weight of site h for site i". The second point is shortened to "the path between sites is in no single row", so that the slide still fits.
+- Slide 9, the variance factor: n_eff of about 109 (was 111), as on slide 19; the bar at strength 0.7 is 20% (was 19%). New note: "R1, R2: covariance between sites of each column, divided by its average variance".
+- Slide 6: "the DAGs of one class share the same skeleton and colliders with nonadjacent parents" (was "DAGs share ...").
+- Slide 12, last row of the table: "estimated without restrictions, and kept as columns" (was "estimated, and kept as columns"); the proposal adds "(identification assumed)", which did not fit here.
+- Slide 21, the illustrative simulation: "at most one column held fixed on Y and L" (was two); "about 95%, one minus the level of the test" (was "the level of the test"); the last point adds "with a short PC written for the illustration". The space under the first line is smaller, so that the slide still fits.
+- Slides 24 and 27, the hypothesis for [L,F] with exact filters: "at the benchmark or closer" (was "at the benchmark").
+- Slide 46, software: "msar-sl, being implemented" (was a description without status).
+
+Terms, the same in the proposal, the slides and the HTML presentation (Part 4 of the review)
+- Package name: msar-sl on slides 31, 32 and 46 (was sfsl).
+- RQ2A and RQ2B on slides 24 and 25 (were "RQ2, first part" and "second part"); slide 13 adds "RQ2A and RQ2B together are called RQ2".
+- "associations" for what the application finds: slides 13 (RQ3), 23, 24 and 31 (slide 31 had "dependencies"; slide 28 already had "associations").
+- "independencies" on slide 26.
+- "spatial weights": slide 3 ("W: the spatial weights matrix"), slide 16 (Assumption 1), slide 28, slide 45.
+- Quantity 1 and quantity 2: on slide 8 the shift is number 1 and the variance factor number 2; the outline reads "a shifted covariance and correlated rows". The text of the shift follows the proposal: "a column at one site acts on a column at a neighboring site, the same column or another", and the partial correlations are "in general" not the graph's.
+- "decomposition" in place of "split": the outline, slides 17, 28 and 31, and slide 46.
+
+Smaller points (Part 5 of the review)
+- Slide 3: "n rows, p columns" (was "both of them large").
+- Slide 17, footer: "Sections 1.3 (Figure 3) and 4.2" (Figure 3 is in Section 1.3). The space above the diagram is smaller and the diagram is scaled from 0.80 to 0.78, so that the longer word "decomposition" fits.
+- Slide 29: the note is "Data assembled; the distances are computed by net-distance-ph" (the note on the package and its estimator is on slides 32 and 46).
+- Slide 41: kappa > 1 "with equal site variances or equal spillovers of the two columns". Slide 43: the statement for PC holds "when one non-zero value exists for each such S".
+
+Not changed
+- Slides 9 and 10 stay in this order (variance factor, then shift), as slides 21 to 28 of the HTML presentation do. Only the numbered list on slide 8 puts the shift first.
+- The numbers of the illustrative simulation (slide 21).
+- The points of the proposal that need a fact or a decision from the author (listed in its change log).

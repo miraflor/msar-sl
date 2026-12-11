@@ -1,0 +1,54 @@
+Changes of 11 December 2026, version 2, to the Beamer slides: the proposal (version 3 of 11 December 2026) is the guide; the parts follow its sections; some slides follow the HTML presentation (version 6 of 11 December 2026) where it fits the order of the proposal
+
+Reason: the author asked, on 11 December 2026, to revise the Beamer slides with the proposal as the guide, aligning them a little with the HTML presentation, whose logic differs; the Beamer slides keep a logic closer to the proposal. So the order of the slides stays that of version 1, each slide was checked against the section of the proposal that it cites, details that change what is planned or claimed were added, and the parts of the proposal that had no slide now have one.
+
+Result: 59 slides (version 1: 50). Compiled with pdfLaTeX, twice: no error, no undefined reference. Every page was looked at. Four small overfull boxes remain, each under 4 points (1.3 mm) and not visible on the page: slides 17, 18 and 23 are at most 1.3 mm too tall, and the figure of slide 25 is 2.6 points too wide, as in version 1 (there slide 18). The overfull boxes of version 1 on slides 21 and 31 are gone.
+
+The parts, after the sections of the proposal
+- 1 Background: Sections 1.1 and 2 (was "Motivation").
+- 2 Problem statement: Sections 1.2, 1.4 to 1.7, and 3.
+- 3 The model and the filter: Sections 1.3 and 4 (was "The model").
+- 4 Methodology: Section 5, with the preliminary results of Appendices A and D (was "Plan", which also held Section 6).
+- 5 Contributions and work plan: Section 6 (new part).
+- Appendix: Appendices A to C, and backup slides.
+The outline at the start of each part says what each part holds and which sections of the proposal it comes from. The footer strip uses short names: Background, Problem statement, The model, Methodology, Contributions, Appendix.
+
+New order (number in version 1 in brackets)
+- 1 title [1]; 2 outline [2]; 3 to 6 [3 to 6].
+- 7 to 10 Section 2, on slides of its own (was slide 7, one slide): 7 the target, a DAG and its equivalence class; 8 partial correlations and the precision matrix; 9 the PC algorithm and Fisher's z-test; 10 the BIC, GES, and the covariance both learners read.
+- 11 outline [8]; 12 problem statement [9]; 13 spatial econometric models (new); 14 the variance factor [10]; 15 the shift [11]; 16 and 17 related work (was slide 12, one table); 18 research gap [13]; 19 research questions [14]; 20 objectives (new); 21 significance, scope and limitations (new).
+- 22 outline [15]; 23 to 25 [16 to 18].
+- 26 outline [19]; 27 to 32 [20 to 25]; 33 simulation study, design [26]; 34 simulation study, methods, targets and measures (new); 35 simulation study, questions and rules [27]; 36 to 39 [28 to 31].
+- 40 outline (new part); 41 expected contributions [32]; 42 limitations [49, was a backup slide]; 43 work done so far and work plan [33]; 44 statement on AI assistance [34].
+- 45 outline [35]; 46 to 57 [36 to 47]; 58 backup, the closest works [48]; 59 backup, software and reproducibility [50].
+
+Slide by slide
+- Slide 3: the learner gives the edges without directions "because the same data fit A->B->C, C->B->A and A<-B->C" (caption of Figure 1).
+- Slides 7 to 10 (Sections 2.1 to 2.5), as the separate slides of the HTML presentation: the factorization, the Markov property and faithfulness, equivalence classes and the CPDAG, with a figure of one equivalence class and of a collider; the structural equation model and the covariance of the graph, partial correlations, and why the precision matrix alone does not give the skeleton, with a figure of a collider and the zeros of the precision matrix; the steps of PC, the order-independent version, Fisher's z-test and its rejection rule, the bound on the number of tests (3,330 for p = 10, q = 2), and consistency with independent rows; the BIC, Bayesian information criterion, GES, greedy equivalence search, their consistency with independent rows, and the covariance both learners read. "BIC" and "GES" are now written out once.
+- Slide 12, problem statement, as Section 1.2: the question; Figure 2 of the proposal (the variance factor, the shift of the covariance) with the text of each; a method can correct one quantity without the other; filtering as the frequent response (strategy 2). The spatial autoregressive process moved to slide 13.
+- Slide 13, spatial econometric models (Section 3.2, new): the spatial weights matrix; the spatial autoregressive process and its covariance (equation 12); maximum likelihood with the Jacobian term (Ord 1975); consistency of the quasi-maximum likelihood estimator (Lee 2004); systems of equations (Kelejian and Prucha 2004; Yang and Lee 2017).
+- Slide 14, the variance factor: network dependence (Lee and Ogburn 2021) added, as in Section 3.1; the citation in full, Clifford, Richardson and Hémon 1989.
+- Slides 16 and 17, related work (Section 3.3), as slides 30 and 31 of the HTML presentation: for each strategy, the method, the works cited and what is not covered; each slide ends with a line on this thesis. Strategy 6 now says that the effects between sites are identified through restrictions, or prior knowledge of some of them.
+- Slide 18, research gap (Section 3.5, Table 2): what is asked here, as in Table 2: "estimated without restrictions (identification assumed), then removed; kept as columns in an exploratory analysis" (was "estimated without restrictions, then removed"); it stands in a box under the table, so the table keeps strategies 1 to 6. The meaning of "true graph" and "effect between sites", as in the caption of Table 2. The closest works and relational causal discovery are on backup slide 58.
+- Slide 20, objectives (Section 1.5, new): the general objective, and the specific objectives with the section or appendix that meets each. "The three tables" of the proposal reads "the input tables".
+- Slide 21, significance, scope and limitations (Sections 1.6 and 1.7, new): significance for methodology, for the fields that collect such tables, and for practice; the scope: model class, target, learners, spatial step, real data.
+- Slide 23, generating model: the order of the indices (in lambda_aj the source is first; in beta_jk the child is first), and equation (3) as the equation of C when only lambda_AA and lambda_AC are non-zero.
+- Slide 25, decomposition: no intercept, the columns centered before the fit; a site with an empty row of W has a zero field part; a zero column of F is removed from [L,F] and reported.
+- Slide 27, research design, as Section 5.1: each method answers its question; no result is assumed for RQ2A and RQ2B, whose questions and rule of comparison are fixed before the first run; the expected result of RQ3 is a description of what the application finds.
+- Slide 28, Table 3, as in the proposal: RQ1 "Preliminary, to be checked (Appendix A)"; RQ2A "Reported for every cell"; RQ2B, method "exact and estimated filters", expected result "no claim depends on it" and "the paired difference"; RQ3, expected result "The associations in the graphs from L that remain at every radius tested, which learner finds each, and the cost of running the method" (was "... the cost. No causal claim.").
+- Slide 33, simulation design, Table 4 in full: random sparse DAGs with an expected one or two neighbors per column; entries between columns on pairs drawn at random, parents and non-parents; the spatial strength, the largest absolute eigenvalue, does not measure the entries between columns (matrices (a) and (c) of Appendix D have the same eigenvalues); grids with adjacent neighbors; the road-and-ferry W at one radius, with simulated columns; not the full product of the levels; combinations that violate Assumption 2 rejected and counted.
+- Slide 34, simulation methods, targets and measures (Section 5.3, new): the same data sets and seeds for every table and learner; the target, also for [L,F]; the structural Hamming distance between skeletons (Tsamardinos et al. 2006), false and missed edges; paired differences; further measures; the Monte Carlo errors and N = 625; no graphs with three columns.
+- Slide 35, questions and rules: question 2 cites Appendix C.3; the failure rules as in Section 5.3.
+- Slide 37, pipeline: the planned level of PC in the application, alpha = 0.01; a failed fit (no convergence, or an eigenvalue of the estimate of modulus one or more); the decomposition is part of step 2, so the steps are numbered 1 to 4.
+- Slide 38, data: 666 pairs of columns.
+- Slide 39, spatial weights: the distances from OpenStreetMap, each town as points weighted by population; no route gives no weight; a zero distance between two towns is a data error, reported. Smaller type.
+- Slide 42, limitations (Section 6.2): from backup slide 49 of version 1, without the model class, which is on slide 21.
+- Slide 43: "Work done so far and work plan, August to mid-December 2026" (Sections 6.3 and 6.4).
+- Slide 48, Appendix B: the text under the figure as in Figure 5 of the proposal.
+- Slide 58, backup, the closest works (Sections 3.4 and 3.5): relational causal discovery (Maier et al. 2013; Ahsan et al. 2022, 2023), not used by the thesis; a fuller search of that literature is in the work plan.
+
+Not changed
+- The order of version 1: Section 2 of the proposal before the problem statement, and the research questions after the research gap, as in the HTML presentation.
+- Not brought in from the HTML presentation: its moving pictures (the PC algorithm step by step, the spatial autoregressive process and its test errors, the rounds of a shock on a ring), the shift on separate slides (what it is, where it comes from, why it matters), and the separate slide on network-based spatial weights. Their content is on the slides of Section 2, the problem statement, the shift, the preliminary results and the appendix.
+- The appendix keeps the order of the derivations: in the figures of Appendices B and C (slides 48 and 52), "1." is the shift and "2." the variance factor, as in the proposal.
+- Where the proposal announces a number of items, the slides name the items instead (for example "the input tables", "every radius tested"); the numbers of the data (37 columns, 666 pairs, about 1,600 towns) are kept.

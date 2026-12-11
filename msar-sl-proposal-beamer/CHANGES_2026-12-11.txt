@@ -1,0 +1,42 @@
+Changes of 11 December 2026: the slides follow the changes of 11 December 2026 to the HTML presentation (versions 1 to 5) and to the proposal (versions 1 to 3), with the corrections from the review of the bibliography
+
+Instructions applied
+- Decision of the author on 11 December 2026: update the Beamer slides with the changes of the day, and apply the corrections from the review of the bibliography (sets A and B, in the proposal since version 1 of 11 December 2026).
+- The slides of 7 December 2026, version 4, were the starting point. The changes of 10 December 2026 to the HTML presentation (a slide of its own for the Gaussian Bayesian network, the related work on two slides with pictures, the shift explained in three slides, the moving pictures) are not brought into these slides; see the end.
+
+Result
+- 50 slides (version 4 of 7 December: 49): slide 3, "From a table to a graph", is new.
+- Compiled with pdfLaTeX, twice: no error. No new overfull box; the three small overfull boxes of version 4 remain, on slides 18, 21 and 31 (were 17, 24 and 30), which are not changed in their layout.
+
+New order (old number in brackets)
+- 1 title, 2 outline [1, 2]; 3 From a table to a graph (new); 4 to 7 [3 to 6].
+- Part 2 is called "Problem statement" (was "The problem"): 8 outline [7]; 9 Problem statement: spatial dependence [8, "Spatial dependence: two quantities"]; 10 the variance factor [9]; 11 the shift of the covariance [10]; 12 related work [11]; 13 research gap [12]; 14 research questions [13].
+- Part 3, "The model": 15 outline [14]; 16 the generating model [15]; 17 assumptions and target [16]; 18 the decomposition and the input tables [17, "... the three tables"].
+- Part 4, "Plan": the preliminary results now follow the methods they come from, as in the HTML presentation. 19 outline [22]; 20 research design [23]; 21 questions, methods, expected results [24]; 22 derivations and the minimum for the thesis [25]; 23 Preliminary results for RQ1 (1): the variance factor kappa [19, was "(2)"]; 24 Preliminary results for RQ1 (2): the shift Delta-bar [18, was "(1)"]; 25 Preliminary results for RQ1: summary [20]; 26 simulation study: design [26]; 27 simulation study: questions and rule [27]; 28 Preliminary results for RQ2 [21, "... an illustrative simulation"]; 29 to 34 [28 to 33].
+- Part 5, the appendix: 35 to 50 [34 to 49].
+
+Slide by slide
+- Outline: part 2 "Problem statement: correlated rows and a shifted covariance"; part 3 "The model: the decomposition and the filter"; part 4 "Plan: methods and preliminary results; work plan". The footer says "Problem statement" for part 2.
+- Slide 3, new, as slide 3 of the HTML presentation: Figure 1 of the proposal (the table Y goes into a structure learner, PC or GES, which assumes i.i.d. rows and returns a graph over the columns, without directions); "given", "returned", "assumed"; and the question: "What if the rows are not i.i.d.? In space they are not: neighboring sites influence each other. The problem statement explores this case."
+- Slide 6, "Inside one row": each column as an equation and, in orange, as a distribution given its parents; the joint density of the row as their product; the general model in both forms (proposal, Section 1.1, equations (1) and (2) and the distributions after them). The figure of the learner moved to slide 3.
+- Slide 9, "Problem statement: spatial dependence": the variance factor first, then the shift.
+- Slide 10, the variance factor: the error rates come "from formula (11), which is first order, with a normal approximation".
+- Slide 11, the shift: the question "if A and C are unrelated inside every site, can they still look related in the observed table?"; "correcting for correlated rows, through n_eff, cannot remove it" (was "correcting the spread").
+- Slide 12, related work: "Li, Madrid Padilla & Zhou 2024" (was "Li, Padilla & Zhou"); strategy 5: "the pair whose direction or strength is tested", and Lyu et al. 2026 added.
+- Slide 13, research gap: strategy 2, an effect between sites is "not estimated" (was "removed").
+- Slide 17, Assumption 1: the "absolute" row and column sums are bounded.
+- Slide 18: "The decomposition and the input tables" (was "the three tables").
+- Slide 21, questions, methods, expected results: RQ1 names the variance factor first; RQ3: "PC and GES on Y and L; GES on [L,F], exploratory. The band radius is checked; PC and GES compared." and "the associations from L that remain at every radius tested".
+- Slide 23, "Preliminary results for RQ1 (1): the variance factor kappa": the question "when two columns are unrelated, how often does the test still call them related? It should be 5% of the time."; kappa first in the list beside the rules; footer "Appendix A, equation (16)" (was 18).
+- Slide 24, "Preliminary results for RQ1 (2): the shift Delta-bar": the question line of slide 11; footer "Appendix A, equations (17) and (18)" (were 16 and 17).
+- Slide 25, summary: the rows on the rows and on the variance of r-hat come first, as in Table 6 of the proposal.
+- Slide 26, simulation design: "measure: the structural Hamming distance between skeletons".
+- Slide 28, "Preliminary results for RQ2": the question "from which table does PC find the true graph? Here, from L in about 95% of data sets; from Y in 51%, 10% and 0%."; the last notes shorter.
+- Slide 29, pipeline: "the check of the band radius", without "five graphs" and "one check"; "at every radius tested" (was "at all three radii").
+- Slide 32, expected contributions: "a derivation ... of how spatial autocorrelation reaches the decisions of PC and of the BIC of GES: through the variance factor kappa of correlated rows and through the shift Delta-bar of the covariance" (was "of the two quantities ..., the shift and the variance factor").
+- Slide 36, the route (Figure 4 of the proposal): the variance factor on the left, the shift on the right; "rows that can be correlated, covariance Sigma_G + Delta-bar".
+- Several frames use slightly smaller type for their lists, so that the question lines fit: slides 11, 23, 24 and 28.
+
+Not changed
+- The changes of 10 December 2026 to the HTML presentation, listed at the top.
+- The appendix keeps the order of the derivations: in the figures of Appendices B and C (slides 38 and 42), "1." is the shift and "2." the variance factor, as in the proposal.

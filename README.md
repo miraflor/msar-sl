@@ -1,4 +1,4 @@
-﻿# Multivariate Spatial Autoregressive Filtering for Structure Learning
+# Multivariate Spatial Autoregressive Filtering for Structure Learning
 
 **James Matthew Miraflor**
 
@@ -29,6 +29,8 @@ autoregressive filtering for PC and greedy equivalence search.
 | Proposal source | [LaTeX](msar-sl-proposal/) |
 | Offline presentation | [HTML and assets](msar-sl-proposal-slides/) |
 | Presentation source | [Source and build scripts](msar-sl-proposal-slides-source/) |
+| Beamer presentation | [PDF](msar-sl-proposal-beamer/msar-sl-proposal-beamer.pdf) |
+| Beamer source | [LaTeX](msar-sl-proposal-beamer/) |
 
 ## Research Status
 
