@@ -1,0 +1,24 @@
+%######################################################################
+\section[An illustrative simulation \texorpdfstring{\mbox{(preliminary results for RQ2)}}{(preliminary results for RQ2)}]{An illustrative simulation\\(preliminary results for RQ2)}\label{app:sim}
+%######################################################################
+
+This is a preliminary result: the simulation code for RQ2 has just started development.
+
+The presentation of this proposal runs a small simulation in the browser. The same simulation was run offline with a fixed seed (script \texttt{illustrative\_sim.py}), and Table~\ref{tab:illustration} gives the result. The setting is the running example: the chain $A\to B\to C$ with $\beta=0.8$ on both edges and unit noise variances, on the $30\times30$ grid of 900 sites, where each site takes the average of its adjacent sites. The spillover matrices are (a) $\Lambda=0.9\,I$, the same spillover for every column and none between columns; (b) $\Lambda=\diag(0.95,\,0.5,\,0.9)$, a different spillover for each column and none between columns; (c) $\Lambda=0.9\,I$ with $\lambda_{AC}=0.72$, so that column $A$ at the neighboring sites also acts on column $C$. The filters are exact. The learner is PC with Fisher's $z$-test at the 5\% level; it holds at most one column fixed on $Y$ and $L$, where only one other column exists, and at most three on $\LF$. The PC of this script is a short version written for the illustration; it is not the order-independent PC of Section~\ref{sec:pc}. Only edges are compared, not directions, and on $\LF$, the table of the exploratory analysis (RQ2B), only the edges among the local parts.
+
+\begin{table}[ht]
+\centering\small
+\caption{Illustrative simulation: share of 1,000 data sets per spillover matrix in which PC returns the true skeleton $A-B-C$. The second column is the partial correlation of $A$ and $C$ given $B$ in $M_Y$, computed exactly; in $\SigG$ it is zero. Exact filters; Monte Carlo standard errors at most 1.6 percentage points.}
+\label{tab:illustration}
+\begin{tabular}{@{}l c r r r@{}}
+\toprule
+Spillover matrix $\Lambda$ & $r_{AC\mid B}$ in $M_Y$ & $Y$, original & $L$, local parts & $\LF$, both parts\\
+\midrule
+(a) $0.9\,I$ & 0.000 & 51.1\% & 94.9\% & 97.8\%\\
+(b) $\diag(0.95,\,0.5,\,0.9)$ & 0.213 & 9.8\% & 95.1\% & 97.4\%\\
+(c) $0.9\,I$ and $\lambda_{AC}=0.72$ & 0.710 & 0.0\% & 95.8\% & 97.8\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In (b) and (c), the shift $\bar\Delta$ makes the partial correlation of $A$ and $C$ given $B$ non-zero in $M_Y$, and PC keeps the false edge $A-C$ in most data sets of (b) and in every data set of (c). In (a) the partial correlation stays zero, because with the same spillover for every column and none between columns $M_Y$ is a multiple of $\SigG$ (Appendix~\ref{app:tests}, Section~\ref{sec:ap-pcor}), and the loss on $Y$ comes from the correlated rows: the test of $A$ and $C$ given $B$ rejects independence in 48.9\% of the data sets instead of 5\%. With the exact filter, $L=E^{*}$, and PC returns the true skeleton from $L$ in about 95\% of the data sets for all three matrices; this is one minus the level of the test because, with edges this strong, the only error that occurs is a false edge $A-C$. On $\LF$ the share is slightly higher, because PC removes an edge as soon as one of several tests does not reject independence, and $\LF$ offers more conditioning sets. More conditioning sets can also remove a true edge; this does not occur here, where both edges are strong. The table illustrates the two quantities on one example; it does not test them. The planned study, with more graphs, both learners, estimated filters and a rule of comparison fixed in advance, is described in Section~\ref{sec:sim}.

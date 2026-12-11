@@ -1,0 +1,22 @@
+Changes of 10 December 2026, version 4, to the HTML presentation: the shift of the covariance before the variance factor, as in the research questions; the truth on the slide of the shift in a box
+
+The presentation still has 48 slides and 37 sheets. The proposal and the Beamer slides are not changed; they stay at version 4 of 7 December 2026.
+Decision of the author: the shift of the covariance comes first, as in the research questions, so its slide moves up to slide 22, and slide 21 numbers the shift 1 and the variance factor 2 again; on that slide, the equations of the truth stand in a box like the equation below them, not in a detail that opens, and without "as on slide 7"; the other slides were checked for wording that depends on the order.
+Checked: built from the source without a KaTeX error; no message in the browser console; at 1920 x 1080, 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720 the content of every slide stays inside the slide, also with every "+" detail open at 1536 x 864 and 1280 x 720; the 37 sheets open inside the window; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged; the light theme is still the default, also when the system is set to dark. Every slide number in the outline, in the outline sheets and in the text points at the slide it names: the 8 buttons of the outline slide, the 41 entries and 41 panels of the outline sheets, and the 6 references in the text. The "Previously" line of each slide from 20 to 31 was read. Slides 21 and 22 were examined as images, closed and with every detail open, at 1536 x 864 and 1280 x 720, and so was the outline sheet of section 3. The visible text of the other slides and sheets is the same as in version 3 of 10 December 2026, except for the changes below.
+
+The order of section 3 (slides 21 to 32)
+- "The shift of the covariance" is now slide 22 (was 29). The six steps from "Independent sites" to "Type I error inflation" are now slides 23 to 28 (were 22 to 27), and "The variance factor" is slide 29 (was 28). The related work and the research gap stay at slides 30 to 32.
+- In the text: "R_1, R_2: as on slide 29" (was 28), and "the spatial autoregressive process of slide 24" (was 23).
+
+Slide 21, Spatial dependence: two quantities
+- 1 is the shift of the covariance and 2 the variance factor again, in the drawing and in the two cards, as in version 1 of 10 December 2026.
+
+Slide 22 (was 29), The shift of the covariance
+- The bullet "truth" no longer opens. It reads "Inside every site, a chain among the site's own shocks: column A -> column B -> column C.", and under it stands a box like the key equation below: A_i = e_iA, B_i = beta_BA A_i + e_iB, C_i = beta_CB B_i + e_iC. "as on slide 7" is removed. When the column is narrow, the three equations wrap onto two lines.
+- Its "So far" line: "Two quantities: the shift Delta-bar of the covariance and the variance factor kappa of the test." (was "Correlated rows multiply the variance of r by kappa.").
+
+Other wording that follows the order
+- The six steps after the shift slide have a "So far" line of their own: "A spillover between sites shifts the covariance: the learner draws a false edge A-C." Before, they showed the line of slide 21.
+- Slide 30, Related work (1), "So far": "The shift Delta-bar of the covariance and the variance factor kappa of the test." (was the variance factor first).
+- The outline sheet of section 3: "Order of the slides. The shift of the covariance, then the variance factor of the test, then what earlier work leaves open." (was the variance factor first); its entries, its panels and its list of the order of the slides follow the new order; the panel of slide 21 names the shift first; the panel of the variance factor: "A corrected variance accounts for kappa, not for the shift Delta-bar of slide 22." (was "of the next slide").
+- Checked and left as they are, because they already name the shift first: the outline slide (slide 2), the RQ1 results (slides 35 and 36), slide 37, the table of questions and expected results (slide 39), the route of the derivations (slide 40), the expected contributions (slide 46), the outline sheet of section 4, and the list of terms.

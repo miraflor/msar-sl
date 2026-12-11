@@ -1,0 +1,206 @@
+Changes of 6 December 2026: cuts of groups 1 and 3 of the review of the same day
+
+Instructions applied
+- Cut everything in group 1 (parts left over from earlier designs, repeated text, text that contradicts earlier decisions) and group 3 (less planned work).
+- Group 2: no change. Appendices A and B are unchanged, word for word.
+- Kept: the 72 columns, the joint table [L,F], both learners (PC and GES), and every part listed under "parts that look cuttable but should stay" (Section 2, the analytic-function argument in B.2, B.5, the Morris et al. structure, the illustrative simulation, equation 17, the application, the statement on AI assistance).
+
+Result: 51 pages to 48. Main text 4-22 (was 5-24). No undefined references; BibTeX rerun, so the .bbl is current.
+
+Group 1: edge directions
+- 1.7 Scope, "Target": the skeleton is the target; "Directions are not studied" (was: directions reported where the CPDAG compels them).
+- 4.2 Definition 1: the target is the skeleton (the clause on the CPDAG as the target for directions removed).
+- 5.3 Targets: the comparison of compelled directions with the CPDAG removed. Performance measures: precision and recall of compelled directions removed.
+- 5.4.4 Check 2 (PC against GES): "and whether compelled directions agree" removed.
+- 3.3 Strategy 6, 3.4 and 3.5: the contrast with Hermes et al. (2025) no longer rests on directions. Strategy 6: "its graph is read from a precision matrix, not learned with PC or GES". 3.4: "the skeleton of the directed acyclic graph inside a site". Table 2 (was Table 3): strategy 6 "undirected, from a precision matrix"; "Asked here": "skeleton of a DAG, from PC and GES".
+
+Group 1: other items
+- 5.5 and 6.3: the check of the per-column estimator against PySAL removed. Reference Rey and Anselin (2007) no longer cited.
+- 3.2: the precision between sites (old equation 13) and its paragraph removed; the common-factor sentence removed. Reference Burridge (1981) no longer cited.
+- 4.1: the two sentences on the eigenvalues of W and of Lambda-transpose kron W removed (Assumption 2 and Appendix A state the condition); the sentence with the three map examples (river meander, strait, tissue) removed.
+- 4.2: the element form of the model (old equation 16) replaced by a pointer to Appendix A, equation (ap-original-element).
+- 1.5: the four specific objectives shortened to one line each, pointing to the research questions and sections. The general objective is unchanged.
+- 6.2 Limitations: what Section 1.7 already states was removed: "Model class" becomes "The transform" (only the log(1+count) point); "W is taken as known" removed; "Its identification is assumed, not studied" removed; the bullet "One graph for all sites" removed.
+- 3: old Section 3.4 (relational causal discovery) removed; one sentence with the same three references added to the research gap. Strategies 4 and 5 now share one subsection, with one "What they leave open". Old Table 2 (the three closest works) removed; Section 3.4 "The closest works" names them and points to their strategies. The introduction to Section 3 updated.
+
+Group 3
+- Exact filters: with the exact filter L = E*, so the runs on L reproduce the benchmark by construction. They are now a check of the code, not a result. Exact filters stay for [L,F]. Changed in 5.1 (Table 5, both RQ2 rows), 5.2 ("What the thesis needs at minimum": essential = Y and L with estimated filters; second part of RQ2 = [L,F], exact and estimated), 5.3 Aims and Table 6 (Filter row), 6.1 contribution 2, 6.4 work plan row 6.
+- Within-site graphs: the three-column graphs and the 20-column graphs removed; kept the four-column graph and the random 10-column graphs. One sentence in 5.3 gives the reason (for a skeleton, chain and fork imply the same independences; the four-column graph contains a chain and a collider).
+- Levels: alpha = 0.05 only (was 0.01 and 0.05); grids of 400 and 1,600 sites (was 400, 900 and 1,600). Shapes of Lambda, strengths, the road-and-ferry W and both learners unchanged.
+- Predictions: old Appendix C (run sheet and planned settings) removed. 5.3 now states the predictions, "fixed before the first run": (1) negative control; (2) Y further from the true graph, growing with the strength; (3) L from the estimated filter closer than Y; (4) hypothesis for [L,F]: at the benchmark with exact filters, closer than Y with estimated filters. Four, not two, because [L,F] is kept and the negative control is needed to define the benchmark.
+- Numerical failure rules: shortened to two sentences, same content.
+- Radius: no longer chosen by the BIC over a grid of radii. It is fixed before any graph is looked at, with a shorter and a longer radius for the check, and reported with its reason (5.4.1, 5.4.2, 5.4.3, check 1). The values are left to the author.
+- The symbols appendix is now Appendix C (file appC_symbols.tex).
+
+Not changed, and why
+- Section 2: the orientation material (CPDAG paragraph in 2.1, the orientation step of PC in 2.3) and equation 8 (bound on the number of PC tests) were in group 1 but are in Section 2, which group 5 protects. Left in place for the author to decide.
+- Equations 2 and 5 (the linear Gaussian model in Section 1.1 and Section 2.2): group 1 said to keep one; no choice was given, and Section 2 is protected. Both kept.
+- Appendix A.6: "By bilinearity of the covariance," appears twice in one sentence. Not fixed, because the appendices were to stay unchanged.
+
+
+Second change of 6 December 2026: the title
+===========================================
+- Title changed from "Spatial Durbin Decomposition for Causal Discovery" to "Multivariate Spatial Autoregressive Decomposition for Structure Learning": title page, PDF title, the comment line of the main file, README. On the title page the line breaks before "for", so that "Learning" does not stand alone on the second line.
+- 4.2: the paragraph "Why the thesis is called a spatial Durbin decomposition" and its equation (the system of spatial Durbin equations, old equation 15) removed.
+- 1.3: the sentence "Written with the graph inside a site, the same model is a system of spatial Durbin equations, one per column (Section 4.2); this gives the thesis its name" removed.
+- Not changed: the spatial Durbin model in Section 3.2 (its equation and the sentence on Durbin 1960) stays as literature; the rest of that paragraph (quasi-maximum likelihood, the Jacobian term, systems of equations) is needed in any case.
+- The phrase of the new title does not yet appear in the text; no sentence was added to name the split.
+
+
+Third change of 6 December 2026: Section 4.1 removed
+====================================================
+- Old Section 4.1 ("Sites and the weights matrix") removed as a subsection. Section 4 now has four subsections: 4.1 The generating model, 4.2 The decomposition and the three tables, 4.3 What the learner reads, 4.4 An illustrative simulation.
+- Assumption 1 (weights), unchanged in wording, now follows the model (equation of the multivariate spatial autoregression) in Section 4.1, before Assumption 2. Lambda is now defined before Assumption 1 uses it. The pointer to Section 5.4.2 follows the assumption.
+- The paragraph "Row i of W is a share, not a count ..." moved to Section 5.4.2 and split where it fits: the network sentences open 5.4.2 (with a pointer to Table 1 and the sentence "In this application the network is roads and ferries", which is new); the "share, not a count" sentence follows the weights formula, with "site" written as "town".
+- 1.6 Significance: the reference to the old Section 4.1 now points to Section 5.4.2.
+- The introduction to Section 4 no longer lists the weights matrix.
+
+Fourth change of 6 December 2026: wording
+=========================================
+Source: the review of the paper against the list of AI writing patterns, and the marked copy of the same day. Every change that was not marked optional is applied. The 22 optional changes are not applied (list below), and nothing else was changed.
+
+Result: 48 pages, as before; main text 4-22. No undefined references. BibTeX rerun; the .bbl is unchanged.
+
+Abstract
+- The two quantities are named where they are introduced: "through a shift Delta-bar of the covariance that both learners read, and through a variance factor kappa = n/n_eff from correlated rows" (was "through two quantities. The first is ... The second is ..."). "the Fisher z-test" becomes "Fisher's z-test".
+- "The plan has three workstreams:" becomes "The plan consists of".
+
+1 Introduction
+- 1.1: "A common question about such a table is: which columns depend on which ...?" becomes "One aim with such a table is to find which columns depend on which ...". PC and GES: "Here the PC algorithm ... represents the constraint-based family, and greedy equivalence search ... represents the score-based family" (was "Its two standard families are represented here by ..."). Removed: "What does this assumption look like in equations?" and "That is where the difficulty starts." "fails. What is measured" becomes "fails: what is measured".
+- 1.2: the first sentence names the two quantities ("through a shift of the covariance and through correlated rows"); "keeps them apart ... repair one without repairing the other" becomes "treats them separately ... correct one without correcting the other". Run-in labels "The shift of the covariance, Delta-bar." and "The variance factor, kappa." (were "The covariance shifts." and "The rows repeat each other."). "The first can be written for one site" becomes "The shift can be written for one site"; "A correction of the spread of the test" becomes "Correcting the test for kappa".
+- Figure 2: panel titles "1. The variance factor: kappa" and "2. The shift of the covariance: Delta-bar" (were "1. The spread: kappa" and "2. The covariance: Delta-bar"); caption "when each site depends on its neighbours" (was "when sites follow their neighbours").
+- 1.2, after Figure 2: "The usual response" becomes "A frequent response", with "(strategy 2 of Section 3.3)"; "Removing it is not obviously safe: part of the spatial variation may be the relationship" becomes "Removing it may also remove part of the relationship". The two questions of the problem become one sentence: "The thesis therefore asks through which quantities spatial dependence reaches the decisions of PC and GES, and, when the spatial dependence is removed with the spillovers between columns estimated, how much closer the learned graph is to the graph inside a site."
+- 1.3: "The model makes the split; the split is not evidence of two causes." becomes "The split follows from the model; it does not show that two separate causes exist."
+- 1.4: "The thesis asks three research questions, labelled RQ1 to RQ3." removed. "A limit found under stated conditions answers a question as well as an improvement does." becomes "Showing where the method does not help, and under which conditions, also answers the questions."
+- 1.5: "the Fisher z-test" becomes "Fisher's z-test".
+- 1.6: "The thesis addresses that setting directly, with the network-based weights that these fields need" becomes "The thesis works in that setting, with weights built from the network that connects the sites".
+
+2 Causal structure learning
+- Opening paragraph: "This section states the target of a structure learner and how PC and GES reach it when the rows are independent. Everything here is standard [references]. It fixes the notation ..." becomes "The material of this section is standard [references]; it fixes the notation ...".
+- 2.1: the bold question "What does a graph over the columns say about one row?" removed. "Independences identify G only up to the graphs that imply the same independences." becomes "Independences identify an equivalence class of DAGs, not a unique G." "under three assumptions: the graph is acyclic, ..." becomes "assuming that the graph is acyclic, that ..., and that ...".
+- 2.5 heading: "The covariance both learners read" (was "What both learners read").
+
+3 Review of related literature
+- Opening paragraph: "The review has three parts." removed; "the two bodies of work", "six strategies" and "the three closest works" lose their numbers; "states for each what it does and what it leaves open" becomes "with what each does and leaves open".
+- 3.1: "because sites that are close repeat each other" becomes "because sites that are close have similar values"; "it corrects the spread of the test, the factor kappa" becomes "it corrects for the variance factor kappa".
+- 3.1 and 3.3: the run-in heads "What this leaves open.", "What it leaves open." (three times) and "What they leave open." become "Not covered.".
+- 3.3: "In a learner it corrects the spread kappa, not the shift Delta-bar" becomes "In a learner it corrects for the variance factor kappa, not for the shift Delta-bar"; "This is the target of these works, not a limit of their model." becomes "That is the aim of these works."
+- 3.4: "Three works are closest to the thesis:" becomes "The closest works are"; "The comparison is about targets and assumptions, not about which method is better." becomes "The comparison concerns targets and assumptions."; "One relation deserves a precise statement." removed.
+- 3.5: caption of Table 2 "Data needed and output of each strategy." (was "What each strategy provides."). "The gap is therefore stated as a question, not as a claim that no method exists." becomes "The gap is therefore stated as a question about PC and GES:".
+
+4 The model and the decomposition
+- Opening paragraph (what the section states) removed.
+- 4.3 heading: "The covariance the learner reads: the answer to RQ1" (was "What the learner reads: the answer to RQ1"). "Spatial autocorrelation reaches the decisions of PC and BIC through two quantities." removed. "the Fisher z-test" becomes "Fisher's z-test" (three times). Caption of Table 3 "Covariance and decisions of PC and the BIC on the two tables" (was "What PC and the BIC read from the two tables").
+- 4.4: "Three spillover matrices are used: (a)" becomes "The spillover matrices are (a)".
+
+5 Methodology
+- 5.1: "The thesis has three workstreams." removed. Table 5, RQ3 row: "Five graphs on one real table; checks: band radius, PC against GES, learner settings, aggregation." (was "Five graphs on one real table. Four checks."); "No causal claim." removed.
+- Headings: 5.2 "Derivations", 5.3 "Simulation study", 5.4 "Empirical application" (were "Workstream 1: derivations", "Workstream 2: simulation study", "Workstream 3: empirical application").
+- 5.2: "the Fisher z-test" becomes "Fisher's z-test"; "What the thesis needs at minimum." becomes "The minimum for the thesis.".
+- 5.4, opening paragraph: "where the geography is hard" becomes "where distance on a map is a poor guide to connection"; the sentence on its purpose removed; "nothing in this workstream validates the method" becomes "the application does not validate the method; Section 6.1 states what it can show".
+- 5.4.1: "its limits are stated rather than assumed away" becomes "its limits are stated".
+- 5.4.2: "count for nothing unless the network joins them there; straight-line distance gives a different W, usually a wrong one" becomes "get no weight unless the network joins them there; straight-line distance gives a different W, one that ignores the network". "Row i of W is then a share, not a count, so" becomes "Each weight is then a share of its row, so".
+- 5.4.3: "is reported as a result in its own right" becomes "is also reported as a result".
+- 5.4.4: "What is reported. The associations" becomes "Reported. The relations"; "What is not claimed." becomes "Not claimed.".
+
+6 Expected contributions, limitations and work plan
+- 6.1: "a fragmented geography" becomes "an archipelago". "What the application can show: ... What it cannot show: ..." becomes "The application can show that ... It cannot show that ...", with "relations" for "dependencies".
+- 6.4: "The main risks and their responses are these." removed.
+
+Statement on AI assistance
+- "Four AI models were used in preparing this proposal:" becomes "The AI models used in preparing this proposal were".
+
+Appendix A
+- Opening paragraph: shortened to what the appendix gives; the list of its sections removed.
+- A.1.6: "The Fisher z value of" becomes "The Fisher z value of" with z set as a symbol; "The Fisher z test statistic." becomes "The statistic of Fisher's z-test."
+- A.5: "there is an nu" becomes "there is a nu".
+- A.6.1: the repeated "By bilinearity of the covariance," removed (left in place by the first change of this day).
+
+Appendix B
+- Heading: "Effect of spatial dependence on Fisher's z-test and the BIC" (was "... on the Fisher z test and the BIC").
+- Opening paragraph: shortened to what the appendix derives; the list of its sections removed; Spirtes et al. (2000) and Chickering (2002) are cited together at the end.
+- B.1.2: "PC and BIC do not use one site at a time. They use" becomes "PC and the BIC use".
+- B.2.1: "Here and below, ``not zero in general'' has a precise meaning." becomes "Here and below, not zero in general (in italics) means not zero for almost all parameter values."
+- B.3 heading: "Fisher's z-test used by the PC algorithm". B.3.1, B.3.2 and the B.3.2 heading: "Fisher z value" with z set as a symbol.
+- B.3.3 and B.4.5 headings: "The shifted partial correlation" (was "First effect: the shifted partial correlation"). B.3.4 and B.4.6 headings: "Correlated rows" (was "Second effect: correlated rows").
+- B.4.4: "the Fisher z test" becomes "Fisher's z-test"; "The z test" becomes "The z-test".
+- B.5: "Their consequences for the graph returned by each algorithm are as follows." becomes "For the graph returned by each algorithm:".
+- B.6, summary table: "Fisher z test" becomes "Fisher's z-test" (two rows).
+
+Not applied: the 22 optional changes
+- 1.2: "so it is invisible in a table with one row per site".
+- 1.3: "three tables (Figure 3):" (move of the figure reference).
+- 1.6: the bold labels "For methodology.", "For the fields that collect such tables." and "For practice."; "the two quantities that a user".
+- 1.7 and Table 6: "within-site graph".
+- 2.2: "and why PC tests small sets first".
+- 3.2: "so every site varies with every other site".
+- 4.1: the wording of Definition 1.
+- 4.3: the numbers "1." and "2." in the two run-in heads.
+- 5.2: "Two steps rest on".
+- 5.4.4: the heading "Five graphs and four checks" and the labels "Five graphs" and "Four checks".
+- A.7.1: the heading "The two results".
+- B.2.2, B.3.2 and B.4.1: "... is standard; the steps are given for completeness" (three places).
+- B.3.5: "The following is a first-order (delta-method) argument; it is not a complete proof."
+
+Not changed, and why
+- RQ1 still names "PC and BIC" (elsewhere "PC and GES"), and "spatial autocorrelation" and "spatial dependence" are both used: left for the author to decide.
+- B.5: "The first effect therefore keeps the edge ..." still refers to the old headings "First effect: ...". Not in the review, so not changed.
+- The bold labels in 1.7 Scope and 6.2 Limitations: the review said they can stay.
+
+Fifth change of 6 December 2026: second wording sweep
+=====================================================
+Source: the second sweep against the list of AI writing patterns (marked copy of version 2), with the author's own wording where given. Nothing else was changed.
+
+Result: 48 pages, as before. No undefined references. BibTeX rerun; the .bbl is unchanged.
+
+Package name
+- sfsl becomes msar-sl in all 7 places of the paper: 1.6, 5.5 (three times), contribution (3) of 6.1, 6.3 and Table 7. CHANGES_2026-12-05.txt still says sfsl, because it records the text of that day.
+
+Wording
+- 1.1: "Table 1 lists five examples." becomes "Table 1 lists a few examples." (author's wording).
+- 1.2, after Figure 2: "Removing it may also remove part of the relationship" becomes "Removing it may remove part of the relationship".
+- Figure 3 caption: "One learner, three input tables" becomes "Filtering and decomposition before learning" (author's wording).
+- 1.5, objective 4: ", without a causal claim" removed. The phrase stays in the abstract, 1.7 and 5.4.4 ("Not claimed").
+- 2.5: "This is the reason the thesis analyses the covariance first: one analysis of the covariance covers both learners." becomes "Analyzing the covariance therefore allows us to cover both learners and allows us to see the different ways through which a learner can fail." (author's wording, with "allow" made "allows" in the second place). The next sentence, "It does not follow that both learners fail in the same way.", is kept.
+- 3, opening paragraph: "with what each does and leaves open" becomes "with what each does and what it does not cover".
+- 3.3 heading: "Strategies for structure learning with dependent rows" (was "Six strategies for structure learning with dependent rows").
+- 5.1: the clause that repeated 2.5 removed: "because both learners read the table only through its covariance, one derivation of the covariance serves both, with one more step for each".
+- 6.1, contribution (1): "of the two quantities through which spatial autocorrelation reaches ...: the shift ..., and the variance factor ..." becomes "of how spatial autocorrelation reaches ..., through the shift ... and through the variance factor ...".
+- B.5: "The first effect therefore keeps the edge" becomes "The shift Delta-bar therefore keeps the edge", because the heading "First effect: ..." was renamed in the fourth change.
+
+Not applied (author's decision)
+- 3.4: "What each leaves open is stated with its strategy above." kept.
+- 3.5: "The thesis investigates these conditions for one class of linear Gaussian spatial models." kept.
+
+Sixth change of 6 December 2026: American spelling; preliminary results in the appendix
+=======================================================================================
+Requested: American spelling everywhere; the derivations for RQ1 and the simulations for RQ2 described as just started; everything they have produced moved to the appendix as preliminary results; appendix headings that say "Appendix" with the title.
+
+Result: 49 pages (was 48). No undefined references; BibTeX rerun, the .bbl is unchanged. No overfull lines.
+
+Spelling
+- American spelling in all sections and appendices (for example neighbor, center, centered, centering, modeling, kilometer, defense, favors, summarizes, factorization, analyzed, behavior, canceling, relabeling). The titles in refs.bib keep the spelling of their publishers. Dates keep the form "5 December 2026".
+
+Structure
+- Section 4 now ends with 4.2, followed by a short paragraph that points to the appendices.
+- Old 4.3 ("The covariance the learner reads: the answer to RQ1") is now Appendix A, "The covariance the learner reads (preliminary results for RQ1)", with one opening sentence on its status. Its text and its table (now Table 6) are otherwise unchanged.
+- Old Appendix A is now Appendix B, "Covariance of the original columns and of the local parts (preliminary results for RQ1)".
+- Old Appendix B is now Appendix C, "Effect of spatial dependence on Fisher's z-test and the BIC (preliminary results for RQ1)".
+- Old 4.4 ("An illustrative simulation") is now Appendix D, "An illustrative simulation (preliminary results for RQ2)", with one opening sentence on its status. Its text and its table (now Table 7) are otherwise unchanged.
+- Old Appendix C is now Appendix E, "Symbols and terms".
+- Headings and the table of contents read "Appendix A", "Appendix B" and so on, followed by the title (package appendix, options title and titletoc).
+- Tables renumbered: the main text has Tables 1 to 5 (old 5, 6 and 7 are now 3, 4 and 5); the appendix tables are 6 and 7. The unnumbered table of symbols in B.1.6 no longer takes a table number.
+- Files renamed to the new letters: appA_rq1.tex (new), appB_covariance.tex, appC_tests.tex, appD_simulation.tex (new), appE_symbols.tex.
+
+Status
+- Abstract: "Derivations from the model, given step by step in two appendices, show that" becomes "Preliminary derivations from the model, given step by step in the appendices, indicate that"; "the derivations, which are written;" becomes "the derivations;"; new sentence "Work on the derivations and the simulation study has just started."
+- 1.4: "summary in Section 4.3" becomes "preliminary results in Appendix A, with the derivations in Appendices B and C".
+- 5.1, Table 3 (was 5), RQ1: "Derived:" becomes "Preliminary, to be checked (Appendix A):".
+- 5.2: "They are written. Each formula quoted in this proposal was checked against exact covariance matrices computed numerically" becomes "Work on them has just started: they are preliminary results, and every step still has to be checked. A first numerical check (script appendix_checks.py) compares the main formulas, and the numbers quoted in Appendices A and D, with exact covariance matrices."
+- 6.3: "Derivations: written." becomes "Derivations: started. A first version is in Appendices A to C, as preliminary results"; "Simulations: started." now points to Appendix D, "as a preliminary result".
+- Table 5 (was 7): derivations "written" becomes "started: preliminary results in Appendices A to C"; simulations "started: illustrative simulation in Appendix D, preliminary".
+- References to old 4.3 and 4.4 in 1.4, 2.5, 5.1, 5.3, 6.3 and the list of symbols now point to Appendices A and D.
+
+Package
+- README: the new appendix letters and table numbers; the appendix package added to the list of packages.
+- checks/appendix_checks.py: the appendix letters in its notes; checks/illustrative_sim.py: spelling in three comments. No code changed.

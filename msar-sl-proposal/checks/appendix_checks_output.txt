@@ -1,0 +1,7 @@
+1. matrix formula of M_Y against the exact covariance: largest difference 8.0e-15
+2. ring: correlation in Y = 0.279, in L = 0 (M_L = Sigma_G = I)
+3. (a) 0.9 I                      r_AC|B in M_Y = -0.000;  in M_L = Sigma_G: -0.000
+3. (b) diag(0.95, 0.5, 0.9)       r_AC|B in M_Y = 0.213;  in M_L = Sigma_G: -0.000
+3. (c) 0.9 I, lambda_AC = 0.72    r_AC|B in M_Y = 0.710;  in M_L = Sigma_G: -0.000
+4. kappa = 8.23, n_eff = 109 of n = 900; predicted false rejection at 5%: 0.49
+   simulated: n Var(r) = 8.14, false rejection = 0.50 (4000 data sets)

@@ -1,0 +1,53 @@
+Changes of 7 December 2026: corrections from the review of the same day (msar_sl_review_report.md)
+
+Instructions applied
+- The errors, the statements that disagree and the smaller points of the review are corrected with the smallest change for each. The substance and the logic of the proposal are not changed; Part 6 of the review is left for later.
+- Decisions of the author: the package is msar-sl; the second question is RQ2A and RQ2B; "associations" or "dependencies" replace "relations"; the plural is "independencies"; W is the spatial weights, called a matrix where it is first used and where the matrix matters; the shift is quantity 1 and the variance factor quantity 2; "decomposition" replaces "split"; Sections 1.2 and 4.1 use the same symbols and refer to each other.
+- Files renamed: msar_sl_thesis_proposal.tex and msar_sl_thesis_proposal.bbl (were sdd_thesis_proposal.*), in the folder msar_sl_thesis_proposal. The files in sections/ and checks/ keep their names. The check scripts are unchanged, and both give outputs identical to the saved ones.
+
+Result: 49 pages, as before; the main text ends on page 21, as before. Sections, tables, figures and appendices keep their numbers. Equation numbers from (13) on are one lower, because one equation is removed: the model is equation (13) and the decomposition equation (14). No undefined reference, no overfull box. BibTeX rerun, so the .bbl is current; Durbin (1960) and LeSage and Pace (2009) are no longer cited and stay in refs.bib.
+
+Errors (Part 3 of the review)
+- 1.2, the example (3.1): column A is now spatially dependent, "so that its value at a site is close to its values at the neighboring sites". The sentence after equation (3) gives the reason for the false edge: A at the neighboring sites is close to A at site i, so the table shows the term as a dependence between A and C in the same row. Without this the partial correlation of A and C given B stays zero. The caption of Figure 2 says "when A is spatially dependent".
+- 1.2, the shift (3.1, second point): "A column at one site can act on a column at a neighboring site: on the same column there, or on another one", and the partial correlations of the table are "in general" not those of the graph. This covers matrix (b) of Appendix D, which has no entry between columns.
+- 2.2 (3.2): the sentence on zeros of the precision matrix is corrected: "A zero in Omega is therefore a missing edge of G, but a missing edge of G is not always a zero in Omega". The clause "and why PC tests small sets first" is removed.
+- 3.1 (3.3): one formula and one set of numbers. R1 and R2 in formula (11) are the covariance matrices between sites, each divided by the average variance of its column; they are correlation matrices when every site has the same variance. With this definition formula (11) is the formula of Appendix C. The example now gives n_eff of about 109 and 8.2 times, as Appendix A does (was 111 and 8.1), and the error rate at strength 0.7 is about 20% (was 19%). Computed again: 49.5%, 64.4%, 19.6% and 9.7% at strengths 0.9, 0.95, 0.7 and 0.5.
+- 3.3, strategy 6 (3.7): the last sentence is now "In Hermes et al. (2025) the effects between sites are identified through restrictions on their matrix, or prior knowledge of some of them. This thesis places no restriction on Lambda and assumes that it is identified (Section 4.2)." The citation of Yang and Lee (2017) for the restrictions is removed. Table 2, last row: "estimated without restrictions (identification assumed), and kept as columns".
+- 2.3 and Appendix D (3.8): the order-independent PC "is used in the simulation study and in the application" (was "throughout"). Appendix D adds: "The PC of this script is a short version written for the illustration; it is not the order-independent PC of Section 2.3." The numbers of Table 7 are unchanged. Also in Appendix D: PC holds "at most one column" fixed on Y and L (was two; only one other column exists), and it returns the true skeleton from L "in about 95% of the data sets, one minus the level of the test" (was "at about the level of the test, 95%").
+- 5.3, predictions (3.9). Prediction (1): "Negative control, Lambda = 0: with the exact filter the field parts are zero, so L = Y and [L,F] = L; with the estimated filter the estimate is close to zero, and L and the block of local parts of [L,F] stay at the benchmark." Prediction (4): with exact filters the block of local parts is "at the benchmark or closer to the true graph" (was "at the benchmark"), which agrees with Appendix D. The same words are in Table 3. Predictions (2) and (3) are unchanged.
+- Status (3.10): 1.6 and 5.5 say that the method "is being implemented" (was "is implemented"). 1.6, "For methodology": "The thesis aims to name ... It also aims to measure ..." (was "The result names ... It also measures ...").
+- Bibliography (3.11): Ahsan, Arbour and Zheleva (2022), volume 177 (was 140). Fisher (1921) and Fisher (1924) are now cited together in 2.3 and at the start of Appendix C.3.
+
+Terms, the same in the proposal, the slides and the HTML presentation (Part 4 of the review)
+- RQ2A and RQ2B: 1.4 states them as two questions, "together called RQ2"; Table 3 and 5.2 use RQ2A and RQ2B (were "RQ2, first part" and "RQ2, second part"); Figure 3 and 5.1 follow. RQ2 stays as the name of the pair, for example in the title of Appendix D.
+- "associations" for what the application finds: RQ3, Table 3, "Reported" in 5.4.4, and 6.1. "dependencies" for the dependence between columns: 1.2 ("part of the dependencies between columns that the analysis is meant to find") and 3.3 ("the dependencies inside a site").
+- "independencies": 2.1 (twice), 2.4, 5.3, 5.4.4 and Appendix E.
+- "spatial weights": 1.2 defines w_ih as "the spatial weight of site h for site i" and names "the spatial weights matrix W"; 1.6, 1.7, 3.2, 3.3 (strategy 2), Assumption 1, 4.2, 5.4.1, the title of 5.4.2, 6.2 and Appendix E follow.
+- Quantity 1 and quantity 2: Figure 2 now has the shift on the left, as number 1, and the variance factor on the right, as number 2; the caption follows.
+- "decomposition" in place of "split": the abstract, 1.3, 4.2, the title and text of 5.4.3, "Reported" in 5.4.4, 5.5, 6.1, 6.3 and Appendix E. 1.3 names it: "This is the multivariate spatial autoregressive decomposition of the title." Objective 1 lists the decomposition.
+
+Sections 1.2 and 4.1
+- Equation (3) uses the symbols of the model: beta_CB (as in equation 1), lambda_AC (was theta) and the noise term of column C. The sentence after it points to Section 4.1 for W and Lambda.
+- 4.1 adds three sentences. The first index of lambda_aj is the source, and the first index of beta_jk is the child. Multiplying the model on the right by I - B' gives the same model with the observed parents on the right, Y = Y B' + W Y Lambda (I - B') + E*(I - B'), so each column depends on its parents at the same site, as in equation (2), and on the columns at the neighboring sites. Equation (3) is this form for column C, when A is the only column with spillovers, on itself and on C.
+
+Smaller points (Part 5 of the review)
+- 3.2: the sentence on the spatial Durbin model and its equation are removed. "The spatial lag of y" is now defined where (Wy)_i is introduced.
+- 3.5: "The thesis investigates this question" (was "these conditions").
+- 5.1: "The expected results of RQ2A and RQ2B are hypotheses, each with a stated way to fail (Section 5.3); the expected result of RQ3 is a description of what the application finds."
+- 5.4.4: "GES uses the penalty of the BIC (10)" (was "its standard weight"); "at 145 nodes, one more than the joint table".
+- 6.3 and Table 5: "land area" removed from the list of assembled data.
+- 1.6: "The fields of Table 1" (the list of fields differed from Table 1).
+- Symbols. The table given to the learner is D everywhere: 2.5 writes its sample covariance S_D (was S_T, with T also the test statistic of Appendix C). The number of free parameters is Dim[G] in Appendices B and C (was d). Removing the spatial Durbin equation removes one meaning of theta and one of beta.
+- Appendix C.2: "not zero in general" is defined "in each case (a pair of columns, a conditioning set and a matrix W) for which one parameter value with a non-zero result exists"; C.5 repeats the condition for the sets that PC tests. Appendix C.3: the argument for kappa > 1 now covers two columns with the same spillover, as on the grid of the running example.
+- Appendix E: new rows for Sigma, Omega and K; D and S_D; rho; R1 and R2; alpha and q; the parameters of a graph and Dim[G]; d_ih and d_max. The rows for the research questions, W, Lambda, M_Y and M_L, and the two filters are updated.
+- README: new file names; the sentence that one script is imported by the other is removed.
+
+Not changed, because each needs a fact or a decision from the author
+- 4.2: centering removes the intercept "when every row of W adds to one"; in the application some rows are empty. What is done for these towns is not stated.
+- 5.3, predictions (2) and (3): no rule for "exceeds" and "closer"; at strength 0.3 the expected difference is small.
+- 5.4.1: the data year and the exact number of towns. 5.4.2: the value of the radius, or the rule that fixes it.
+- 5.4.4: "within 26 to 30 minutes" (one limit, or two runs); on which table the reported associations are found; whether the count of edges that are in the graph of Y and not in the graph of L is reported.
+- The test level of PC: 0.05 in the simulation study, 0.01 in the application.
+- Table 7 keeps the numbers of the script. With the order-independent PC the last column is 96.8%, 95.9% and 97.8%.
+- The letter S is a set of columns, and with the name of a table it is a sample covariance; Appendix E now says so. The slope theta of Appendix C.4 is one of the parameters of a graph and keeps its letter.
+- Part 6 of the review (the logic of the thesis).

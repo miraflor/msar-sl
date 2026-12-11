@@ -1,0 +1,43 @@
+Changes of 7 December 2026, version 4, to the HTML presentation: the results for RQ1 and the derivations follow Appendices A, B and C of version 4 of the proposal
+
+Follows the proposal of 7 December 2026, version 4 (msar_sl_thesis_proposal_2026-12-07_v4), and agrees with the Beamer slides of version 4 (msar_sl_slides_2026-12-07_v4). The presentation still has 46 slides and 37 sheets, in the same order. The reasons for each change are in the change log of the proposal.
+Decision of the author: update the HTML presentation to match version 4 of the proposal and of the slides. In the proposal, Appendices A, B and C are written with matrices in place of sums over entries, with fewer symbols, an outline and numbered steps; the letter t now counts the "moves" of a shock; the results are stated more carefully ("can be correlated", "about kappa/n", "tending to alpha").
+Checked: built from the source without a KaTeX error; no message in the browser console; at 1920 x 1080, 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720 the content of every slide stays inside the slide, also with every "+" detail open at 1536 x 864 and 1280 x 720; the 37 sheets open inside the window; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged. The light theme is still the default, also when the system is set to dark, and the toggle is unchanged. Every changed slide, the changed sheets and the list of terms were examined as images. The visible text of the other slides and sheets is the same as in version 3.
+
+Slide 31, the generating model
+- The figure "One column, term by term" (was "One column at one site, term by term") shows column j as a whole: y_j = sum over a of lambda_aj W y_a + e*_j (was y_ij written with sums over the sites h and the columns a). Pointing at a term still shows the field part or the local part of column C.
+- Under the figure: "W y_a: at each site, the weighted average of column a at the neighbors" and "e*_j: the shocks of column j, one for each site" (were w_ih and e*_ij). The note on the blue term: "The blue term holds the shocks of column C, one for each site."
+
+Slide 33, preliminary results for RQ1 (1): the shift
+- The shift, in its detail: "after t and t' moves through W and Lambda", with the formula of equation (17) of the proposal: the sum over (t, t') other than (0, 0) of c_tt' (Lambda^t)' Sigma_G Lambda^t', where c_tt' depends only on W.
+- On L: "The test rejects with probability tending to alpha; the BIC leaves the parent out, with probability tending to one."
+- The drawing "Origin of the shift": "after t moves" and "after t' moves" (were "steps").
+
+Slide 34, preliminary results for RQ1 (2): the variance factor
+- The key equation: kappa = tr(R1 R2)/n = n/n_eff (equation (18) of the proposal; R1 and R2 as on slide 27).
+- Rows of Y: "Can be correlated" (was "Correlated").
+- The note under "Both learners decide by r": "the shift can move the value that r is close to; in the special case, kappa multiplies its variance, approximately."
+- The summary table: "can be correlated", "about kappa/n", "about 1/n", and for L "rejects, probability tending to alpha".
+
+Slide 38, derivations and the minimum for the thesis
+- "assumed: The normal limit of r when the rows are correlated, in a special case." and "first order: The variance of r, derived in the same special case." (Section 5.2 of the proposal).
+- The route of the derivations: the second box is "each table, with the shocks: Y = E* + W E* Lambda + ..., L = E*" (was "covariance at one site"); the third, "the covariance the tests read, of Y, and of L". Appendix B covers the first three boxes and Appendix C the last (were two and two), as in version 4 of the proposal.
+
+Sheets
+- "What generates the table?": the whole equation shows column j as a whole, and the model solved for the shocks, Y = E* + W E* Lambda + W^2 E* Lambda^2 + ... (proposal, Appendix B, step 7). The panel on Lambda: "column j of W Y Lambda = sum over a of lambda_aj W y_a".
+- "How is the table decomposed into two parts?": the field parts, column j, f_j = sum over a of lambda_aj W y_a; the local parts with the exact filter, L = Y - W Y Lambda = (W Y Lambda + E*) - W Y Lambda = E* (proposal, Appendix B, step 8). Were written entry by entry.
+- "What covariance do the tests read from each table?": the whole equation now follows Appendix B in five items: the model solved for the shocks (steps 1 to 7); the local parts and M_L = Sigma_G (steps 8 to 10); one rule for the shocks, E[E*' A E*] = tr(A) Sigma_G (steps 11 to 13); the original columns, M_Y = Sigma_G + shift (steps 14 to 19); the column means. The panel on the shift shows the formula of equation (17), the meaning of t, t' and c_tt', and the two cases where the shift changes no correlation. The panel on M_L: "rejects with probability tending to alpha". Source: "Proposal, Appendix A, equations (16) and (17), and Appendix B". The covariance at one site, the sums over sites and columns, and the entries of W^t and Lambda^t are removed.
+- "How does the variance of r change when the rows are correlated?": the key equation shows kappa = tr(R1 R2)/n = n/n_eff. The panel on Var(r) now shows the derivation of Appendix C in two items: the special case, y_1 = G_1 e_1 with R_1 (steps 12 to 15), and the first-order variance tr(R1 R2)/n^2 (steps 16 to 18). The panel on kappa: kappa = tr(R1 R2)/n, approximately n Var(r). The whole equation: "The test rejects independence" (was "keeps the edge"); "On L ... kappa = 1, and the probability is alpha". Source: "Proposal, Appendix A, equation (18), and Appendix C".
+- Outline of part 4, slide 34: "In a special case, correlated rows multiply the variance of r by about kappa."
+- Outline of part 6, slide 38: "Assumed: the normal limit with correlated rows, in a special case; the variance of r is derived to first order in the same case."
+
+List of terms
+- kappa: "kappa = tr(R1 R2)/n = n/n_eff; to first order, the variance of r divided by the variance that the test assumes".
+- w_ih: "W y_a: at each site, the weighted average of column a at the neighbors" (was the entry of W^t, "t steps along the network").
+- Lambda: the entry of Lambda^t is removed.
+- E*, e*_j; F, f_j; L, l_j: column j in place of the entry (i, j).
+- New: "t, t': numbers of moves of a shock" and "c_tt': the weight of the pair (t, t') in the shift; it depends only on W".
+
+Not changed
+- All other slides and sheets, the drawings and the interactive figures, the order of the slides, and patch_deck.py.
+- The three figures that version 4 of the proposal adds to Appendices A, B and C are not added here. The presentation shows the same ideas on its own slides: the shift on slide 33 ("Origin of the shift"), the correlated rows and the wider spread of the correlation on slides 21 to 27.

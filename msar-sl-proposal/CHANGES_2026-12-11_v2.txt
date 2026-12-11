@@ -1,0 +1,24 @@
+Changes of 11 December 2026, version 2: the problem statement (Section 1.2) names the variance factor first
+
+Instruction applied
+- The author asked, on 11 December 2026, to switch "1. The shift of the covariance" and "2. The variance factor: kappa" in the HTML presentation and in the proposal, because the variance factor introduces spatial dependence more naturally. The HTML presentation of 11 December 2026, version 4, has the same order on its slides 21 to 29.
+- The author also asked to avoid compulsive counting; the caption of Figure 2 no longer starts with "The two quantities".
+- No result, number, equation number, figure or table number changes. No simulation was run.
+
+Result
+- 41 pages, as in version 1 of 11 December 2026. Compiled with pdfLaTeX and BibTeX: no error, no undefined reference or citation; the same two hyperref warnings and the same underfull line as version 1. The formatted bibliography (msar_sl_thesis_proposal.bbl) is unchanged. The text of the PDF differs from version 1 only in the places below.
+
+Section 1.2, Problem statement
+- First sentence: "Spatial dependence can reach a learner through correlated rows and through a shift of the covariance (Figure 2)." (was "through a shift of the covariance and through correlated rows").
+- The description list: "The variance factor, kappa." comes first, then "The shift of the covariance, Delta-bar." The text of each item is unchanged. The paragraph after the list, "The shift can be written for one site ...", now follows the item on the shift directly.
+- Figure 2: "1. The variance factor: kappa" on the left, "2. The shift of the covariance: Delta-bar" on the right (were "2." on the right and "1." on the left). The drawings are unchanged; only their places and numbers are swapped.
+- Caption of Figure 2: "The quantities through which spatial dependence reaches the learner. Left, the variance factor kappa, drawn for kappa > 1: ... Right, the shift Delta-bar: ..." (was "The two quantities ... Left, the shift ... Right, the variance factor ..."). The sentences about each quantity are unchanged.
+
+Not changed, waiting for the author's decision: these places still name the shift before the variance factor
+- Abstract: "through a shift Delta-bar of the covariance that both learners read, and through a variance factor kappa".
+- Section 1.6, significance: "The thesis aims to name the two quantities that a user of PC or GES on spatial data has to consider: a shift of the covariance, ..., and a variance factor of correlated rows" (this sentence also counts).
+- Table 3, row RQ1, expected result: "the shift Delta-bar of the covariance and the variance factor kappa".
+- Section 6.1, first contribution: "through the shift Delta-bar of the covariance ... and through the variance factor kappa".
+- Appendix A, the preliminary results for RQ1: "1. The shift Delta-bar of the covariance." then "2. The variance factor kappa of correlated rows." The HTML presentation keeps the same order in its preliminary results for RQ1 (slides 39 to 42).
+- Appendix B, the figure of where one shock is in the two tables (notes "1." on the shift and "2." on kappa), and Appendix C, the figure note "1. The shift moves the center".
+- Section 3 already names kappa first (strategy 1 and Table 2).

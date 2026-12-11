@@ -1,0 +1,33 @@
+Changes of 11 December 2026, version 3: the variance factor first in the abstract, Section 1.6, Table 3, Section 6.1 and Appendix A
+
+Instruction applied
+- The author agreed, on 11 December 2026, to put the variance factor before the shift of the covariance in the places that still named the shift first after version 2: the abstract, Section 1.6, Table 3, Section 6.1, and the preliminary results for RQ1 (Appendix A). The HTML presentation of 11 December 2026, version 5, has the same order.
+- The author also asked to avoid compulsive counting; the sentences changed here no longer count.
+- No result or number changes. No simulation was run.
+
+Result
+- 41 pages, as in version 2. Compiled with pdfLaTeX and BibTeX: no error, no undefined reference or citation; the same two hyperref warnings and the same underfull line as version 2. The formatted bibliography (msar_sl_thesis_proposal.bbl) is unchanged.
+- Equations (16) to (18), in Appendix A, are renumbered, because the variance factor now comes first: kappa = tr(R_j R_k)/n = n/n_eff is now (16) (was 18); M_Y = Sigma_G + Delta-bar, M_L = Sigma_G is now (17) (was 16); the sum for Delta-bar is now (18) (was 17). The references inside the proposal follow. The Beamer slides of 11 December 2026 cite the new numbers.
+
+Abstract
+- "... reaches both learners through a variance factor kappa = n/n_eff from correlated rows, and through a shift Delta-bar of the covariance that both learners read. The variance factor is derived in a special case; when kappa > 1, a test at a fixed level rejects a true zero too often. With the shift, the learners read ..." (the sentence on the variance factor moved before the sentence on the shift; both sentences are unchanged).
+
+Section 1.6, Significance
+- "The thesis aims to name the quantities that a user of PC or GES on spatial data has to consider: a variance factor of correlated rows, which an effective sample size corrects for a pair of columns, and a shift of the covariance, which no correction of the test removes." (was "the two quantities", with the shift first).
+- "Section 3 shows which of these quantities each strategy of earlier work addresses." (was "which of the two quantities").
+
+Table 3, row RQ1, expected result
+- "Preliminary, to be checked (Appendix A): the variance factor kappa of correlated rows and the shift Delta-bar of the covariance; ..."
+
+Section 6.1, first contribution
+- "... through the variance factor kappa = n/n_eff of correlated rows and through the shift Delta-bar of the covariance that both learners read (Appendices B and C)."
+
+Appendix A
+- Opening paragraph: "From a table, a learner uses its number of rows n, which it treats as a number of independent rows, and its sample covariance, from which it computes partial correlations and the score (Section 2.5). A table can therefore mislead a learner: its rows are not independent, or its covariance is not the covariance of the graph inside a site." (was "A learner uses two things from a table: ..." and "in two ways", with the covariance first).
+- Figure 4, the route: in the middle column, the variance factor is on the left and the shift on the right; the boxes of the third row say "rows that can be correlated, covariance Sigma_G + Delta-bar" and "independent rows, covariance Sigma_G". Caption: "The boxes in the middle are effects that can occur" (was "The two boxes in the middle are two effects").
+- "1. The variance factor kappa of correlated rows." now comes first, then "2. The shift Delta-bar of the covariance."; their text is unchanged.
+- The paragraph after them: "In the special case, kappa multiplies the variance of r-hat, approximately; the shift Delta-bar can move the value that r-hat is close to." (the two halves swapped).
+- Table 6: the rows on the rows and on the variance of r-hat come before the row on the covariance the tests read.
+
+Not changed
+- Appendix B, the figure of where one shock is in the two tables (its notes "1." on the shift and "2." on kappa), and Appendix C, the figure note "1. The shift moves the center": they follow the order of the derivation.

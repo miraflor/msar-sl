@@ -1,0 +1,50 @@
+Changes of 11 December 2026, version 5, to the HTML presentation: Section 3 is the problem statement; the preliminary results for RQ1 start with the variance factor; every slide fits at the author's screen, also with a "+" open; the corrections from the review of the bibliography
+
+The presentation still has 51 slides. The proposal is changed separately (same day, version 3); the Beamer slides are changed separately too.
+
+Reason: the author agreed, on 11 December 2026, to the following.
+- Rename Section 3 to "Problem statement" on its slides and in the outline.
+- Put the variance factor first in the preliminary results for RQ1 and in the other places that still named the shift first.
+- Make slides 32 and 37 fit at 1216 x 691, and fix the slides that became too tall with a "+" open.
+- Apply the corrections from the review of the bibliography (sets A and B, in the proposal since version 1 of 11 December 2026).
+
+Checked: built from the source without a KaTeX error; no message in the browser console; every slide number in the outline, its sheets and the text points at the slide it names (no mismatch), and each reference in the text was read; the light theme is still the default; patch_deck.py, katex.css, fonts.css and the fonts are unchanged. Every slide fits with its "+" details closed at 1216 x 691, 1280 x 720, 1366 x 768 and 1536 x 864; at 1216 x 691 every slide also fits with each "+" detail open, one at a time, and so do the changed slides at the other sizes. "Previously" is visible on every slide at 1216 x 691, 1280 x 720 and 1536 x 864. No displayed equation is wider than its box at the default size. The animation of slide 41 (was 40) still works, with Previous round. At 768 pixels wide no slide runs past the right edge (slide 37 did before).
+
+Section 3, "Problem statement"
+- Eyebrows: slide 21 "3 · Problem statement"; slides 28 and 29 "3 · Problem statement"; slides 30 to 32 "3 · Problem statement · related work"; slide 33 "3 · Problem statement · from the research gap". The outline row reads "Problem statement: Correlated rows, a shifted covariance; what earlier work leaves open." Its sheet has the same name. The top bar still says "What breaks".
+
+The preliminary results for RQ1, the variance factor first
+- New order: 39 the variance factor kappa [was 42]; 40 what the shift is [39]; 41 where the shift comes from [40]; 42 why the shift matters [41]. The titles are numbered (1) to (4) in this order.
+- Recap lines: slide 39 "The derivations. The learner is given Y, L and [L,F]."; slide 40 "On Y, with kappa = 8.2, a 5% test calls unrelated columns related 49% of the time; on L, kappa = 1."; slide 43 "On Y, the shift Delta-bar can give a false edge that more rows do not remove; on L, it is absent."
+- Slide 42: the line "next: kappa" is now "and kappa: A test corrected for kappa (slide 39) still finds this edge: the shift is in the covariance itself."
+- Slide 37, RQ1, expected result: "Preliminary, to be checked: the variance factor kappa and the shift Delta-bar. With the exact filter, neither is in L." The terms (filtering) and the sheet of Section 5 name kappa first too.
+
+Fit at 1216 x 691
+- Slide 37: fewer words in its cells; the "+" details of RQ3 are gone. RQ2A, expected result: "No gain is assumed. Reported: the paired differences, Y against L and L against the reference." RQ2B, method: "The same simulation, exact and estimated filters: the local block of [L,F] against L."; expected result: "Exploratory: no prediction, and no claim depends on it. Reported: the paired difference." (that more columns held fixed can remove a false or a true edge, and that false and missed edges are reported separately, is on slide 43). RQ3, method: "PC and GES on Y and L; GES on [L,F], exploratory. The band radius is checked."; expected result without "The cost of running the method is also reported." (slide 45 says it).
+- Slide 32: the table is wider and starts lower, so "Previously" shows; its rows are a little closer together.
+- Slides 30 and 31: the title block starts a few pixels lower, so "Previously" shows. On slide 30 the hidden sentence after "this thesis" is removed; the cards and the sheets of strategies 2 and 3 say the same. On slide 31 the card of strategy 5 is wider than the other cards.
+- Slides 43 and 50: the left column is wider. Slide 43, the "+" of "in advance": "625 data sets per cell: a Monte Carlo standard error of at most 0.02 on any rate. Means and paired differences come with their standard errors, over the data sets where both tables gave a graph. Failures are recorded, never repaired, and counted in every rate."
+- Slide 28: the "+" on kappa no longer repeats "The test still uses n = 900".
+
+The corrections from the review of the bibliography
+- References: Li, H., Madrid Padilla, O. H. & Zhou, Q. (2024) (was "Padilla, O. H. M."); Lyu et al. (2026), "cross-sectional".
+- Slide 30, strategy 3: "The graph is learned with R (Zhou), together with R when the order of the nodes is known, or after removing R when it is not (Li, Madrid Padilla & Zhou)."
+- Sheet of strategy 1: Lee and Ogburn are no longer part of the method; a separate line says that they show the same false associations, and invalid inference, under network dependence, and give no effective sample size.
+- Sheet of strategy 2: "The filters do not estimate an effect of one variable on another variable at a neighboring site, and these works do not discuss such effects." (was: such an effect "is spatial variation too, and it is removed with the rest").
+- Sheet of strategy 3: Li, Madrid Padilla and Zhou estimate the DAG together with the correlation among the observations when the order of the nodes is known; when it is not, they decorrelate the data and run a classical DAG learner.
+- Strategy 5, card and sheet: methods that estimate the effect of a given treatment on a given outcome; methods that test the direction, or measure the strength, of a causal relation ("a pair: does x cause y, and how strongly, from two maps?"; Lyu et al. 2026 added to the citations); what is not covered concerns the methods cited.
+- Sheet of strategy 6: the thesis uses "a related model" (was "the same model class").
+- Slide 32: "Effect between sites: not estimated (2)" (was "removed with it"); in the table, row 2 "not estimated" (was "removed").
+- Slide 17, its sheet and its figure: one test that finds a relation does not keep an edge in PC. "Bigger than 1.96: called related. Smaller: remove the line."; "An unrelated pair is wrongly called related 5% of the time."; the figure says "called related" outside the band (was "keep the edge").
+- Slide 19, GES: "With many independent rows, and a distribution faithful to the true DAG, the true one."
+- Sheet of d-separation: faithfulness holds for almost all coefficient values "in linear Gaussian models".
+- Assumptions of the model: the "absolute" row and column sums are bounded.
+- Slide 28: the example in the text, at rho = 0.9, "uses the first-order formula and a normal approximation" (was "is exact").
+- Terms: the structural Hamming distance is "here, its version for skeletons".
+
+No compulsive counting: "Related work · strategy 1 of 6" and the others read "Related work · strategy 1" and so on; the PC figure says "step 1" to "step 5" without "of 5", and "all steps done"; the terms say "Matrices about pairs of columns" (was "Four matrices ..."); the sheet of Section 5 says "graph recovery from the input tables" and "spillover matrices of several shapes and strengths; grids of 400 and 1,600 sites and the road-and-ferry W" (was "four shapes, three strengths, two grids").
+
+Not changed
+- Slide 21 now has "3 · Problem statement" above its title "Problem statement: spatial dependence", so the words appear twice; the title is the one the author asked for.
+- The top bar still says "What breaks" for Section 3.
+- At 412 pixels wide (a phone), slide 28 runs 70 pixels past the right edge, as before.

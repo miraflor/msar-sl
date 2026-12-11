@@ -1,0 +1,52 @@
+Changes of 7 December 2026, version 3: the title, "filtering" as the name of the method, and the joint table as an exploratory analysis
+
+Instructions applied
+- Decisions of the author on 7 December 2026: the title is "Multivariate Spatial Autoregressive Filtering for Structure Learning", with no subtitle. The joint table [L,F] stays, in the simulation study and in the application, as an extra exploration that can lead to future work.
+- Two words are kept apart. "Decomposition" names the step that gives the two parts of each column, Y = L + F. "Filtering" names the method of the title: the learner is given the local parts L in place of the original columns Y.
+- "Exploratory analysis" is used in its sense in statistics: no result is assumed in advance, no claim of the thesis depends on the answer, the answer is reported as a description, and it may suggest future work. The joint table and RQ2B are an exploratory analysis in the simulation study and in the application.
+- The label RQ2B and the wording of the four research questions are not changed. No mathematics is added or removed. The design of the study, the data and every number are those of version 2.
+
+Result
+- 49 pages, as before; the main text ends on page 21, as before. Sections, tables, figures, equations and appendices keep their numbers.
+- Section 4 is now "The model and the filter" (was "The model and the decomposition"). Section 4.2, "The decomposition and the three tables", and Section 5.4.3, "The model and the decomposition", keep their titles, because they describe the step that gives the two parts.
+- No undefined reference, no overfull box. The references are unchanged. The check scripts in checks/ are unchanged.
+- Length: 24,843 words in the text of the PDF (24,687 in version 2). The sentences that mark the joint table as exploratory are longer than the passages removed.
+
+The title
+- Title page, the title stored in the PDF, the first line of the main file and the first line of README.txt.
+
+"Filtering" as the name of the method
+- Abstract: "Filtering gives the learner the local parts L in place of the original columns Y." (was "The learner is then given three tables: ...").
+- 1.2, last paragraph: "A frequent response to spatial dependence is to remove it before the analysis, which is filtering (strategy 2 of Section 3.3)."
+- 1.3: "The decomposition follows from the model; it does not show that two separate causes exist. Giving the learner the local parts in place of the original columns is the multivariate spatial autoregressive filtering of the title." (was "This is the multivariate spatial autoregressive decomposition of the title."). Then: "A structure learner is then given the original columns Y and the local parts L, the filtered table (Figure 3)."
+- Figure 3, caption: "Filtering before learning" (was "Filtering and decomposition before learning"); L is "the filtered table" (was "filtering alone"); "RQ1 and RQ2A compare Y and L; RQ2B concerns [L,F]; RQ3 applies the same tables to real data."
+- 1.5, objective 1: "the decomposition, the filter and the three tables".
+- 4.2: "The learner is given Y, the original columns, and L, the filtered table."
+- 5.4.4, "Reported": the spatial dependence of each column "before and after filtering" (was "before and after the decomposition").
+- 6.1: "how much spatial dependence the filter removes". 6.2: unmeasured regional factors "are not removed by the filter".
+- Appendix E: a new row, "filtering: the learner is given the local parts in place of the original columns". The two rows "exact filter" and "estimated filter" are now one row, to keep the appendix on two pages.
+- Kept: "nothing is discarded" (1.3), as a property of the decomposition, Y = L + F at every site.
+
+The joint table and RQ2B as an exploratory analysis
+- Abstract: "A third table with both parts together, [L,F], is studied as an exploratory analysis."
+- 1.3: "A third table, [L,F], keeps the removed part as additional columns, for an exploratory analysis (Section 1.4)." Figure 3, caption: "[L,F]: the removed part kept as columns, for the exploratory analysis."
+- 1.4: the label is "RQ2B (exploratory)"; the question is unchanged. Added after the questions: "RQ2B is exploratory, here and in the application (Section 5.4.4): no result is assumed, no claim of the thesis depends on its answer, and the answer may suggest future work."
+- 3.5, Table 2, row "Asked here": "estimated without restrictions (identification assumed), then removed; kept as columns in an exploratory analysis" (was "..., and kept as columns").
+- 4.2: "A third table, [L,F], the local and field parts side by side, keeps the removed part as additional columns, for the exploratory analysis of RQ2B."
+- 5.1, Table 3. Row RQ2B: the label is "RQ2B, exploratory"; the expected result starts with "Exploratory: no prediction, and no claim depends on it." Row RQ3: "Five graphs on one real table, the fifth exploratory"; the expected result is "The associations in the graphs from L that remain at all three radii, which learner finds each, and the cost of running the method."
+- 5.2, the minimum for the thesis: "Exploratory, and not part of the minimum: RQ2B, the joint table [L,F], with exact and estimated filters." (was "RQ2B: the joint table [L,F], with exact and estimated filters.")
+- 5.3, aims: "(1) For RQ2A, measure how far the graphs learned from Y and L are from the true graph ... (2) For RQ2B, as an exploratory analysis, do the same for [L,F]. (3) Record the cost." Question (4): "For RQ2B, as an exploratory analysis: does the block of local parts of [L,F] differ from L, in false edges and in missed edges?" The methods, the targets and the measures are unchanged: each simulated data set still gives the three tables, and each table is still given to PC and to GES.
+- 5.4.4: "Five graphs: PC and GES on Y; PC and GES on L; and, as an exploratory analysis, GES on [L,F]." Added: "The graph from [L,F] is exploratory: a search that does not finish is reported as not finished, and no reported association depends on it." "Reported" now starts with "The associations in the graphs from L that remain at all three radii, and which learner finds each; for the exploratory graph from [L,F], the edges among the local parts that differ from the graph from L".
+- 6.1, contribution 2: "and, as an exploratory analysis, of whether keeping the field parts as columns changes the graph among the local parts".
+- 6.4, last paragraph: "An exploratory search on the joint table that does not finish is reported as not finished (Section 5.4.4)." (was "If the searches on the 74-node joint table do not finish, the restriction used is declared and reported."). The two sentences before it are shorter by a few words, so that the paragraph keeps its four lines.
+- Appendix D: "and on [L,F], the table of the exploratory analysis (RQ2B), only the edges among the local parts".
+- Appendix E: "RQ2 names RQ2A and RQ2B together; RQ2B is exploratory"; [L,F] is "the joint table: local and field parts side by side (exploratory analysis)"; a new row, "exploratory analysis: no result is assumed and no claim depends on it; it may suggest future work".
+
+Removed
+- 1.2, last paragraph: "The removed part is then not analyzed. This thesis keeps it as additional columns, and asks whether they change the graph learned from what remains." The joint table is no longer part of the problem statement; Section 1.3 introduces it as the exploratory analysis.
+- 1.3 and 4.2: the words "filtering alone" for the table L.
+
+Consequences of these changes that the author may wish to check
+- The associations that the application reports are now stated as those "in the graphs from L". This follows from "no claim depends on the exploratory analysis": an association is not reported because it appears only in the graph from [L,F].
+- The check of the band radius is as in version 2: the model is fitted again with a shorter and a longer radius, and the graphs from L and from [L,F] are learned again at each radius. Learning the exploratory graph only at the main radius would be less work; this was not decided, so it is not applied.
+- In the simulation study the joint table is still given to PC and to GES, with exact and estimated filters, as in version 2. Only its status changes: it is outside the minimum for the thesis.

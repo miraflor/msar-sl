@@ -1,0 +1,39 @@
+Changes of 11 December 2026: the Gaussian conditional distributions in Section 1.1; the corrections from the review of the bibliography
+
+Instructions applied
+- Decisions of the author on 11 December 2026: (1) show the Gaussian conditional probability distributions of the Gaussian Bayesian network, as slide 7 of the HTML presentation now does; (2) apply to the proposal the two sets of corrections proposed on 10 December 2026 after the review of the bibliography: set A, errors, and set B, precision.
+- No result, number, equation number, figure or table number changes. No simulation was run. The HTML presentation of 11 December 2026 has the same distributions on slide 7; it and the Beamer slides do not have the corrections of sets A and B yet.
+
+Result
+- 41 pages (version 4 of 7 December 2026: 40). The new text adds about a page to the main text: Section 4 starts on page 14 (was 13), Section 5 on page 15 (was 14), Section 6 still on page 19, the statement on AI assistance on page 21 (was 20) and the references on page 22 (was 21); every appendix starts one page later.
+- Compiled with pdfLaTeX and BibTeX: no undefined reference or citation; the same two hyperref warnings as version 4. The new displays have no numbers, so equations (1) to (18) keep theirs. The formatted bibliography (msar_sl_thesis_proposal.bbl) is regenerated.
+
+Section 1.1, after equation (2): the Gaussian conditional distributions
+- New text: the same model written with distributions. Given its parents, each column is normal; its mean is the weighted sum of its parents, and its variance is the variance of its noise. These are the Gaussian conditional probability distributions of a Gaussian Bayesian network, and the density of a row is their product. For the chain (1): P(A_i, B_i, C_i) = N(A_i; 0, sigma_A^2) N(B_i; beta_BA A_i, sigma_B^2) N(C_i; beta_CB B_i, sigma_C^2), with P(A_i), P(B_i | A_i) and P(C_i | B_i) written under the three factors; N(x; mu, sigma^2) is defined as the normal density with mean mu and variance sigma^2, at x. In general: P(y_i1, ..., y_ip) = product over j of P(y_ij | y_i,pa(j)) = product over j of N(y_ij; sum over k in pa(j) of beta_jk y_ik, sigma_j^2), and equation (2) and this product state the same model.
+- The next sentence begins "Equation (2) is the same at every site" (was "The equation is the same at every site"), because a display now stands between them.
+
+Set A: errors
+- Li et al. (2024), the second author: refs.bib now has "Madrid Padilla, O. H." (was "Padilla, O. H. M."), so the reference list prints "O. H. Madrid Padilla" (was "O. H. M. Padilla").
+- Li et al. (2024), the method (Section 3.3, strategy 3): "When the order of the nodes is known, they estimate the DAG together with the correlation among the observations; when it is not, they use the estimated correlation to decorrelate the data, and a classical DAG learner is then run." (was: they "estimate the correlation among the observations, and remove it before a classical DAG learner is run").
+- Ahsan et al. (2023): pages 12164-12171 added to refs.bib.
+- Ahsan et al. (2022) is about representation and reasoning, not learning (Section 3.5): "Relational causal discovery (Maier et al., 2013; Ahsan et al., 2023) learns dependencies among the attributes of linked entities, including dependencies across a relation, and Ahsan et al. (2022) give rules for reading independencies from relational models with cycles".
+- Lee and Ogburn (2021) give no effective sample size: they are removed from the citation of strategy 1 (Section 3.3), and stay in Section 3.1, where they show the false associations under network dependence.
+- Strategy 2, what is not covered (Section 3.3): "Each variable is filtered on its own, so the filters do not estimate an effect of one variable on another variable at a neighboring site, and these works do not discuss such effects." (was: such an effect "is spatial variation too, and it is removed with the rest", which is this thesis's inference, not a statement of the cited works). The same change in the research gap (Section 3.5: "is not estimated (strategy 2)", was "is removed with it (strategy 2)") and in Table 2, row 2 ("not estimated", was "removed").
+- Section 2.3, Fisher's z-test: "At level alpha = 0.05 the test rejects independence when ..." (was "the edge is kept when ...": in PC, one rejection does not keep an edge). The consistency of PC when p grows also needs "the non-zero partial correlations ... not too close to zero" (Kalisch and Buhlmann, 2007), added beside the sparsity conditions.
+- Section 2.4, GES: its consistency is stated for "a distribution faithful to the true DAG", added to the conditions.
+- Section 4.1: the uniform bounds are on the absolute row and column sums of W and of (I - Lambda' (x) W)^(-1) (was "the row and column sums").
+
+Set B: precision
+- Section 3.1: Clifford et al. (1989) "approximated" the variance of the sample correlation (was "derived"); Dutilleul (1993) "refined this effective sample size in a modified t test" (was "modified the t test in the same way").
+- Section 3.1: "These numbers come from formula (11), which is first order, and the error rates also use a normal approximation." (was "These numbers are computed exactly from formula (11).").
+- Section 3.3, strategy 5: "Spatial causal inference includes methods that estimate the effect of a given treatment on a given outcome" (was "estimates the effect of one given treatment on one given outcome"); the cross-sectional methods "test the direction, or measure the strength, of a causal relation" (was "test the direction"), because Lyu et al. (2026) measure strengths; what is not covered now concerns "the methods of strategy 5 cited here".
+- Section 3.3, strategy 6: the thesis uses "a related model" to that of Hermes et al. (2025) (was "the same model class"), because their effects between sites can differ by the type of neighboring location.
+- Section 2.1: "In linear Gaussian models, faithfulness fails only on a set of parameters of measure zero" (the setting of Uhler et al., 2013, was not stated).
+- Section 2.3: Fisher's transformation makes the variance of the partial correlation "approximately the same whatever its value" (was "no longer depends on its value").
+- Section 5.3: the main measure is "the skeleton version of the structural Hamming distance" (Tsamardinos et al., 2006 define it on partially directed graphs).
+- Appendix B, outline of the steps: "(the Neumann series expansion)" names the step that puts the model into itself.
+- Lyu et al. (2026): the title in refs.bib has "Cross-Sectional", with the hyphen of the publisher's record.
+
+Not changed
+- The points of the review that were judged wrong or unnecessary on 10 December 2026: "targets" stays (Morris et al. title the section "Estimands and other targets"); the sentence on Flaxman et al. keeps the PC algorithm, which they used, and "closest earlier work in its order of operations"; the sentence on Zhou (2014) is already right; only row 2 of Table 2 changes; the qualifiers on Lee (2004) and Yang and Lee (2017) stay; the pages of Maier et al. (2013) stay in the note of the 2026 reissue.
+- Other rewordings of the review that were not in sets A and B, and the optional additions (the DOI of Hermes et al., the article number of Kalisch and Buhlmann).

@@ -1,0 +1,72 @@
+Changes of 5 December 2026: RQ1 rewritten around Appendices A and B; the three cases removed
+
+Instructions applied
+- RQ1 is exactly: "Through which quantities does spatial autocorrelation reach the decisions of PC and BIC?"
+- The three cases are removed from the whole proposal. The simulation settings are stated by the shape of the spillover matrix.
+- The proposal's notation is used in the appendices.
+- The local part is the full-spillover local part, L = Y - W Y Lambda, throughout.
+- RQ2 keeps only "raw against filtered" (Y against L) and the joint table [L, F], redefined for the full-spillover split.
+- The corollary for one spillover strength (Lambda a multiple of the identity) is not included.
+
+Abstract
+- Rewritten: the question, the model (multivariate spatial autoregression with shocks that follow a DAG inside a site), the two quantities (the shift Delta-bar and the variance factor kappa = n / n_eff), and the three workstreams.
+
+Section 1
+- Problem statement: the two "effects" are restated as the two quantities: the covariance shifts (Delta-bar); the rows repeat each other (kappa). Figure 2 caption and panel titles changed to match.
+- Proposed approach: one multivariate spatial autoregression for all columns replaces one spatial Durbin model per column. Figure 3: node text and caption changed.
+- RQ1: his wording. RQ2: new draft wording (see "Judgement calls"). RQ3 unchanged.
+- Objectives: four instead of six. Significance and Scope rewritten for the new model.
+
+Section 2
+- Only the cross-reference at the end of Section 2.5.
+
+Section 3
+- 3.1: "What this leaves open" restated in terms of kappa and Delta-bar; the reference to the removed Appendix A.4 dropped.
+- Strategy 1 and Strategy 3: restated without the cases. The sentence that made a common decorrelation a comparison method is removed.
+- Strategy 6, Table 2 (Li 2024 and Hermes 2025 rows), the paragraph after Table 2, the research gap paragraph, Table 3 (last row) and the gap question: rewritten, because the thesis now uses the same model class as strategy 6.
+
+Section 4 (rewritten)
+- 4.1: Assumption 1 now refers to (I - Lambda^T kron W)^{-1}.
+- 4.2: the generating model Y = W Y Lambda + E*, rows of E* independent N(0, Sigma_G); Assumption 2 (structure); Definition 1 (target); a paragraph on why the thesis keeps the name "spatial Durbin decomposition" (equation 17).
+- 4.3: the split F = W Y Lambda, L = Y - F; exact and estimated (quasi-maximum likelihood) filters; identification assumed; columns centred.
+- 4.4 (new): the answer to RQ1, with Table 4.
+- 4.5: the illustrative simulation recomputed with the full-spillover filter. Column Y is unchanged (same data). L for (c) is now 95.8% (was 0.0% with the per-column filter). A column with the exact population partial correlation of A and C given B in M_Y is added (0.000, 0.213, 0.710), and the measured rejection rate of the test of A and C given B on Y in setting (a) (48.9%).
+- Removed: Section 4.4 "When is filtering alone enough?", the case definitions, Figure 4 (case 3), the common-factor condition (equation 25 of the old version).
+
+Section 5
+- Design table: RQ1 by derivation (done); RQ2 in two parts; RQ3.
+- 5.2 "Workstream 1: derivations" replaces "proofs": what is written, what rests on assumptions, what the thesis needs at minimum.
+- 5.3: aims, factors, methods, measures and predictions restated for RQ2. Factors: shape of the spillover matrix (zero, a multiple of the identity, diagonal, diagonal with entries between columns) and its largest absolute eigenvalue in {0.3, 0.6, 0.9}. Main measure: structural Hamming distance, with its relative reduction (equation 21). Removed: the population (oracle) level, the two comparison methods, the calibration measure, the bias of each rho-hat.
+- 5.4: no covariates and no context node; columns centred; one radius for all columns, chosen by the BIC of the multivariate model; 144 nodes in the joint table; radius check reduced to one step shorter and longer; Lambda-hat reported.
+- 5.5: the multivariate estimator is stated as "to be added to sfsl".
+
+Section 6
+- Contributions: three instead of four; the "conditional guide" removed.
+- Limitations: the spillover matrix (5,184 entries, identification assumed); town size as a common cause; the derivations' assumptions.
+- Work done and work plan: dated 5 December 2026; code "partly done"; derivations "written"; risks restated.
+
+Appendices
+- A and B are the new appendix (msar_appendix.tex) in the proposal's notation and sectioning. Removed from it: the covariates X B, the intercept and the assumption "Equal means" with the sections that used it (the spread of the means), because the model has no covariates and the shocks have mean zero. Added to it: one sentence and equation (152), n_eff = n / kappa, linking kappa to formula (11) of Section 3.1.
+- C: the run sheet, by shape of the spillover matrix, and the planned settings of the application.
+- D: the symbols of the main text.
+- Removed: the old Appendix A (draft calculations: definitions, Lemma 1, Propositions 1-3, Examples 1-2, Attempted proposition 1, open questions, and the tables of status and of evidence), the old Appendix B (derivations of those results), and their scripts.
+
+Checks
+- New: appendix_checks.py (with output).
+- Changed: illustrative_sim.py now uses the full-spillover filter and also reports the rejection rate of the test of A and C given B on Y (with output).
+- Removed: population_checks.py, formula_checks.py, cyclic_check.py, cyclic_check2.py, ring_checks.py, review_checks.py, estimated_filter_check.py (they computed the removed results).
+
+Bibliography
+- Added: Anderson 2003, Fisher 1924, Jenish and Prucha 2009, Mityagin 2020, Horn and Johnson 2013 (cited in Appendices A and B).
+
+Judgement calls (for the author to confirm)
+1. Title kept ("Spatial Durbin Decomposition"); Section 4.2 shows that the model with the DAG inside a site is a system of spatial Durbin equations.
+2. sfsl: the multivariate estimator of Lambda is written as "to be added". If it already exists, Sections 1.6, 5.5 and 6.3-6.4 need one line each.
+3. Application: one radius for all columns, chosen by the BIC of the multivariate model (the per-column radius has no meaning with one W).
+4. Application: 72 columns give 5,184 spillover parameters; identification risk is stated in Section 6.2, and the fallback (18 and 36 columns) in Section 6.4.
+5. Columns centred instead of an intercept; exact when every row of W adds to one.
+6. RQ2 wording is a draft.
+7. The old per-column evidence (the ring example table) and its scripts are removed, not kept as superseded material.
+8. BIC parameter count in Appendix B: "no intercept is fitted" (the columns have mean zero), to agree with Section 2.4.
+9. Section 5.4 and 6.2: with no covariates, the size of a town is named as a common cause of all columns.
+10. Simulation: the population (oracle) level and the two comparison methods are removed, following "raw against filtered only".

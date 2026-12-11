@@ -1,0 +1,96 @@
+%######################################################################
+\section[The covariance the learner reads \texorpdfstring{\mbox{(preliminary results for RQ1)}}{(preliminary results for RQ1)}]{The covariance the learner reads\\(preliminary results for RQ1)}\label{app:rq1}
+%######################################################################
+
+These results are preliminary: every step still has to be checked. The results of Appendix~\ref{app:cov} are exact under the model. The results of Appendix~\ref{app:tests} hold for large $n$ and concern one decision at a time; its formula for the variance is an approximation, derived in one special case, and the conditions of the normal approximation used there have not been verified.
+
+From a table, a learner uses its number of rows $n$, which it treats as a number of independent rows, and its sample covariance, from which it computes partial correlations and the score (Section~\ref{sec:shared}). A table can therefore mislead a learner: its rows are not independent, or its covariance is not the covariance of the graph inside a site. Appendices~\ref{app:cov} and~\ref{app:tests} derive, step by step, what holds for the original columns $Y$ and for the local parts $L$, and what follows for Fisher's $z$-test of PC and for the BIC of GES. Figure~\ref{fig:route} shows the route.
+
+% ---- figure: route (begin) ----
+\par\medskip
+\noindent\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  tb/.style={draw=ink2,rounded corners=2pt,minimum height=0.95cm,align=flush center,fill=white,inner sep=3pt},
+  ar/.style={-{Latex[length=2mm]},thick,color=ink2},
+  hd/.style={font=\scriptsize,align=flush left,anchor=west,text width=3.4cm,inner sep=0pt}]
+% the two appendices as two bands
+\draw[rule,rounded corners=3pt,fill=band] (-0.15,-1.1) rectangle (15.72,-4.25);
+\draw[rule,rounded corners=3pt,fill=band] (-0.15,-4.45) rectangle (15.72,-8.75);
+% row 1: the model
+\node[hd] at (0,0) {\textbf{The model}\\ equation~\eqref{eq:msar}};
+\node[tb,text width=11.75cm] (M) at (9.625,0) {$Y=WY\Lambda+E^{*}$\\[-1pt]{\scriptsize the shocks $E^{*}$ follow the graph inside a site: covariance $\SigG$, independent rows}};
+% row 2: each table written with the shocks
+\node[hd] at (0,-1.9) {\textbf{Each table written with the shocks}\\ Appendix~\ref{app:cov}, steps~\ref{st:b-model} to~\ref{st:b-local}};
+\node[tb,text width=7.45cm] (Y) at (7.475,-1.9) {Original columns:\\ $Y=E^{*}+WE^{*}\Lambda+W^{2}E^{*}\Lambda^{2}+\cdots$};
+\node[tb,text width=3.8cm] (L) at (13.6,-1.9) {Local parts:\\ $L=Y-WY\Lambda=E^{*}$};
+% row 3: what the learner reads
+\node[hd] at (0,-3.5) {\textbf{What the learner reads from each table}\\ Appendix~\ref{app:cov}, steps~\ref{st:b-LL} to~\ref{st:b-MY}};
+\node[tb,text width=7.45cm] (RY) at (7.475,-3.5) {rows that can be correlated\\ covariance $\SigG+\bar\Delta$};
+\node[tb,text width=3.8cm] (RL) at (13.6,-3.5) {independent rows\\ covariance $\SigG$};
+% row 4: the sample partial correlation
+\node[hd] at (0,-5.6) {\textbf{The sample partial correlation $\hat r$ where the graph gives no dependence}\\ Appendix~\ref{app:tests}, steps~\ref{st:c-settle} to~\ref{st:c-kappa}};
+\node[tb,text width=3.55cm] (SH) at (9.425,-5.6) {the shift can remove\\ the zero: $\hat r$ is then\\ close to $r\neq0$};
+\node[tb,text width=3.55cm] (VR) at (5.525,-5.6) {special case, true zero:\\ the variance of $\hat r$\\ is about $\kappa/n$};
+\node[tb,text width=3.8cm] (CL) at (13.6,-5.6) {$\hat r$ is close to $0$,\\ with variance about $1/n$};
+% row 5: one decision
+\node[hd] at (0,-7.65) {\textbf{One decision of the test or of the BIC}\\ Appendix~\ref{app:tests}, steps~\ref{st:c-shiftY}, \ref{st:c-shiftL}, \ref{st:c-reject} and~\ref{st:c-bicdep}};
+\node[tb,text width=3.55cm] (DS) at (9.425,-7.65) {the test rejects and\\ the BIC rises, with a\\ probability that\\ tends to one};
+\node[tb,text width=3.55cm] (DV) at (5.525,-7.65) {a true zero is rejected\\ with a probability that is\\ not $\alpha$: $2\bigl(1-\Phi(\zeta/\sqrt\kappa)\bigr)$};
+\node[tb,text width=3.8cm] (DL) at (13.6,-7.65) {a true zero is rejected\\ with a probability that\\ tends to $\alpha$; the BIC falls\\ with a probability that\\ tends to one};
+% arrows
+\draw[ar] (M.south -| Y) -- (Y);
+\draw[ar] (M.south -| L) -- (L);
+\draw[ar] (Y) -- (RY);
+\draw[ar] (L) -- (RL);
+\draw[ar] (RY.south -| SH) -- (SH);
+\draw[ar] (RY.south -| VR) -- (VR);
+\draw[ar] (RL) -- (CL);
+\draw[ar] (SH) -- (DS);
+\draw[ar] (VR) -- (DV);
+\draw[ar] (CL) -- (DL);
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{The route of Appendices~\ref{app:cov} and~\ref{app:tests}. Left: what each row is, and where it is derived. Middle: the original columns $Y$. Right: the local parts $L$. The last two rows concern a pair of columns for which the graph gives no dependence (a zero partial correlation in $\SigG$). The boxes in the middle are effects that can occur; they do not occur for every pair of columns. The box on the variance holds in the special case of Appendix~\ref{app:tests}: two independent columns, no column held fixed, and a normal approximation that is assumed. All results for $L$ are for the exact filter.}
+\label{fig:route}
+\end{minipage}
+\par\medskip
+% ---- figure: route (end) ----
+
+\textbf{1. The variance factor $\kappa$ of correlated rows.} A shock at one site can reach several sites, so the rows of $Y$ can be correlated; the rows of $L$ are independent. The variance of the sample correlation of two columns can then differ from the $1/n$ that the test assumes. In the special case of Appendix~\ref{app:tests} (two columns with uncorrelated shocks, no conditioning column, no spillover between different columns), it is approximately $\kappa/n$, with
+\begin{equation}
+\kappa=\frac{\tr(R_jR_k)}{n}=\frac{n}{n_{\mathrm{eff}}},
+\label{eq:kappa}
+\end{equation}
+where $R_j$ and $R_k$ are the matrices of formula~\eqref{eq:neff} for the two columns (Appendix~\ref{app:tests}, steps~\ref{st:c-R} to~\ref{st:c-kappa}). A test at level $\alpha$ then rejects a true zero with probability about $2\bigl(1-\Phi(\zeta/\sqrt\kappa)\bigr)$, where $\zeta$ is its critical value (step~\ref{st:c-reject}); for $\kappa>1$ this is more than $\alpha$. For the BIC the probability that an unneeded parent raises the score is about $2\bigl(1-\Phi(\sqrt{\ln n/\kappa})\bigr)$ (step~\ref{st:c-bicdep}). On $L$, in the same special case, $\kappa=1$. On the $30\times30$ grid of the running example, for two unrelated columns with spillover $0.9$ each, $\kappa=8.2$ and $n_{\mathrm{eff}}=109$ of 900 sites, and a test at the 5\% level rejects a true zero about 49\% of the time; a simulation of 4,000 data sets gives 50\% (script \texttt{appendix\_checks.py}).
+
+\textbf{2. The shift $\bar\Delta$ of the covariance.} For large $n$, the covariance that the learners read from the two tables is (Appendix~\ref{app:cov}, steps~\ref{st:b-ML} and~\ref{st:b-MY})
+\begin{equation}
+M_Y=\SigG+\bar\Delta,\qquad M_L=\SigG,
+\label{eq:MY}
+\end{equation}
+where
+\begin{equation}
+\bar\Delta=\sum_{(t,t')\neq(0,0)} c_{tt'}\,(\Lambda^{t})^{\top}\,\SigG\,\Lambda^{t'},
+\qquad c_{tt'}=\frac1n\tr\!\left((W^{t})^{\top}W^{t'}\right).
+\label{eq:deltabar}
+\end{equation}
+Here $t$ and $t'$ count the moves of a shock: one move takes it through $W$ to the neighboring sites and through $\Lambda$ to other columns. Each term is the covariance of the shocks after $t$ moves on one side and $t'$ moves on the other; its weight $c_{tt'}$ depends only on $W$; the pair with no moves is $\SigG$ itself. $\bar\Delta$ is zero when $W=0$ or $\Lambda=0$. Every partial correlation of $Y$ is computed from $\SigG+\bar\Delta$, so a partial correlation that is zero in $\SigG$ can be non-zero in $M_Y$ (Appendix~\ref{app:tests}, Section~\ref{sec:ap-pcor}). For a conditioning set where it is non-zero and stays away from zero as $n$ grows, Fisher's $z$-test on $Y$ rejects independence with probability tending to one, and adding the corresponding parent raises the BIC with probability tending to one. On $L$ the same test rejects with probability approaching $\alpha$, and the same parent lowers the BIC with probability tending to one.
+
+Both learners decide with a sample partial correlation $\hat r$: Fisher's $z$-test for the set $S$ of columns that it holds fixed, the BIC for the parents that the column already has. Fisher's $z$-test rejects independence when about $n\hat r^2>\zeta^2$; the BIC adds a parent when about $n\hat r^2>\ln n$ (Appendix~\ref{app:tests}, steps~\ref{st:c-fisherrule} and~\ref{st:c-bicrule}). In the special case, $\kappa$ multiplies the variance of $\hat r$, approximately; the shift $\bar\Delta$ can move the value that $\hat r$ is close to. These are statements about single tests and single score changes. PC removes an edge as soon as one of its tests does not reject independence, and GES takes the best available move at each step, so the effect on the whole graph needs one more step; and the guarantees of PC and GES assume that the covariance is faithful to a directed acyclic graph, which $\SigG+\bar\Delta$ need not be (Appendix~\ref{app:tests}, Section~\ref{sec:ap-scope}). Table~\ref{tab:quantities} summarizes.
+
+\begin{table}[ht]
+\centering\small
+\caption{Covariance and decisions of PC and the BIC on the two tables (Appendices~\ref{app:cov} and~\ref{app:tests}; large $n$, exact filter). ``Tending to one'' holds for $Y$ where the shifted partial correlation stays away from zero as $n$ grows.}
+\label{tab:quantities}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Original columns $Y$ & Local parts $L$\\
+\midrule
+Rows & can be correlated & independent\\
+Variance of $\hat r$ (special case) & about $\kappa/n$ & about $1/n$\\
+Covariance the tests read & $\SigG+\bar\Delta$ & $\SigG$\\
+Test where $\SigG$ has a zero partial correlation that $\bar\Delta$ removes & rejects with probability tending to one & rejects with probability tending to $\alpha$\\
+BIC change from such a parent & positive with probability tending to one & negative with probability tending to one\\
+\bottomrule
+\end{tabularx}
+\end{table}

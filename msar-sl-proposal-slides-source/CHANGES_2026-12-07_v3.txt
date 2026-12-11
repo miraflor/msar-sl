@@ -1,0 +1,39 @@
+Changes of 7 December 2026, version 3, to the HTML presentation: the title, "filtering" as the name of the method, and the joint table as an exploratory analysis
+
+Follows the proposal of 7 December 2026, version 3 (msar_sl_thesis_proposal_2026-12-07_v3). The presentation still has 46 slides, in the same order. The reasons for each change are in the change log of the proposal.
+Decisions of the author: the title is "Multivariate Spatial Autoregressive Filtering for Structure Learning", with no subtitle; the joint table [L,F] stays, in the simulation study and in the application, as an exploratory analysis. "Decomposition" names the step that gives the two parts of each column; "filtering" names the method: the learner is given L in place of Y. The wording of the four research questions is not changed.
+Checked: built from the source without a KaTeX error; no message in the browser console; at 1920 x 1080, 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720 the content of every slide stays inside the slide, also with every "+" detail open at 1536 x 864 and 1280 x 720; the 37 sheets open inside the window; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged. The light theme is still the default, also when the system is set to dark, and the toggle is unchanged. Every changed slide, the changed sheets and the list of terms were examined as images.
+
+The title
+- The title of the page, the description of the page, the name in the top bar and the title on slide 1: "Multivariate Spatial Autoregressive Filtering for Structure Learning".
+- Slide 1, the third line of the proposal: "Give the learner the local parts, and ask what that does to the graph." (was "Ask what that does to the graph.").
+
+"Filtering" as the name of the method
+- Part 4 is named "Multivariate spatial autoregressive filtering" (was "... decomposition"): on the outline (slide 2), above the titles of slides 31 to 34, and on the two sheets that carry the name. Its description on the outline: "One model for all columns; each column decomposed, and the local parts given to the learner; preliminary results for RQ1."
+- Slide 32: a new line, "filtering: The learner is given L in place of Y." The title of the slide, "The decomposition and the three tables", is unchanged.
+- Slide 40: step 3, in its detail, "local part, what is left: the filtered table"; reported, "Moran's I of each column before and after filtering".
+- Slide 44: "How much spatial dependence the filter removes."
+- List of terms: "filtering" (was "filtering alone"): "Giving the learner the local parts, table L, in place of the original columns. ..."; table 2 is "the local parts only, the filtered table".
+- Sheets: the table of counts is what PC and GES are run on "before and after filtering"; L is "the table of the local parts, the filtered table".
+
+The joint table and RQ2B as an exploratory analysis
+- Slide 3: after the question RQ2B, "(exploratory)"; the note adds "RQ2B is exploratory: no result is assumed, and no claim of the thesis depends on its answer."; the text above the drawing is "The thesis gives PC and GES the original columns and the filtered table; a third table keeps the removed part, for an exploratory analysis."; in the drawing the third table is labeled "3 · BOTH PARTS · EXPLORATORY" (was "3 · DECOMPOSED").
+- Slide 30, row "Asked here": "estimated without restrictions, then removed; kept as columns in an exploratory analysis" (was "estimated without restrictions, and kept as columns").
+- Slide 32, line "tables": "Y and L; [L,F] for an exploratory analysis." Its detail: "L is the filtered table. [L,F] keeps the removed part as columns; RQ2B asks whether keeping it changes the graph among the local parts."
+- Slide 35: the fourth graph is labeled "both parts · [L, F]" (was "decomposed · [L, F]"); the note says that [L,F] is "the table of the exploratory analysis". The numbers are unchanged.
+- Slide 37: under RQ2B, "both parts · exploratory"; the expected result starts with "Exploratory: no prediction, and no claim depends on it."; RQ3, method: "Five graphs on one real table, the fifth exploratory." with, in the detail, "as an exploratory analysis, GES on [L,F]"; RQ3, expected result: "The associations in the graphs from L that remain at all three radii, and which learner finds each."
+- Slide 38, the minimum for the thesis: the line "exploratory" (was "joint table"): "RQ2B, the joint table [L,F], with exact and estimated filters. Not part of the minimum."
+- Slide 39, question 4: "RQ2B, as an exploratory analysis: does the local block of [L,F] differ from L, in false edges and in missed edges?"
+- Slide 40: step 4, "PC and GES on Y, the same two on L; as an exploratory analysis, GES on [L,F]: five graphs."; its detail adds "A search on [L,F] that does not finish is reported as not finished, and no reported association depends on it."; reported, "Associations in the graphs from L that remain at all three radii" and, in the detail, "for [L,F], the edges among the local parts that differ from the graph from L". The drawing: "exploratory: GES on [L,F]" under stage 4, and "as an exploratory analysis, GES alone on the joint table" in the sentence that goes with stage 4.
+- Slide 44, in the detail of the simulation line: "and, as an exploratory analysis, whether keeping the field parts as columns changes the graph among the local parts".
+- Slide 45, in the detail of the risks: "An exploratory search on the 74-node joint table that does not finish is reported as not finished." (was "If the searches on the 74-node joint table do not finish, the restriction used is declared.").
+- List of terms: a new term, "exploratory analysis: An analysis for which no result is assumed and on which no claim of the thesis depends. Its result is a description, and it may suggest future work. Here: the table [L,F] and RQ2B."; table 3 is "The table of the exploratory analysis"; RQ2B ends with "An exploratory analysis."
+- Sheets of the outline, parts 4 and 6: slide 32, "Filtering gives the learner the local parts; a third table keeps both parts, for an exploratory analysis."; slide 37, "RQ2B is exploratory: no claim of the thesis depends on its answer."; slide 38, "Exploratory, and not part of the minimum: RQ2B, the joint table [L,F]."; slide 39, "The fourth question, RQ2B, is exploratory."; slide 40, "five graphs (the fifth exploratory)" and "The associations in the graphs from L that remain when the band radius changes are reported." The sheet of the table of counts and the sheet of the decomposition name [L,F] as the table of the exploratory analysis.
+
+Not changed
+- "Nothing is discarded" (slide 32 and its sheet) and "nothing is thrown away", "Both are kept" (the drawing of slide 40): they describe the decomposition, Y = L + F at every site.
+- Slide 35: "Graph recovery from three input tables", "PC on each of three tables, with exact filters", "A learner on three tables".
+- Slide 45: "msar-sl decomposes the columns and runs PC and GES on the three tables".
+
+With every detail open
+- Slide 40 is longer than in version 2 when all seven of its details are open at once (about four more lines at 1536 x 864). As in version 2, the slide then becomes taller than the window and the page scrolls; nothing leaves the slide.

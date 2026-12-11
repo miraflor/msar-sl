@@ -1,0 +1,51 @@
+\section{Symbols and terms}
+\label{app:symbols}
+
+This list covers the main text. The symbols of the derivations are listed in Appendix~\ref{app:cov}, Section~\ref{sec:ap-notation}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+Symbol or term & Meaning\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RQ1, RQ2A, RQ2B, RQ3 & the research questions (Section~\ref{sec:questions}); RQ2 names RQ2A and RQ2B together; RQ2B is exploratory\\
+$n$ & number of sites, one row each\\
+$p$ & number of columns, one measured quantity each\\
+$Y$, $y_j$, $y_{ij}$ & the table of observed values; its column $j$; its entry at site $i$\\
+$W$, $w_{ih}$ & the $n\times n$ spatial weights matrix; the spatial weight of site $h$ for site $i$, that is, how much site $h$ counts for site $i$; rows add to one, or are empty for a site no other site reaches\\
+$\Lambda$, $\lambda_{aj}$ & the $p\times p$ spillover matrix; the coefficient of column $a$ at the neighboring sites, $Wy_a$, in the equation of column $j$; first index the source\\
+$\hat\Lambda$ & the quasi-maximum likelihood estimate of $\Lambda$\\
+$E^{*}$, $e^{*}_{ij}$ & the shocks of the model~\eqref{eq:msar}; the shock of column $j$ at site $i$; the rows of $E^{*}$ are independent draws from $\mathcal N(0,\SigG)$\\
+$L$, $\ell_{ij}$ & the local part, $L=Y-WY\Lambda$; its entry at site $i$, column $j$\\
+$F$, $f_{ij}$ & the field part, $F=WY\Lambda$: what the neighbors account for, through every column\\
+$\LF$ & the joint table: local and field parts side by side (exploratory analysis)\\
+$\G$ & the true graph: the directed acyclic graph that the shocks of the columns follow inside one site, the same in every site; the text calls it the graph inside a site\\
+$\pa(j)$ & the parents of column $j$\\
+$\beta_{jk}$, $B$ & effect of column $k$ on column $j$ inside a site; first index the child\\
+$D$, $\sigma^2_j$ & the diagonal matrix of the noise variances $\sigma^2_j$ of the linear Gaussian model~\eqref{eq:sem}\\
+$\SigG$ & the covariance between columns that $\G$ implies, $(I-B)^{-1}D(I-B)^{-\top}$; the covariance of one row of $E^{*}$\\
+$\Sigma$, $\Omega$, $K$ & a covariance matrix of the columns; the precision matrix $\Sigma^{-1}$; the inverse of the covariance of the columns of one test, $\{j,k\}\cup S$\\
+$\mathcal D$, $S_{\mathcal D}$ & a table given to the learner, $Y$, $L$ or $\LF$; its sample covariance, written $S_Y$ and $S_L$ for $Y$ and $L$ (the letter $S$ without the name of a table is a set of columns)\\
+$M_Y$, $M_L$ & the covariance that the tests read from $Y$ and from $L$ for large $n$: the average over sites of the covariance at each site\\
+$\bar\Delta$ & the shift of the covariance: $M_Y=\SigG+\bar\Delta$ (Appendix~\ref{app:rq1})\\
+$\kappa$, $n_{\mathrm{eff}}$ & the variance of a sample correlation divided by the $1/n$ that the test assumes, in the special case of Appendix~\ref{app:tests}; the effective sample size, $n_{\mathrm{eff}}=n/\kappa$\\
+$\rho$ & the spatial strength of one column in the spatial autoregressive process~\eqref{eq:sar}\\
+$R_1$, $R_2$ & the covariance matrices between sites of two columns, each divided by the average variance of its column (formula~\eqref{eq:neff})\\
+$r_{jk\mid S}$, $\hat r_{jk\mid S}$ & partial correlation of columns $j$ and $k$ with the columns in $S$ held fixed; its sample value\\
+$\alpha$, $q$ & the level of the test; the largest number of neighbors of a column in the bound~\eqref{eq:ntests}\\
+$\hat{\boldsymbol\theta}_{\G}$, $\mathrm{Dim}[\G]$ & the maximum likelihood parameters of a graph; its number of free parameters (equation~\eqref{eq:bic})\\
+$d_{ih}$, $d_{\max}$ & the road-and-ferry distance between towns $i$ and $h$; the radius of the band (equation~\eqref{eq:wband})\\
+filtering & the learner is given the local parts in place of the original columns\\
+exact, estimated filter & decomposition with the true $\Lambda$; with $\hat\Lambda$\\
+exploratory analysis & no result is assumed and no claim depends on it; it may suggest future work\\
+reference & in the simulation study, the local parts from the exact filter: their rows are independent, so they show what the learner returns without spatial dependence\\
+DAG & directed acyclic graph\\
+CPDAG & completed partially directed acyclic graph: the set of DAGs with the same independencies, written as one graph\\
+unshielded collider & a collider $j\to m\leftarrow k$ whose parents $j$ and $k$ are not adjacent\\
+PC & the constraint-based learner named after Peter Spirtes and Clark Glymour\\
+GES & greedy equivalence search, a score-based learner\\
+BIC & Bayesian information criterion\\
+structural Hamming distance & the number of edges that must be added or removed to turn one skeleton into another\\
+\end{longtable}

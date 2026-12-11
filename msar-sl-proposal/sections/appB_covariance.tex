@@ -1,0 +1,312 @@
+%######################################################################
+\section{Covariance of the original columns and of the local parts \texorpdfstring{\mbox{(preliminary results for RQ1)}}{(preliminary results for RQ1)}}\label{app:cov}
+%######################################################################
+
+This appendix and Appendix~\ref{app:tests} give the derivations behind the preliminary results for RQ1 in Appendix~\ref{app:rq1}. Each numbered step makes one operation. Where a step is large, a short worked example stands next to it. This appendix finds the covariance that the learners read from the original columns $Y$ and from the local parts $L=Y-WY\Lambda$.
+
+%======================================================================
+\subsection{Purpose and outline}\label{sec:ap-outline-cov}
+%======================================================================
+
+\textbf{The question.} Which covariance does a learner read from the original columns $Y$, and which from the local parts $L$? The covariance that carries the graph inside a site is that of the shocks, $\SigG$. This appendix therefore writes each table with the shocks. Figure~\ref{fig:cells} follows one shock. In $L$ it is in one cell. In $Y$ it can also enter cells of neighboring sites: the same shock can enter two columns of one row and two different rows.
+
+% ---- figure: cells (begin) ----
+\par\medskip
+\noindent\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,>={Latex[length=2mm]},
+  sk/.style={fill=black!22,inner sep=1.5pt,outer sep=0pt},
+  pt/.style={inner sep=0pt,outer sep=0pt},
+  mk/.style={circle,draw=ink2,fill=white,inner sep=0.8pt,minimum size=4.2mm,font=\scriptsize\bfseries},
+  gl/.style={font=\scriptsize,color=muted}]
+% ---------- the original columns
+\node[font=\small\bfseries] at (5.75,2.15) {Original columns $Y$};
+\node[gl] at (3.525,1.42) {column $A$};
+\node[gl] at (7.975,1.42) {column $C$};
+\node[gl,anchor=east] at (0.75,0.6) {site $h$};
+\node[gl,anchor=east] at (0.75,-0.6) {site $i$};
+\draw[ink2] (1.3,-1.2) rectangle (10.2,1.2);
+\draw[ink2] (1.3,0) -- (10.2,0);
+\draw[ink2] (5.75,-1.2) -- (5.75,1.2);
+% site h, column A: the shock itself
+\node[sk] (g1) at (3.1,0.6) {$e^{*}_{hA}$};
+\node[pt,anchor=west] at (g1.east) {${}+\cdots$};
+% site h, column C
+\node at (7.975,0.6) {$e^{*}_{hC}+\cdots$};
+% site i, column A: own shock, and the shock of site h after one move
+\node[sk] (g2) at (4.3,-0.6) {$e^{*}_{hA}$};
+\node[pt,anchor=east] at (g2.west) {$e^{*}_{iA}+w_{ih}\lambda_{AA}\,$};
+\node[pt,anchor=west] at (g2.east) {${}+\cdots$};
+% site i, column C: own shock, and the shock of site h after one move
+\node[sk] (g3) at (8.75,-0.6) {$e^{*}_{hA}$};
+\node[pt,anchor=east] at (g3.west) {$e^{*}_{iC}+w_{ih}\lambda_{AC}\,$};
+\node[pt,anchor=west] at (g3.east) {${}+\cdots$};
+% one move
+\draw[->,thick,ink2] (g1.south) to[out=-90,in=100] (g2.north);
+\draw[->,thick,ink2] (g1.south east) to[out=-35,in=140] (g3.north west);
+% 1: two columns of one row
+\draw[thick,ink2] (g2.south |- 0,-1.3) -- ++(0,-0.14) -| (g3.south |- 0,-1.3);
+\node[mk] at (6.525,-1.44) {1};
+% 2: two rows
+\draw[thick,ink2] (1.18,0.6) -- ++(-0.14,0) |- (1.18,-0.6);
+\node[mk] at (1.04,0) {2};
+% ---------- the local parts
+\node[font=\small\bfseries] at (13.5,2.15) {Local parts $L$};
+\node[gl] at (12.625,1.42) {column $A$};
+\node[gl] at (14.375,1.42) {column $C$};
+\node[gl,anchor=east] at (11.6,0.6) {site $h$};
+\node[gl,anchor=east] at (11.6,-0.6) {site $i$};
+\draw[ink2] (11.75,-1.2) rectangle (15.25,1.2);
+\draw[ink2] (11.75,0) -- (15.25,0);
+\draw[ink2] (13.5,-1.2) -- (13.5,1.2);
+\node[sk] at (12.625,0.6) {$e^{*}_{hA}$};
+\node at (14.375,0.6) {$e^{*}_{hC}$};
+\node at (12.625,-0.6) {$e^{*}_{iA}$};
+\node at (14.375,-0.6) {$e^{*}_{iC}$};
+% ---------- what follows
+\node[font=\footnotesize,anchor=north west,align=flush left,text width=10.0cm,inner sep=0pt] at (0.2,-2.0)
+  {\textbf{1.} In the row of site $i$, two columns hold the same shock. The covariance between the columns can then differ from the covariance of the graph: this is the shift $\bar\Delta$.\\[3pt]
+   \textbf{2.} In column $A$, two rows hold the same shock. The rows can then be correlated, which can change the variance of a sample correlation (the factor $\kappa$, in the special case of Appendix~\ref{app:tests}).};
+\node[font=\footnotesize,anchor=north west,align=flush left,text width=4.3cm,inner sep=0pt] at (10.95,-2.0)
+  {Each shock is in one cell. The covariance between the columns is $\SigG$, and the rows are independent.};
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{Where one shock is in the two tables. The shock of column $A$ at site $h$ is marked in gray. Site $i$ is a neighbor of site $h$, with weight $w_{ih}$. Each cell of $Y$ shows its own shock and what arrives after one move, with the spillovers $\lambda_{AA}$ and $\lambda_{AC}$ (the terms $E^{*}$ and $WE^{*}\Lambda$ of step~\ref{st:b-solved}); the dots stand for all the other shocks. The two effects are the two quantities of Figure~\ref{fig:effects}. Each cell of $L$ holds its own shock only (step~\ref{st:b-local}).}
+\label{fig:cells}
+\end{minipage}
+\par\medskip
+% ---- figure: cells (end) ----
+
+\textbf{The steps.}
+\begin{enumerate}[nosep]
+  \item \textbf{Solve the model for $Y$} (steps~\ref{st:b-model} to~\ref{st:b-solved}). The model has $Y$ on both sides. It is put into itself until $Y$ is written with the shocks only (the Neumann series expansion).
+  \item \textbf{The local parts} (steps~\ref{st:b-local} to~\ref{st:b-ML}). $L$ is the table of the shocks, so the covariance read from it is $\SigG$.
+  \item \textbf{One rule for the shocks} (steps~\ref{st:b-entry} to~\ref{st:b-rule}). It gives the expectation of $E^{*\top}AE^{*}$ for any fixed matrix $A$.
+  \item \textbf{The original columns} (steps~\ref{st:b-YY} to~\ref{st:b-MY}). The rule is used once for each pair $(t,t')$ of numbers of moves. The covariance read from $Y$ is $\SigG$ plus a shift, $\bar\Delta$.
+  \item \textbf{When the shift changes no correlation} (steps~\ref{st:b-zero} and~\ref{st:b-rhoI}), and one example in which it does.
+\end{enumerate}
+
+%======================================================================
+\subsection{Notation}\label{sec:ap-notation}
+%======================================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}L{1.3cm}X@{}}
+\toprule
+Symbol & Size & Meaning \\
+\midrule
+$Y$ & $n\times p$ & The table: row $i$ is site $i$, column $j$ is the measured quantity $j$. \\
+$W$ & $n\times n$ & The spatial weights between the sites. \\
+$\Lambda$ & $p\times p$ & The spillover matrix: it carries the columns at the neighboring sites into the equation of each column. \\
+$E^{*}$ & $n\times p$ & The shocks: row $i$ holds the shocks of the $p$ columns at site $i$. \\
+$\SigG$ & $p\times p$ & The covariance of the shocks inside one site, the same in every site (equation~\eqref{eq:sigG}). \\
+$F=WY\Lambda$ & $n\times p$ & The field part. \\
+$L=Y-WY\Lambda$ & $n\times p$ & The local part. \\
+$t$, $t'$ & & Numbers of moves of a shock: $0,1,2,\dots$ One move is one multiplication by $W$ on the left and by $\Lambda$ on the right. \\
+$S_Y$, $S_L$ & $p\times p$ & The sample covariance of $Y$ and of $L$, with the column means subtracted (Section~\ref{sec:shared}). \\
+$M_Y$, $M_L$ & $p\times p$ & The covariance that the learners read from $Y$ and from $L$, for large $n$. \\
+$\bar\Delta$ & $p\times p$ & The shift: $M_Y-\SigG$. \\
+$c_{tt'}$ & & A number that depends only on $W$: the weight of the pair $(t,t')$ in the shift. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Appendix~\ref{app:tests} adds $G_j$, $R_j$, $\kappa$ and $n_{\mathrm{eff}}$, each defined at the step where it first appears. The letters $P_t$, $\bar y$, $u$, $v$, $b$ and $q_i$ are defined where they are used. A small letter with two indices is an entry of the matrix with the same capital letter: $e^{*}_{ij}$ is the shock of column $j$ at site $i$. Entries are used only in the few steps where a rule needs them.
+
+The steps use six facts about matrices.
+\begin{itemize}[nosep]
+  \item $A^{\top}$ is the transpose of $A$: its rows and columns are exchanged. The transpose of a product reverses the order of the factors, $(ABC)^{\top}=C^{\top}B^{\top}A^{\top}$.
+  \item $A^{t}$ is $A$ multiplied by itself $t$ times. $A^{0}=I$, the identity matrix, which changes nothing in a product.
+  \item A product can be expanded, $A(B+C)=AB+AC$, but the order of its factors is kept.
+  \item Entry $(j,k)$ of a product $AB$ is row $j$ of $A$ times column $k$ of $B$, term by term: $\sum_i a_{ji}\,b_{ik}$. Row $j$ of $A^{\top}$ is column $j$ of $A$, so entry $(j,k)$ of $A^{\top}B$ is column $j$ of $A$ times column $k$ of $B$: $\sum_i a_{ij}\,b_{ik}$.
+  \item $\tr(A)$, the trace, is the sum of the diagonal entries of a square matrix. For the $n\times n$ identity, $\tr(I)=n$.
+  \item A fixed matrix can be moved outside an expectation: $\E[AXB]=A\,\E[X]\,B$.
+\end{itemize}
+
+%======================================================================
+\subsection{Assumptions}\label{sec:ap-assumptions}
+%======================================================================
+
+Each assumption is referred to by its name in bold.
+
+\begin{enumerate}[nosep]
+  \item \textbf{Fixed parameters.} $W$ and $\Lambda$ are fixed matrices (not random).
+  \item \textbf{Shocks.} Every shock has mean zero. The shocks of one site (one row of $E^{*}$) are jointly normal with covariance $\SigG$, and $\SigG$ has an inverse. The rows of different sites are independent; in particular, shocks at different sites are uncorrelated. For two entries: $\E[e^{*}_{ij}\,e^{*}_{i'k}]=[\SigG]_{jk}$ if $i'=i$, and $0$ if $i'\neq i$.
+  \item \textbf{Convergence.} For any $n\times p$ table $X$, the product $W^{t}X\Lambda^{t}$ tends to zero as $t$ grows, fast enough for the sums over $t$ to exist. The condition of Assumption~\ref{ass:struct} on the largest absolute eigenvalues of $W$ and $\Lambda$ guarantees this for each $n$.
+  \item \textbf{Bounded dependence.} For every column, the covariances between one site and all the sites add, in absolute value, to at most a number that does not grow with $n$.
+  \item \textbf{Large samples.} $n$ is large and the number of columns $p$ is fixed. Terms of order $1/n$ in the sample covariance and in the sample correlation are dropped, and the sample covariance of a table is close to its expectation: the probability of a difference larger than any fixed amount tends to zero. For normal shocks this follows from \textbf{Bounded dependence} by Chebyshev's inequality; laws of large numbers for spatial data in general are given by \citet{JenishPrucha2009}. The inverses of the covariance matrices that are used for partial correlations are also assumed not to grow without bound as $n$ grows; a small error in a covariance then gives a small error in its partial correlations.
+  \item \textbf{Normal limit.} In the \textbf{Special case for correlated rows}, where the true correlation is zero, $\hat r$ divided by its standard deviation $\sqrt{\kappa/n}$ is approximately a standard normal variable for large $n$. A central limit theorem for linear and quadratic forms of independent shocks, such as that of \citet{KelejianPrucha2001}, is assumed to apply to $\hat r$; its conditions have not been verified for this model. Used in Appendix~\ref{app:tests}.
+  \item \textbf{Special case for correlated rows.} No column is held fixed, the shocks of the two columns are uncorrelated and normal, and $\Lambda$ is diagonal: there is no spillover between different columns. Used in Appendix~\ref{app:tests}.
+\end{enumerate}
+
+%======================================================================
+\subsection{Solving the model for \texorpdfstring{$Y$}{Y}}\label{sec:ap-solve}
+%======================================================================
+
+\dstep\label{st:b-model} The model (equation~\eqref{eq:msar}).
+\[
+Y = WY\Lambda + E^{*}
+\]
+
+\dstep $Y$ is on both sides. Put the whole right side in place of the $Y$ on the right.
+\[
+Y = W\left(WY\Lambda + E^{*}\right)\Lambda + E^{*}
+\]
+
+\dstep Expand the bracket, keeping the order of the factors. $WW=W^{2}$ and $\Lambda\Lambda=\Lambda^{2}$.
+\[
+Y = E^{*} + WE^{*}\Lambda + W^{2}\,Y\,\Lambda^{2}
+\]
+
+\dstep The last term still contains $Y$. Put $WY\Lambda+E^{*}$ in place of this $Y$ again, and expand.
+\[
+Y = E^{*} + WE^{*}\Lambda + W^{2}\left(WY\Lambda + E^{*}\right)\Lambda^{2} = E^{*} + WE^{*}\Lambda + W^{2}E^{*}\Lambda^{2} + W^{3}\,Y\,\Lambda^{3}
+\]
+
+\dstep\label{st:b-pattern} Each substitution adds one term in $E^{*}$ and raises the powers in the last term by one. With $W^{0}=I$ and $\Lambda^{0}=I$, the pattern after $T$ substitutions is the one below; it holds for $T=1$ and $T=2$ by the last two steps.
+\[
+Y = \sum_{t=0}^{T} W^{t}E^{*}\Lambda^{t} + W^{T+1}\,Y\,\Lambda^{T+1}
+\]
+
+\dstep One more substitution in the last term gives a new term in $E^{*}$ and a last term with the powers $T+2$. This is the pattern of step~\ref{st:b-pattern} with $T+1$ in place of $T$, so the pattern holds for every $T$.
+\[
+W^{T+1}\left(WY\Lambda + E^{*}\right)\Lambda^{T+1} = W^{T+1}E^{*}\Lambda^{T+1} + W^{T+2}\,Y\,\Lambda^{T+2}
+\]
+
+\dstep\label{st:b-solved} By \textbf{Convergence}, the last term of step~\ref{st:b-pattern}, $W^{T+1}\,Y\,\Lambda^{T+1}$, tends to zero as $T$ grows. $Y$ is then written with the shocks only.
+\[
+Y = \sum_{t=0}^{\infty} W^{t}E^{*}\Lambda^{t} = E^{*} + WE^{*}\Lambda + W^{2}E^{*}\Lambda^{2} + \cdots
+\]
+
+The term with $t=0$ is the table of the shocks. In the term with $t=1$ each shock has moved once: through $W$ to the neighboring sites, and through $\Lambda$ to other columns. In the term with $t$ it has moved $t$ times.
+
+%======================================================================
+\Needspace{8\baselineskip}
+\subsection{The local parts}\label{sec:ap-local}
+%======================================================================
+
+\dstep\label{st:b-local} The local part is the original minus the field part (equation~\eqref{eq:split}). Put the model, $Y=WY\Lambda+E^{*}$, in place of the first $Y$. The field part cancels: with the true $\Lambda$, the local part is the table of the shocks.
+\[
+L = Y - WY\Lambda = \left(WY\Lambda + E^{*}\right) - WY\Lambda = E^{*}
+\]
+
+\dstep\label{st:b-LL} A learner reads a table through its sample covariance (Section~\ref{sec:shared}). The subtraction of the column means is treated at the end of Section~\ref{sec:ap-cov}. Without it, the sample covariance of the local parts is $\frac1n L^{\top}L$. Entry $(j,k)$ of $L^{\top}L$ is column $j$ times column $k$: the sum, over the sites, of the product of the two shocks at the same site.
+\[
+\left[\tfrac1n L^{\top}L\right]_{jk} = \frac1n\sum_{i=1}^{n} e^{*}_{ij}\,e^{*}_{ik}
+\]
+
+\dstep\label{st:b-ML} By \textbf{Shocks}, each product has expectation $[\SigG]_{jk}$, and the average of $n$ equal numbers is that number. This holds for every pair of columns. Definition: $M_L$ is the expectation of $\frac1n L^{\top}L$, the sample covariance of the local parts before the column means are subtracted.
+\[
+M_L = \E\!\left[\tfrac1n L^{\top}L\right] = \SigG
+\]
+
+%======================================================================
+\subsection{A rule for the shocks}\label{sec:ap-rule}
+%======================================================================
+
+\dstep\label{st:b-entry} This rule is needed in step~\ref{st:b-EYY}. Let $A$ be any fixed $n\times n$ matrix. By the rule for the entries of a product, used twice, entry $(j,k)$ of $E^{*\top}AE^{*}$ is a sum over two sites, $i$ and $i'$: the shock of column $j$ at site $i$, times entry $(i,i')$ of $A$, times the shock of column $k$ at site $i'$.
+\[
+\left[E^{*\top}AE^{*}\right]_{jk} = \sum_{i=1}^{n}\sum_{i'=1}^{n} e^{*}_{ij}\,a_{ii'}\,e^{*}_{i'k}
+\]
+
+\dstep\label{st:b-rule0} Take the expectation. By \textbf{Shocks}, $\E[e^{*}_{ij}\,e^{*}_{i'k}]$ is $[\SigG]_{jk}$ when the two sites are the same, and zero when they differ. Only the terms with $i'=i$ remain, and they contain the diagonal entries of $A$.
+\[
+\E\!\left[E^{*\top}AE^{*}\right]_{jk} = \sum_{i=1}^{n} a_{ii}\,[\SigG]_{jk} = \tr(A)\,[\SigG]_{jk}
+\]
+
+Example with two sites: the sum of step~\ref{st:b-entry} has four terms, $a_{11}e^{*}_{1j}e^{*}_{1k}+a_{12}e^{*}_{1j}e^{*}_{2k}+a_{21}e^{*}_{2j}e^{*}_{1k}+a_{22}e^{*}_{2j}e^{*}_{2k}$. The second and the third multiply shocks of two different sites, so their expectation is zero. The first and the last give $(a_{11}+a_{22})\,[\SigG]_{jk}$.
+
+\dstep\label{st:b-rule} The same number, $\tr(A)$, multiplies every entry of $\SigG$. For the whole matrix:
+\[
+\E\!\left[E^{*\top}AE^{*}\right] = \tr(A)\,\SigG
+\]
+
+With $A=I$ the rule gives $\E[E^{*\top}E^{*}]=n\,\SigG$, which is step~\ref{st:b-ML} again.
+
+%======================================================================
+\Needspace{8\baselineskip}
+\subsection{The original columns}\label{sec:ap-cov}
+%======================================================================
+
+\textbf{Before multiplying: why there are two counters, $t$ and $t'$.} The next steps multiply the sum of step~\ref{st:b-solved} by itself. For this explanation only, write $P_t=W^{t}E^{*}\Lambda^{t}$ for the term of that sum in which the shocks have moved $t$ times. With the first three terms alone, the product is
+\[
+(P_0+P_1+P_2)^{\top}(P_0+P_1+P_2).
+\]
+Expanding it gives nine terms, one for each cell of the grid below. The row gives the term taken from the left bracket, and the column gives the term taken from the right bracket.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{c|ccc}
+ & $P_0$ & $P_1$ & $P_2$ \\\hline
+$P_0^\top$ & $\boxed{P_0^\top P_0}$ & $P_0^\top P_1$ & $P_0^\top P_2$\\
+$P_1^\top$ & $P_1^\top P_0$ & $P_1^\top P_1$ & $P_1^\top P_2$\\
+$P_2^\top$ & $P_2^\top P_0$ & $P_2^\top P_1$ & $P_2^\top P_2$
+\end{tabular}
+\end{center}
+The term in the box is $E^{*\top}E^{*}$, in which no shock has moved. In every other term the shocks have moved on at least one side. With all the terms of the sum, the grid has a row for every $t$ and a column for every $t'$. The two counters count moves; they do not count sites.
+
+\dstep\label{st:b-YY} The sample covariance of the original columns uses $Y^{\top}Y$. Write $Y$ as the sum of step~\ref{st:b-solved}, twice, with the letter $t'$ in the second sum.
+\[
+Y^{\top}Y = \Bigl(\sum_{t} W^{t}E^{*}\Lambda^{t}\Bigr)^{\!\top}\Bigl(\sum_{t'} W^{t'}E^{*}\Lambda^{t'}\Bigr)
+\]
+
+\dstep The transpose of a product reverses the order: $(W^{t}E^{*}\Lambda^{t})^{\top}=(\Lambda^{t})^{\top}E^{*\top}(W^{t})^{\top}$. For one cell of the grid, multiply the two factors:
+\[
+P_t^\top P_{t'}=
+\underbrace{(\Lambda^t)^\top E^{*\top}(W^t)^\top}_{P_t^\top}
+\underbrace{W^{t'}E^*\Lambda^{t'}}_{P_{t'}}.
+\]
+Adding all the cells gives one term for each pair $(t,t')$.
+\[
+Y^{\top}Y = \sum_{t}\sum_{t'} (\Lambda^{t})^{\top}\,E^{*\top}\,(W^{t})^{\top}W^{t'}\,E^{*}\,\Lambda^{t'}
+\]
+
+\dstep\label{st:b-EYY} Take the expectation, term by term. This is allowed for a sum without end because, by \textbf{Convergence}, its terms become small fast enough. $\Lambda^{t}$ and $\Lambda^{t'}$ are fixed and move outside the expectation (\textbf{Fixed parameters}). What remains in the middle is $\E[E^{*\top}AE^{*}]$ with $A=(W^{t})^{\top}W^{t'}$, and the rule of step~\ref{st:b-rule} gives $\tr(A)\,\SigG$.
+\[
+\E\!\left[Y^{\top}Y\right] = \sum_{t}\sum_{t'} \tr\!\left((W^{t})^{\top}W^{t'}\right)(\Lambda^{t})^{\top}\,\SigG\,\Lambda^{t'}
+\]
+
+\dstep\label{st:b-c} Divide by $n$. Definition: $c_{tt'}$ is the trace divided by $n$. It depends only on $W$.
+\[
+\E\!\left[\tfrac1n Y^{\top}Y\right] = \sum_{t}\sum_{t'} c_{tt'}\,(\Lambda^{t})^{\top}\,\SigG\,\Lambda^{t'},
+\qquad c_{tt'} = \frac1n\tr\!\left((W^{t})^{\top}W^{t'}\right)
+\]
+
+\dstep Consider the pair $t=0$, $t'=0$, in which no shock moves. $W^{0}=I$ and $\Lambda^{0}=I$, so $c_{00}=\tr(I)/n=1$ and the term is $\SigG$. Separate it from the others.
+\[
+\E\!\left[\tfrac1n Y^{\top}Y\right] = \SigG + \sum_{(t,t')\neq(0,0)} c_{tt'}\,(\Lambda^{t})^{\top}\,\SigG\,\Lambda^{t'}
+\]
+
+\dstep\label{st:b-MY} Definition: $M_Y$ is the expectation of $\frac1n Y^{\top}Y$, the sample covariance of the original columns before the column means are subtracted. The sum of all the other terms is the shift, $\bar\Delta$.
+\[
+M_Y = \SigG + \bar\Delta,
+\qquad \bar\Delta = \sum_{(t,t')\neq(0,0)} c_{tt'}\,(\Lambda^{t})^{\top}\,\SigG\,\Lambda^{t'}
+\]
+
+\textbf{Reading the shift.} Each term is the covariance of the shocks after $t$ moves on one side and $t'$ moves on the other. Its weight $c_{tt'}$ adds the products of the matching entries of $W^{t}$ and $W^{t'}$, and divides by $n$: it is large when a shock reaches the same sites after $t$ moves and after $t'$ moves.
+
+\textbf{Column means and large samples.} The learners subtract its mean from each column first. Write $\bar y$ for the list of the $p$ column means of $Y$. With the means subtracted, the sample covariance of Section~\ref{sec:shared} is
+\[
+S_Y=\frac1n\,Y^{\top}Y-\bar y\,\bar y^{\top},
+\]
+where entry $(j,k)$ of $\bar y\,\bar y^{\top}$ is the mean of column $j$ times the mean of column $k$. The same holds for $L$. The term with the means changes the expectation by a term of order $1/n$: each column mean is an average of $n$ values with mean zero, and by \textbf{Bounded dependence} its variance is at most a fixed number divided by $n$. By \textbf{Large samples} this term is dropped, and the sample covariance is close to its expectation. For large $n$ the learners therefore read $M_L=\SigG$ from the local parts and $M_Y=\SigG+\bar\Delta$ from the original columns.
+
+\textbf{Rows.} By step~\ref{st:b-solved}, a shock at one site enters the rows of other sites, so the rows of $Y$ can be correlated. The rows of $L$ are the shocks, which are independent between sites (\textbf{Shocks}). Section~\ref{sec:ap-rows} of Appendix~\ref{app:tests} treats this.
+
+%======================================================================
+\subsection{When the shift changes no correlation}\label{sec:ap-results}
+%======================================================================
+
+\dstep\label{st:b-zero} If $W=0$ or $\Lambda=0$, every term with $t\ge1$ or $t'\ge1$ contains a zero matrix.
+\[
+\bar\Delta = 0 \quad\text{if } W=0 \text{ or } \Lambda=0
+\]
+
+\dstep\label{st:b-rhoI} If every column has the same spillover $\rho$ on itself and there is no spillover between different columns, then $\Lambda=\rho I$ and $\Lambda^{t}=\rho^{t}I$. In the sum of step~\ref{st:b-c}, $(\Lambda^{t})^{\top}\SigG\,\Lambda^{t'}$ is then $\rho^{t}\rho^{t'}\SigG$: every term is a number times $\SigG$.
+\[
+M_Y = \sum_{t}\sum_{t'} c_{tt'}\,\rho^{t}\rho^{t'}\,\SigG = s\,\SigG,
+\qquad s=\sum_{t}\sum_{t'} c_{tt'}\,\rho^{t+t'}
+\]
+
+$M_Y$ is then a multiple of $\SigG$, with $s>0$ because both matrices have positive variances on their diagonals. Step~\ref{st:c-multiple} of Appendix~\ref{app:tests} shows that no partial correlation changes in this case.
+
+In general $M_Y$ is not a multiple of $\SigG$. One example: $n=200$ sites on a ring, each with weight $\tfrac12$ on its two neighbors; two columns with $\SigG=I$; spillover $0.5$ of each column on itself, and $0.3$ from the first column to the second. The two shocks are uncorrelated, so the correlation of the two columns in $M_L$ is $0$. In $M_Y$ it is $0.28$, computed exactly (script \texttt{appendix\_checks.py}).

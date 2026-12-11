@@ -1,0 +1,122 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Research design}
+\label{sec:design}
+
+The derivations answer RQ1: they show, from the model, what PC and the BIC of GES read from the original columns and from the local parts. The simulations answer RQ2: they generate sites from a known graph and measure how far the graph learned from each table is from it. The application answers RQ3: it runs the method on one real table, where the truth is unknown. Table~\ref{tab:design} links each question to its method and its expected result. For RQ2A and RQ2B no result is assumed: the questions and the rule of comparison are fixed before the first run (Section~\ref{sec:sim}). The expected result of RQ3 is a description of what the application finds.
+
+\begin{table}[ht]
+\centering\small
+\caption{Questions, methods and expected results.}
+\label{tab:design}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+RQ and tables & Question & Method & Expected result\\
+\midrule
+RQ1 \newline $Y$ and $L$ & Through which quantities does spatial autocorrelation reach the decisions of PC and BIC? & Derivation from the model (Appendices~\ref{app:cov} and~\ref{app:tests}), checked against exact covariance matrices. & Preliminary, to be checked (Appendix~\ref{app:rq1}): the variance factor $\kappa$ of correlated rows and the shift $\bar\Delta$ of the covariance; with the exact filter, neither is present in $L$, by the definition of the model.\\
+\addlinespace
+RQ2A \newline $Y$ and $L$ & How much closer to the true graph is the graph from $L$ than the graph from $Y$, as spatial dependence grows? & Simulation with known graphs; estimated filters, with the exact filter on $L$ as the reference. & No gain is assumed. Reported for every cell: the paired differences between $Y$ and $L$, and between $L$ and the reference.\\
+\addlinespace
+RQ2B, exploratory \newline $\LF$ & Does adding the field parts as columns change the graph among the local parts? & The same simulation; exact and estimated filters; the block of local parts of $\LF$ against $L$, on the same data sets. & Exploratory: no prediction, and no claim depends on it. More columns to hold fixed can remove a false edge or a true edge. Reported: the paired difference; false and missed edges separately.\\
+\addlinespace
+RQ3 \newline a real table & Which associations appear, and which remain when the settings change? & Five graphs on one real table, the fifth exploratory; one check, the band radius; PC and GES compared. & The associations in the graphs from $L$ that remain at all three radii, which learner finds each, and the cost of running the method.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Derivations}
+\label{sec:proofs}
+
+Appendices~\ref{app:cov} and~\ref{app:tests} derive the answer to RQ1 step by step, from the model~\eqref{eq:msar} to the decisions of Fisher's $z$-test and of the BIC, and Appendix~\ref{app:rq1} summarizes the results. Work on them has just started: they are preliminary results, and every step still has to be checked. A first numerical check (script \texttt{appendix\_checks.py}) compares the main formulas, and the numbers quoted in Appendices~\ref{app:rq1} and~\ref{app:sim}, with exact covariance matrices. Two steps rest on stated assumptions rather than on proof, and the thesis keeps them as stated: the normal limit of the sample correlation when the rows are correlated (assumption \textbf{Normal limit}), and the first-order variance of the sample correlation; both are for a special case (assumption \textbf{Special case for correlated rows}). The consequences for the whole graph returned by PC and GES are stated, not derived (Appendix~\ref{app:tests}, Section~\ref{sec:ap-scope}).
+
+\textbf{The minimum for the thesis.} Essential: Appendices~\ref{app:cov} and~\ref{app:tests}, and the simulation study of $Y$ and of $L$ with estimated filters. With the exact filter, $L=E^{*}$, so the runs on $L$ have independent rows by construction; they are reported as the reference against which the cost of estimating $\Lambda$ is measured. Exploratory, and not part of the minimum: RQ2B, the joint table $\LF$, with exact and estimated filters. Demonstration: the Philippine application, limited to feasibility, stability and hypotheses.
+
+\subsection{Simulation study}
+\label{sec:sim}
+
+The design follows the structure recommended by \citet{Morris2019}: aims, data-generating mechanisms, targets, methods and performance measures.
+
+\textbf{Aims.} (1) For RQ2A, measure how far the graphs learned from $Y$ and $L$ are from the true graph as the spatial dependence grows, with estimated filters and, as the reference, with exact filters. (2) For RQ2B, as an exploratory analysis, do the same for $\LF$. (3) Record the cost.
+
+\textbf{Data-generating mechanisms.} Data follow the model~\eqref{eq:msar}. Table~\ref{tab:factors} lists the planned factors. The full product of the levels is not run. The four-column graph is run under all shapes of the spillover matrix first; a compact core design is then chosen for the 10-column graphs. Parameter combinations that violate Assumption~\ref{ass:struct} are rejected and counted. Three-column graphs are not run: for a skeleton, the chain and the fork imply the same independencies, and the four-column graph contains both a chain and a collider. The chain is used only in the illustration of Appendix~\ref{app:sim}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Planned factors of the simulation study. The levels are fixed before the first run.}
+\label{tab:factors}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} X@{}}
+\toprule
+Factor & Planned levels\\
+\midrule
+Within-site graph & A four-column graph with a collider and a chain ($A\to B\leftarrow C$, $B\to D$); random sparse DAGs with 10 columns and an expected one or two neighbors per column; edge weights and noise variances stated with the levels\\
+Shape of the spillover matrix $\Lambda$ & Zero (no spatial dependence), as a negative control; a multiple of the identity; diagonal, with different entries; diagonal with entries between columns, on pairs of columns drawn at random, parents and non-parents; their size and sign stated with the levels\\
+Spatial strength & The largest absolute eigenvalue of $\Lambda$ in $\{0.3,0.6,0.9\}$; the entries are drawn at random and the matrix is scaled to this value, which does not measure the entries between columns: matrices (a) and (c) of Appendix~\ref{app:sim} have the same eigenvalues\\
+Sites and $W$ & Square grids of 400 and 1,600 sites with adjacent neighbors; the road-and-ferry $W$ of the application at one radius, with simulated columns\\
+Filter & Estimated (quasi-maximum likelihood $\hat\Lambda$); exact (true $\Lambda$), on $L$ as the reference and on $\LF$\\
+Learner & PC, order-independent, Fisher's $z$ at $\alpha=0.05$; GES with the BIC score\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Methods.} Each simulated data set gives the three tables $Y$, $L$ and $\LF$, and each table is given to PC and to GES. All tables and learners in a cell use the same data sets, with the same seeds.
+
+\textbf{Targets.} The target is the skeleton of $\G$. On $\LF$ only the block of local parts is compared, with the true graph and with the graph from $L$ on the same data sets.
+
+\textbf{Performance measures.} The main measure is the skeleton version of the structural Hamming distance \citep{Tsamardinos2006}, between the skeleton of the learned graph and the skeleton of $\G$: the number of edges that must be added or removed to turn one into the other. It is the number of false edges plus the number of missed edges, and the two are also reported separately. Two tables are compared by the paired difference of their distances on the same data sets, with its mean and its standard error. Further measures: how often the learner returns exactly the true skeleton; the running time; and the number of failed or untestable tests and failed fits.
+
+\textbf{Replications and Monte Carlo error.} Every rate is reported with its Monte Carlo standard error $\sqrt{\hat p(1-\hat p)/N}$, and every mean with its standard error, where $N$ is the number of data sets in the cell. The replication counts are fixed before the first run. A target precision guides them: for a standard error of at most $0.02$ on any rate, $N=625$ data sets per cell suffice. This count is set for rates; the standard error of every mean distance and of every paired difference is reported with it.
+
+\textbf{Questions and rule of comparison, fixed before the first run.} The reference of a cell is $L$ with the exact filter, whose rows are independent. A paired difference is read against a margin, in edges per graph, fixed before the first run: a smaller mean difference is reported as no difference. The study assumes no answer to four questions. (1) What does the estimated filter cost where there is nothing to remove, $\Lambda=0$? (2) How does the distance from $Y$ change with the shape and the strength of $\Lambda$? With a multiple of the identity only the variance factor acts (Appendix~\ref{app:tests}, Section~\ref{sec:ap-pcor}). (3) From which strength is $L$ with the estimated filter closer to the true graph than $Y$, and how far does it stay from the reference? The error of $\hat\Lambda$ stays in the local parts, so no equality is expected. (4) For RQ2B, as an exploratory analysis: does the block of local parts of $\LF$ differ from $L$, in false edges and in missed edges?
+
+\textbf{Numerical failure rules.} Untestable partial correlations (a singular or ill-conditioned covariance submatrix, or $n-|S|-3\le0$), failed fits of $\hat\Lambda$ (no convergence, or an eigenvalue of modulus one or more), and columns of $F$ that are zero or nearly collinear are recorded and reported, never repaired or set to zero. Searches that do not finish within a fixed time, or that need a restriction, are reported as failed or restricted. Failed runs stay in the denominators of every rate. A failed run gives no graph, so mean distances and paired differences use the data sets on which both tables gave a graph, and the share of such data sets is reported.
+
+\subsection{Empirical application}
+\label{sec:app}
+
+The application runs the method on one real table where distance on a map is a poor guide to connection: an archipelago, where towns close on a map may be far apart by road and ferry, or not connected at all. The true graph of these columns is unknown, so the application does not validate the method; Section~\ref{sec:contrib} states what it can show.
+
+\subsubsection{Data}
+\label{sec:app-data}
+
+\textbf{Source and rows.} Establishment counts from the List of Establishments of the Philippine Statistics Authority, for every city and municipality: about 1,600 rows. The establishment data, the population data and the distance matrix are assembled and matched by geographic code; the exact count is taken from the matched records, and unmatched units are listed.
+
+\textbf{Columns.} 18 industry sections by 2 employment size classes, 36 columns: micro, small and medium establishments together (fewer than 200 workers), and large establishments (200 or more). One cell is the number of establishments of one section and one size class in one town, entered as $\log(1+\text{count})$. The logarithm of the population of the town is a 37th column, decomposed like the others and a node of every graph; the table has $37\times36/2=666$ pairs of columns. The fallback is the 18 sections without size classes; the four size classes of the Philippine Statistics Authority, 72 columns of counts, are an extension (Section~\ref{sec:plan}).
+
+\textbf{No covariates.} The model of Section~\ref{sec:model} has no covariates. The columns are centered before the fit (Section~\ref{sec:split}).
+
+\textbf{Fixed before any graph is looked at.} The data year, the unit list, the transform and the radius of the spatial weights (Section~\ref{sec:app-weights}). The year is the most recent edition of the List of Establishments available when the analysis starts.
+
+\textbf{Known risks.} Cells that are suppressed for confidentiality are not set to zero without a statement. Boundary changes between data sources are resolved by geographic code and reported. Columns of large establishments contain many zeros; the number of towns with a non-zero count is reported for every column, and a column that is zero in every town is removed. The transform $\log(1+\text{count})$ does not make the data Gaussian or linear; its limits are stated, and the learners are read as approximations. The size of a town acts on every column. Left out of the table, it would be a hidden common cause of all columns, which Assumption~\ref{ass:struct} excludes; the logarithm of population is therefore a column of the table.
+
+\subsubsection{Spatial weights from road-and-ferry distance}
+\label{sec:app-weights}
+
+The thesis builds $W$ from distance along the network that carries influence between sites: a river, roads and ferries, blood vessels (Table~\ref{tab:fields}). In this application the network is roads and ferries. Two towns in regions that share a border get no weight unless the network joins them there; straight-line distance gives a different $W$, one that ignores the network.
+
+The distance $d_{ih}$ is the shortest route between towns $i$ and $h$ on the road-and-ferry network, in kilometers; a ferry kilometer counts the same as a road kilometer. Distances are computed with the author's tool (\texttt{net-distance-ph}) from OpenStreetMap roads and ferry routes, with each town represented by points weighted by population. A pair with no route gets no weight: towns on islands without a ferry are unreachable, and the network can fall into disconnected components. Inside a band of radius $d_{\max}$, the weight is in proportion to $1/\text{distance}$, and each row that is not empty is then scaled to add to one:
+\begin{equation}
+a_{ih}=\begin{cases}1/d_{ih}, & i\neq h,\ 0<d_{ih}\le d_{\max},\\ 0, & \text{otherwise},\end{cases}\qquad
+w_{ih}=\begin{cases}a_{ih}\big/\sum_g a_{ig}, & \text{if } \sum_g a_{ig}>0,\\ 0, & \text{otherwise}.\end{cases}
+\label{eq:wband}
+\end{equation}
+Each weight is then a share of its row, so a spillover means the same for a town with two neighbors and for a town with twenty. The first power of distance follows the benchmark of the gravity literature on bilateral flows, where estimated elasticities of flows with respect to distance center close to $-1$ \citep{DisdierHead2008}; because each row is scaled to one, only the relative decay inside the band matters. A town with no other town inside the band has an empty row, and its field part is zero. A pair with no route has $d_{ih}=\infty$; a zero distance between two different towns is treated as a data error and reported. The radius is the main modeling choice. The multivariate model has one $W$ for all columns, so one radius is used. It is fixed before any graph is looked at, together with a shorter and a longer radius for the check, and it is reported with its reason.
+
+\subsubsection{The model and the decomposition}
+\label{sec:app-model}
+
+At the fixed radius, the multivariate spatial autoregression~\eqref{eq:msar} is fitted by quasi-maximum likelihood \citep{YangLee2017} to the 37 centered columns, and the table is decomposed as in~\eqref{eq:split}. A fit that does not converge, or whose estimate $\hat\Lambda$ has an eigenvalue of modulus one or more, is recorded as a failed fit. The single entries of $\hat\Lambda$ are not interpreted: $\hat\Lambda$ is used only to compute the two parts.
+
+\subsubsection{Five graphs and one check}
+\label{sec:app-graphs}
+
+\textbf{Five graphs}: PC and GES on $Y$; PC and GES on $L$; and, as an exploratory analysis, GES on $\LF$. The planned test level of PC is $\alpha=0.01$, and GES uses the penalty of the BIC~\eqref{eq:bic}. The joint table has 74 nodes. In the package's benchmark at 145 nodes, about twice as many, neither unrestricted PC nor unrestricted GES finished within 26 to 30 minutes on two processors, so the search on the joint table may need a restriction, such as a cap on the number of parents; any restriction is declared before the run and reported. The graph from $\LF$ is exploratory: a search that does not finish is reported as not finished, and no reported association depends on it.
+
+\textbf{One check: the band radius.} The model is fitted again with the shorter and with the longer radius fixed in advance (Section~\ref{sec:app-weights}), and the graphs from $L$ and from $\LF$ are learned again; the graphs from $Y$ do not depend on the radius. Every local part depends on the radius, so it is the setting that is checked. Which adjacencies PC finds and which GES finds are reported side by side, as a description.
+
+\textbf{Reported.} The associations in the graphs from $L$ that remain at all three radii, and which learner finds each; for the exploratory graph from $\LF$, the edges among the local parts that differ from the graph from $L$; the number of completed, restricted and failed searches; the spatial dependence of each column before and after filtering, by Moran's $I$ \citep{Moran1950}; and the cost of running the pipeline. \textbf{Not claimed.} That the learned graph is the true one, or that any edge is a causal effect. Reading an edge as a supplier and buyer link stays a hypothesis.
+
+\subsection{Software and reproducibility}
+\label{sec:software}
+
+The method is being implemented in the Python package \texttt{msar-sl}; the distances are computed by \texttt{net-distance-ph}. \texttt{msar-sl} decomposes the columns and runs PC and GES on $Y$, $L$ and $\LF$. The multivariate estimator of $\Lambda$ \citep{YangLee2017} is to be added to \texttt{msar-sl} (Section~\ref{sec:plan}). PC and GES are run through the causal-learn library \citep{Zheng2024}. Every run writes a manifest with the software versions, the seeds, the configuration, and every failed or restricted step. The numerical checks of Appendices~\ref{app:cov} and~\ref{app:tests} are reproduced by a separate script, \texttt{appendix\_checks.py}.

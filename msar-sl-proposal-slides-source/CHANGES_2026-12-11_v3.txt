@@ -1,0 +1,49 @@
+Changes of 11 December 2026, version 3, to the HTML presentation: the slides fit the author's screen; slide 7 tells the equation form from the distribution form by color; slides 35 to 38 balanced and shorter; slide 36 shows how a shock spreads; the preliminary results follow the methods they come from
+
+The presentation still has 50 slides. The proposal and the Beamer slides are not changed.
+
+The author's screen. A screenshot from the author showed the page at about 1216 x 691 CSS pixels: Windows display scaling of 125% and browser zoom of 125% on a 1920 x 1080 screen. Earlier versions were checked at 1536 x 864, 1366 x 768 and 1280 x 720 only. At 1216 x 691, version 2 of slide 7 ran 14 pixels past the right edge and 10 pixels past the bottom, as in the screenshot. From this version, slides are checked at 1216 x 691 first.
+
+Reason: the author asked (1) that the general equation of slide 7 fit, and that the slide be less busy, with colors that tell the equation form from the form of the conditional distributions (CPDs); (2) that slide 35 have less empty space and balanced columns; (3) that slides 36, 37 and 38 fit at his zoom and use fewer words and fewer details, while keeping the main information, and that the animation of slide 36 show how a shock spreads; (4) that the preliminary results come after the methods they belong to: those for RQ1 after "Derivations and the minimum for the thesis", and "Graph recovery from three input tables" after "Simulation study: design and questions"; and that the preliminary results for RQ2 be more visible.
+
+Checked: built from the source without a KaTeX error; no message in the browser console; 50 slides; every slide number in the outline, its two sheets and the text points at the slide it names (7 outline rows, 44 sheet entries, 44 sheet panels, no mismatch), and each reference in the text was read; the light theme is still the default; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged. At 1216 x 691, every slide fits with all its "+" details closed except slides 32 and 36 (see the end), which are not changed in this version and did not fit before either. Slides 7 and 33 to 44 also fit at 1280 x 720, 1366 x 768 and 1536 x 864, and slides 7, 38 to 41 and 43 fit at 1216 x 691 with each "+" detail open. No displayed equation of the presentation is wider than its box at 1216 x 691 or 1536 x 864; slide 7 also with the equations made one and two steps larger (button EQ +). Slides 7, 35 and 38 to 43 were examined as images at 1216 x 691, in the light and in the dark theme, and the outline slide and its sheet "Methodology". The animation of slide 39 was run with motion allowed and with reduced motion; its buttons, the theme switch and a change of window size give no error. At 412 pixels wide, slides 36 and 43 run past the right edge as much as in version 2.
+
+New order of the slides (old number in brackets)
+- 33 The generating model, 34 The decomposition and the three tables: Section 4, as before.
+- 35 Research design [40], 36 Questions, methods, expected results [41]: Section 5, Methodology (was Section 6).
+- 37 Derivations and the minimum for the thesis [42], then the preliminary results for RQ1: 38 what the shift is [35], 39 where the shift comes from [36], 40 why the shift matters [37], 41 the variance factor kappa [38].
+- 42 Simulation study: design and questions [43], then 43 Preliminary results for RQ2: graph recovery from three input tables [39].
+- 44 to 50 as before.
+- The section "5 · Illustrative simulation" is gone; its slide is in the methodology. The top bar no longer has "Experiment". The eyebrows read "5 · Methodology" (were "6 · Methodology"); the RQ1 slides "5 · Methodology · 01 of 03 · preliminary results for RQ1", the RQ2 slide "5 · Methodology · 02 of 03 · preliminary results for RQ2".
+- The outline slide: Section 4 covers slides 33-34; Section 5, Methodology, covers slides 35-49 ("Derivations, with the preliminary results for RQ1; simulations, with the preliminary results for RQ2; real data; the expected contributions and the work plan"; proposal: Sections 5, 6 and Appendices A-D). Its two sheets follow the new order; the sheet of Section 5 has a new panel for slide 43 (proposal, Appendix D).
+- Recap lines ("Previously") of the moved slides: slide 35, "One model for all columns, and its decomposition into the three tables Y, L and [L,F]"; slide 38, "Method 1 of 3: derivations. The learner is given Y, L and [L,F]"; slide 43, "Method 2 of 3: simulations, truth known. From RQ1: with the exact filter, neither Delta-bar nor kappa is in L".
+- Slide numbers in the text: slide 40 (the note under its table) and slide 49 (the work plan) now name slide 43 for the illustrative simulation; slide 49 adds "a preliminary result for RQ2".
+
+Slide 7, Gaussian Bayesian network
+- Colors: the equation form in the usual dark ink; the distribution form (the three CPDs, their product in the box, and the second general line) in violet; the noise (epsilon and sigma squared) in gray. The heading of the card names the colors: "each column: its equation (dark), and its distribution given its parents (violet)"; in the line "in general", the words about the distribution are violet too.
+- The general equations are one box with two lines aligned at the equals sign; the limits of the sums and products are at their side. The product of the distributions now fits at every window size checked, also with the equations one and two steps larger.
+- The noise arrows of the graph are short and at the lower left of each node, so the drawing is 27% lower. The caption under the box ends "Gray: the noise." (the sentence "The density of a row is the product of the three distributions." is removed: the violet heading and the line "in general" say it).
+
+Slide 38 (was 35), what the shift is
+- The two columns are balanced: left, the observed and the filtered table and the equation M_Y = Sigma_G + Delta-bar, M_L = Sigma_G; right, what "the graph" and "the shift" mean, then the table "What each learner reads".
+
+Slide 39 (was 36), where the shift comes from
+- The animation shows the spread: blue arcs above the boxes come from pieces in A, green arcs below from pieces in C; the arcs are drawn first, then the new pieces replace the old ones. In round 1 the arcs are labeled "1/2". Column A is blue and column C green, in the drawing and in the text.
+- The rule of one round is written once, in the card: "Each round, every piece sends half to each neighbor. From A: 0.5 of it lands in A, 0.3 in C. From C: 0.5 lands in C. Inside a site, A and C are unrelated."
+- Fewer words: the lines "example", "a round", "a cell" and "the shift" are removed; the lead line says what one round is. The notes of the rounds are shorter and give the arithmetic of rounds 1 and 2.
+- The grid of pairs of rounds, the observed covariance M_Y after each round, and the general equation stay.
+
+Slide 40 (was 37), why the shift matters
+- Fewer words: the row "partial correlation of A and C given B" of the table "As n grows" is removed (the table on the left gives it); the table "Two problems" and the closing note become two lines: "the shift: The test measures the wrong relationship, and more rows only make the false edge more certain. This is why the thesis filters." and "next, kappa: A second problem: the test is too sure of what it measures."
+
+Slide 41 (was 38), the variance factor kappa
+- Fewer words: a picture replaces the formulas of the chances. It shows the test statistic sqrt(n) r-hat for two unrelated columns: blue, what the test assumes (independent rows), 5% beyond the cutoffs at -1.96 and 1.96; red, on Y with kappa = 8.2, 49% beyond them. The formulas, and the chance for the BIC, are in the sheet behind the equation, as before.
+- Removed from the slide: the definitions of zeta and Phi (no longer used on the slide), R_1 and R_2 and the form tr(R_1 R_2)/n of kappa (in the sheet), and the rows of the summary table that slides 38 and 40 already give (the covariance, the test on a shifted zero, the BIC). The summary table keeps three rows: rows, variance of r-hat, how often unrelated columns are called related.
+
+Slide 43 (was 39), preliminary results for RQ2
+- Title "Preliminary results for RQ2: graph recovery from three input tables" (was "Graph recovery from three input tables"), like the RQ1 slides. Above its table, the question and the answer: "The question: from which table does PC find the true graph? Here, from L in about 95% of data sets; from Y in 51%, 10% and 0%."
+- So that it still fits: the four small graphs are about 20% lower, and the last note is shorter, with the same content.
+
+Not changed, and not fitting at 1216 x 691 with every "+" closed: slide 32, Research gap (20 pixels too tall), and slide 36, Questions, methods, expected results (80 pixels too tall). They did not fit at this size before either; they wait for the author's decision.
+
+Not changed, waiting for the author's decision: the corrections from the review of the bibliography, now in the proposal of 11 December 2026, are not in this presentation; among them, the second author of Li et al. (2024), Madrid Padilla, is still written "Padilla" here in five places.

@@ -1,0 +1,17 @@
+Changes of 11 December 2026 to the HTML presentation: slide 7 shows the Gaussian conditional probability distributions
+
+The presentation still has 50 slides and 37 sheets. The proposal of 11 December 2026 has the same distributions in Section 1.1. The Beamer slides are not changed.
+
+Reason: the author asked for slide 7 to show the Gaussian conditional probability distributions (CPDs) of the Gaussian Bayesian network, and the joint density as their product, beside the structural equations.
+
+Checked: built from the source without a KaTeX error; no message in the browser console; 50 slides, and every slide number in the outline, its sheets and the text still points at the slide it names; the light theme is still the default; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged. Slide 7, measured against the window below the top bar, fits at 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720, and does not run past the right edge at 412 and 768 pixels wide. It was examined as an image at 1536 x 864 and 1280 x 720, and in the dark theme. No other slide or sheet is changed.
+
+Slide 7, Gaussian Bayesian network
+- Under each of the three equations of the chain A -> B -> C, its Gaussian conditional distribution: P(A_i) = N(A_i; 0, sigma_A^2), P(B_i | A_i) = N(B_i; beta_BA A_i, sigma_B^2), P(C_i | B_i) = N(C_i; beta_CB B_i, sigma_C^2). The heading of the card reads "each column: its equation, and its Gaussian distribution given its parents" (was "one equation for each column").
+- Under the graph, in a box: P(A_i, B_i, C_i) = P(A_i) P(B_i | A_i) P(C_i | B_i). The line under it adds: "The density of a row is the product of the three distributions."
+- In general: beside the equation y_ij = sum over k in pa(j) of beta_jk y_ik + epsilon_ij, epsilon_ij ~ N(0, sigma_j^2), in a box: P(y_i1, ..., y_ip) = product over j of P(y_ij | y_i,pa(j)) = product over j of N(y_ij; sum over k in pa(j) of beta_jk y_ik, sigma_j^2). The line before them: "Column j at site i, as an equation, or as a distribution given its parents; the density of the row is the product:".
+- A new entry among the symbols: N(x; mu, sigma^2), the normal density with mean mu and variance sigma^2, at x.
+- The drawing of the graph is 14% shorter (its noise arrows are shorter), so that the slide fits at 1280 x 720.
+- Note: "Proposal, Section 1.1, equations (1) and (2), and the distributions after them."
+
+Not changed, waiting for the author's decision: the corrections from the review of the bibliography, now in the proposal of 11 December 2026, are not in this presentation; among them, the second author of Li et al. (2024), Madrid Padilla, is still written "Padilla" here in five places.

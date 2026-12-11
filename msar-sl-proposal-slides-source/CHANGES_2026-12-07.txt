@@ -1,0 +1,40 @@
+Changes of 7 December 2026 to the HTML presentation: corrections from the review of the same day (msar_sl_review_report.md)
+
+Follows the proposal of 7 December 2026 (msar_sl_thesis_proposal_2026-12-07_v1). The presentation still has 46 slides, in the same order.
+Files renamed: the folders are msar_sl_proposal_deck and msar_sl_proposal_deck_source; the files are msar_sl_proposal_deck.html and msar_sl_proposal_deck.src.html (were sdd4cd_proposal_deck*). build.js, patch_deck.py, package.json, package-lock.json and the README use the new names. The name of the GitHub workflow in step 4 of the README is not changed, because it is the name of a workflow in the repository.
+Checked: built from the source without a KaTeX error; no message in the browser console; at 1920 x 1080, 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720 the content of every slide stays inside the slide, also with every "+" detail open; the 37 sheets open inside the window; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged.
+
+Errors (Part 3 of the review)
+- Slide 28, the shift (3.1). "Column A is spatially dependent, and at the neighboring sites it also acts on column C"; the result reads "A_h is close to A_i, so A and C stay dependent given B: a false edge A–C". Without the dependence of A between sites the example gives no false edge; the sheet of the formula now says so. The formula uses beta_CB, lambda_AC (was theta) and the noise term of column C, as in the proposal; the sheet and the list of terms follow. The first line of the slide, "Removing the spatial variation may also remove part of the relation the analysis is meant to find", was about the field parts and not about the shift: it is moved to the detail of "tables" on slide 32, in the wording of the proposal.
+- Slide 27, the variance factor (3.3). R1 and R2 are the covariance between sites divided by the average variance; with this the formula on the slide is the formula of Appendix C. The example in the text gives n_eff of about 109 and 8.2 times (was 111 and 8.1), as slide 34 does. The note under the figures now says that they are simulated at strength 0.95 and that the example in the text is exact, at strength 0.9. The sheets of slides 27 and 34 and the list of terms follow.
+- Slide 6 (3.4). "The class is drawn as one graph, the CPDAG: Completed Partially Directed Acyclic Graph" (was "G is a CPDAG ..."; G is defined on the same slide as a DAG). "The DAGs of one class share the same skeleton and colliders with nonadjacent parents" (was "DAGs share ..."). The claim reads "“G describes a row” means: the density factorizes over parents."
+- Slides 13 and 14 (3.5). "Every missing edge came from one test; every edge that stays passed all of its tests." "So far: every missing line in the returned graph came from one test." The outline sheets and the last message of the PC figure follow ("Each one passed every test that was tried on it").
+- Slide 40 (3.6). Stage 3 of the drawing: the local parts are blue and the field parts orange, as on every other slide.
+- Slide 29 and its sheet (3.7). "In that work, identifying the effects between sites needs restrictions." The sheet: "In the work of Hermes, van Heerwaarden and Behrouzi the effects between sites are identified through restrictions on their matrix, or prior knowledge of some of them. This thesis places no restriction on Lambda and assumes that it is identified." Slide 30, last row of the table: "estimated without restrictions, and kept as columns".
+- Slide 35 (3.8). "at most 1 column held fixed on Y and L" (was 2; only one other column exists). "The PC here is a short version written for the illustration."
+- Slides 37 and 39 (3.9). The hypothesis for [L,F] with exact filters: "at the benchmark or closer" (was "at the benchmark").
+
+Terms, the same in the proposal, the slides and the HTML presentation (Part 4 of the review)
+- Package name: msar-sl on slides 44 and 45 and in the drawing of the work plan (was sfsl).
+- RQ2A and RQ2B: slide 37 (were "RQ2 · first part" and "RQ2 · second part"), slide 38, the list of terms. Slide 3 adds "(together, RQ2)", and the list of terms has an entry for RQ2 as the pair.
+- "associations" for what the application finds: slide 3 (RQ3), slide 36 and its drawing, slide 37, slide 44 (had "dependencies"), the list of terms. "dependence" or "dependencies" for the dependence between columns: slide 14, slide 35, the sheets of slides 28 and 29, and one message of the figure on slide 14. "association" at three places in the sheets, where the sign or the existence of a correlation is meant.
+- "independencies": slide 39 and one sheet.
+- "spatial weights": the list of terms ("The spatial weights, an n × n matrix"), slide 31, slide 40, the title of slide 42 ("Network-based spatial weights matrix"), the sheets of the model and of the assumptions.
+- Quantity 1 and quantity 2: on slide 20 the shift is number 1 and the variance factor number 2, in the two boxes and in the drawing, whose two halves are exchanged and labeled "1 · THE SHIFT OF THE COVARIANCE" and "2 · THE VARIANCE FACTOR" (were "1 · THE SPREAD" and "2 · THE COVARIANCE"). The text of the shift follows the proposal: "A column at one site acts on a column at a neighboring site: the same column, or another one", and the partial correlations are "in general" not the graph's. The outline reads "A shifted covariance and correlated rows reach the learner".
+- "decomposition" in place of "split": the description of the page, the title slide ("Decompose each column into ..."), the outline, the heading in the list of terms and the two filters, slide 32 (the note and the button "Decompose"), slide 36, slide 40 and its drawing, slide 41, slide 44, slide 45, and the sheets.
+- Spelling: "percent" (four places), "penalized".
+
+Smaller points (Part 5 of the review)
+- The slide counter in the header is written as 01/46 in the page (was 01/30; the script already replaced it with 46).
+- Slide 4: "n rows, p columns" (was "both of them large").
+- The sheet of the partial correlation: "SGS, the algorithm of Spirtes, Glymour and Scheines that came before PC".
+- References: Cressie (1993) removed; it was cited nowhere.
+- Slide 45: "land area" removed from the list of assembled data.
+- The sheet of slide 37: "The expected results of RQ2A and RQ2B are hypotheses, each with a stated way to fail. The expected result of RQ3 is a description of what the application finds."
+
+Not changed
+- The order of slides 21 to 28: the variance factor (slides 21 to 27) still comes before the shift (slide 28). Only the numbered list and the drawing on slide 20 put the shift first.
+- The live numbers of slide 27 are still simulated at strength 0.95, as in the steps before it.
+- The numbers of the illustrative simulation (slide 35).
+- Comments in the code keep their spelling.
+- The points of the proposal that need a fact or a decision from the author (listed in its change log).

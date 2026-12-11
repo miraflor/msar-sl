@@ -1,0 +1,88 @@
+\section{Review of related literature}
+\label{sec:lit}
+
+Sections~\ref{sec:lit-tests} and~\ref{sec:lit-sem} cover the work that the thesis combines: the effect of spatial dependence on statistical tests, and spatial econometric models. Section~\ref{sec:lit-six} groups earlier work on structure learning with dependent rows into strategies, with what each does and what it does not cover. Sections~\ref{sec:closest} and~\ref{sec:gap} name the closest works and state the research gap as a question.
+
+\subsection{Spatial dependence and the calibration of tests}
+\label{sec:lit-tests}
+
+When two spatial variables are unrelated, the sample correlation between them is still more variable than the independent-rows theory says, because sites that are close have similar values. \citet{Clifford1989} approximated the variance of the sample correlation of two independent spatial processes and replaced the number of sites $n$ by an effective sample size computed from the autocorrelation of both variables; \citet{Dutilleul1993} refined this effective sample size in a modified $t$ test. If $R_1$ and $R_2$ are the $n\times n$ covariance matrices between sites of the two columns, each divided by the average variance of its column (correlation matrices, when every site has the same variance), then, to first order,
+\begin{equation}
+\Var(\hat r)\;\approx\;\frac{1}{n^{2}}\sum_{i}\sum_{h}[R_1]_{ih}[R_2]_{ih}=\frac{\tr(R_1R_2)}{n^{2}},\qquad n_{\mathrm{eff}}=\frac{1}{\Var(\hat r)} .
+\label{eq:neff}
+\end{equation}
+With independent rows only $i=h$ contributes, and $n_{\mathrm{eff}}=n$. On a $30\times30$ grid of 900 sites, where each site takes the average of its adjacent sites, with a spatial autoregressive process of strength $\rho=0.9$ in both columns, formula~\eqref{eq:neff} gives $n_{\mathrm{eff}}\approx 109$: the variance of $\hat r$ is about 8.2 times what the test assumes, and a test built to be wrong 5\% of the time is wrong about 49\% of the time. At $\rho=0.95$, $0.7$ and $0.5$ the error rates are about 64\%, 20\% and 10\%. These numbers come from formula~\eqref{eq:neff}, which is first order, and the error rates also use a normal approximation. The direction of the error depends on the two columns: when one column is alike over pairs of sites where the other alternates, the sum in~\eqref{eq:neff} is smaller than $n$, the spread is smaller than the test assumes, and the test is too strict. \citet{LeeOgburn2021} show the same false associations, and invalid inference, when the dependence between units follows a social network.
+
+\emph{Not covered.} The correction is made for one pair of variables, and it gives no graph. It corrects for the variance factor $\kappa=n/n_{\mathrm{eff}}$ of Section~\ref{sec:problem} in a test of two columns with no column held fixed. It does not correct the shift $\bar\Delta$ of the covariance: when a spillover between columns has moved the partial correlations, a correctly calibrated test confirms the moved ones.
+
+\subsection{Spatial econometric models}
+\label{sec:lit-sem}
+
+Spatial econometrics represents the connections between sites by an $n\times n$ spatial weights matrix $W$, whose row $i$ says how much each other site counts for site $i$ \citep{Anselin1988}. The diagonal is zero, and each row is usually scaled to add to one, so that $(Wy)_i$, the spatial lag of $y$, is an average of the neighbors' values. The simplest model for one column is the spatial autoregressive process,
+\begin{equation}
+y=\rho Wy+\varepsilon\iff y=(I-\rho W)^{-1}\varepsilon,\qquad \varepsilon\sim\mathcal N(0,\sigma^2I),
+\label{eq:sar}
+\end{equation}
+in which every site takes a share $\rho$ of its neighbors' average. Its covariance between sites is $\sigma^2(I-\rho W)^{-1}(I-\rho W)^{-\top}$, so every site varies with every site that it is connected to, directly or through other sites.
+
+This model is fitted by maximum likelihood, whose Jacobian term $\log\lvert\det(I-\rho W)\rvert$ accounts for the fact that $Wy$ contains the site's own shock \citep{Ord1975}; \citet{Lee2004} proved consistency and asymptotic normality of the quasi-maximum likelihood estimator under conditions on $W$ that include uniformly bounded row and column sums. Systems of several equations with spatial lags are treated by \citet{KelejianPrucha2004}, where the researcher states which variable enters which equation, and by \citet{YangLee2017}, where each column at a site can depend on every column at the neighboring sites.
+
+\subsection{Strategies for structure learning with dependent rows}
+\label{sec:lit-six}
+
+\subsubsection*{Strategy 1. Correct the test}
+This is the work of Section~\ref{sec:lit-tests} \citep{Clifford1989,Dutilleul1993}: an effective sample size replaces $n$. It works one pair at a time. In a learner it corrects for the variance factor $\kappa$, not for the shift $\bar\Delta$.
+
+\subsubsection*{Strategy 2. Remove the spatial pattern first}
+Spatial filtering separates the spatial part of a variable from the rest, so that an ordinary analysis can be used on what remains. \citet{GetisGriffith2002} compare a filter based on a local statistic with a filter based on eigenvectors of the spatial weights matrix, and \citet{TiefelsdorfGriffith2007} develop the eigenvector approach. \citet{Flaxman2015} regress each variable on its location (or time) with a Gaussian process and run kernel independence tests on the residuals, including the tests of the PC algorithm. This is the closest earlier work in its order of operations: filter first, then learn a graph.
+
+\emph{Not covered.} Each variable is filtered on its own, so the filters do not estimate an effect of one variable on another variable at a neighboring site, and these works do not discuss such effects. Whether the graph learned after such filtering is still the true graph, when variables act on each other across sites, is not their question.
+
+\subsubsection*{Strategy 3. Model one dependence among rows}
+The whole table can be given a matrix normal distribution: one covariance among the rows and one among the columns. \citet{Zhou2014} estimates an undirected graph for each of the two. \citet{Li2024} place a Gaussian DAG among the columns of network data. When the order of the nodes is known, they estimate the DAG together with the correlation among the observations; when it is not, they use the estimated correlation to decorrelate the data, and a classical DAG learner is then run.
+
+\emph{Not covered.} One correlation among the rows is shared by every column, and the columns act on each other inside a row only. In the model of this thesis, a spillover matrix that is a multiple of the identity has this form; a spillover matrix with different diagonal entries, or with entries between columns, does not (Section~\ref{sec:model}).
+
+\subsubsection*{Strategies 4 and 5. Use time; study a stated effect, system or pair}
+Strategy 4 uses time. When every site, or every region, has a time series, conditional independence can be tested between lagged values, and the order in time helps to give the direction. \citet{EbertUphoff2012} apply the PC algorithm to climate indices at several time lags; PCMCI controls for the autocorrelation of each series \citep{Runge2019}, and Mapped-PCMCI first reduces a grid of series to a few regional modes \citep{Tibau2022}. Strategy 5 studies what is stated in advance. Spatial causal inference includes methods that estimate the effect of a given treatment on a given outcome, adjusting for unmeasured confounders that vary over space and for interference, a treatment at one site that changes the outcome at another \citep{Reich2021,Akbari2023}. Spatial econometrics estimates systems of equations with spatial lags in which the researcher states which variable enters which equation \citep{KelejianPrucha2004}. Further methods test the direction, or measure the strength, of a causal relation between two spatial variables on one cross-section \citep{Herrera2016,Gao2023,Lyu2026}.
+
+\emph{Not covered.} Strategy 4 needs observations over time, at the sites or at regions; a table with one row per site has no order in time. In the methods of strategy 5 cited here, which variable is the cause and which the effect, or which pair is tested, is decided before the analysis, and no graph over all columns is learned.
+
+\subsubsection*{Strategy 6. Model the effects between sites}
+A multivariate spatial autoregressive model can be fitted to the whole table, so that each column at a site depends on every column at the neighboring sites \citep{YangLee2017}. \citet{Hermes2025} add a graph: the dependencies inside a site are read from the precision matrix of what remains after the spatial terms, and the effects between sites from a matrix of coefficients; estimation is Bayesian.
+
+\emph{Not covered.} The published graph inside a site is read from a precision matrix, not learned with PC or GES. That is the aim of these works. The thesis uses a related model (Section~\ref{sec:model}) and asks a different question: through which quantities the spatial dependence reaches PC and GES, and how much the local parts bring the learned graph closer to the graph inside a site. In \citet{Hermes2025} the effects between sites are identified through restrictions on their matrix, or prior knowledge of some of them. This thesis places no restriction on $\Lambda$ and assumes that it is identified (Section~\ref{sec:split}).
+
+\subsection{The closest works}
+\label{sec:closest}
+
+The closest works are \citet{Flaxman2015} (strategy 2), \citet{Li2024} (strategy 3) and \citet{Hermes2025} (strategy 6). What each leaves open is stated with its strategy above. The comparison concerns targets and assumptions.
+
+The generating model of this thesis is a multivariate spatial autoregression of the kind studied by \citet{YangLee2017} and \citet{Hermes2025}, with shocks that follow a directed acyclic graph inside a site (Section~\ref{sec:model}). The local parts computed with the true spillover matrix are these shocks, with covariance $\SigG$ and independent rows (Appendix~\ref{app:cov}). The difference from \citet{Hermes2025} is the target and the route: the skeleton of the directed acyclic graph inside a site, learned by PC and GES from the local parts. The spillover matrix has $p^2$ entries, 1,369 for the 37 columns of the application, and its identification needs conditions on $W$ and on the coefficients \citep{YangLee2017}; the thesis assumes identification and leaves its study to future work.
+
+\subsection{Research gap}
+\label{sec:gap}
+
+Table~\ref{tab:gap} summarizes what each strategy provides. Strategies 2, 3 and 6 return a graph over all columns from one table. Strategies 2 and 3 remove the dependence between sites and then learn the graph; an effect between sites is not estimated (strategy 2) or is not in the model (strategy 3). Strategy 6 estimates the effects between sites; its published graph inside a site is read from a precision matrix and is not learned with PC or GES. Strategies 4 and 5 keep effects between sites, but they need observations over time, or what acts on what must be stated in advance.
+
+\begin{table}[ht]
+\centering\small
+\caption{Data needed and output of each strategy. True graph: the graph that the shocks follow inside one site, the same in every site. Effect between sites: a column acting on another column at a neighboring site.}
+\label{tab:gap}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Strategy & Data needed & Graph over all columns & An effect between sites is\\
+\midrule
+1 & Correct the test & one table & none & not separated\\
+2 & Remove the spatial pattern first & one table & with directions & not estimated\\
+3 & Model one dependence among rows & one table & with or without directions & not in the model\\
+4 & Use time & observations over time & with directions & in the model\\
+5 & Study a stated effect, system or pair & one table & none learned & in the model, as stated\\
+6 & Model the effects between sites & one table & undirected, from a precision matrix & estimated, under restrictions\\
+\midrule
+ & \textbf{Asked here} & one table & skeleton of a DAG, from PC and GES & estimated without restrictions (identification assumed), then removed; kept as columns in an exploratory analysis\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The gap is therefore stated as a question about PC and GES: \emph{Through which quantities does spatial dependence reach the decisions of PC and GES, and how much does removing it, with the effects between columns estimated, bring the learned graph closer to the graph inside a site?} The thesis investigates this question for one class of linear Gaussian spatial models. It does not claim to be the first to address dependent rows in structure learning. Relational causal discovery \citep{Maier2013,Ahsan2023} learns dependencies among the attributes of linked entities, including dependencies across a relation, and \citet{Ahsan2022} give rules for reading independencies from relational models with cycles; the thesis does not use these methods, and a fuller search of the literature on relational and network-dependent causal discovery is part of the work plan.

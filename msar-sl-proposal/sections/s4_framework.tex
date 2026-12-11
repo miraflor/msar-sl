@@ -1,0 +1,39 @@
+\section{The model and the filter}
+\label{sec:framework}
+
+\subsection{The generating model}
+\label{sec:model}
+
+Inside every site, the shocks of the $p$ columns follow one directed acyclic graph $\G$, the graph to be learned. Across sites, each column at a site depends on every column at the neighboring sites. The table is then the multivariate spatial autoregression of \citet{YangLee2017}, without covariates:
+\begin{equation}
+Y=WY\Lambda+E^{*},\qquad \text{rows of } E^{*} \text{ independent},\ \mathcal N(0,\SigG),\qquad \SigG=(I-B)^{-1}D\,(I-B)^{-\top}.
+\label{eq:msar}
+\end{equation}
+Here $\Lambda$ is the $p\times p$ spillover matrix: its entry $\lambda_{aj}$ is the coefficient of column $a$ at the neighboring sites, $Wy_a$, in the equation of column $j$. The first index of $\lambda_{aj}$ is the source; in $\beta_{jk}$ of equation~\eqref{eq:lg} the first index is the child. Row $i$ of $E^{*}$ holds the shocks of the $p$ columns at site $i$. Inside a site they follow the linear Gaussian model~\eqref{eq:sem} of $\G$, so their covariance is $\SigG$ of~\eqref{eq:sigG}. Equation~\eqref{eq:spill} of Section~\ref{sec:problem} is the equation of column $C$ in this model when the only non-zero entries of $\Lambda$ are $\lambda_{AA}$ and $\lambda_{AC}$: column $B$ then has no spatial term, so $B_i$ is its own shock, and the shock of $C$ is $\beta_{CB}B_i+\varepsilon_{iC}$. Appendix~\ref{app:cov} solves this model for $Y$ (step~\ref{st:b-solved}).
+
+\begin{assumption}[spatial weights]\label{ass:W}
+The $n\times n$ spatial weights matrix $W$ is known, non-negative, with $w_{ii}=0$. Each row adds to one, or is zero for a site that no other site reaches. For statements as $n\to\infty$, the absolute row and column sums of $W$ and of $(I-\Lambda^{\top}\otimes W)^{-1}$ are bounded uniformly in $n$, as in \citet{Lee2004} and \citet{YangLee2017}.
+\end{assumption}
+The construction of $W$ used in the application is in Section~\ref{sec:app-weights}.
+
+\begin{assumption}[structure]\label{ass:struct}
+$\G$ is acyclic. The shocks are Gaussian with mean zero and independent across sites; no hidden variable acts on two columns at the same site. $\SigG$ is faithful to $\G$. The largest absolute eigenvalue of $W$ times the largest absolute eigenvalue of $\Lambda$ is below one.
+\end{assumption}
+
+\begin{definition}[target]\label{def:target}
+The target is $\G$: the graph that the shocks of the columns follow inside one site, the same in every site; the text calls it the graph inside a site. More precisely, the target is its skeleton: its edges without directions.
+\end{definition}
+
+\subsection{The decomposition and the three tables}
+\label{sec:split}
+
+The fitted model decomposes the table into two parts:
+\begin{equation}
+F=WY\Lambda,\qquad L=Y-F,\qquad Y=L+F\ \text{exactly, at every site.}
+\label{eq:split}
+\end{equation}
+The field part $F$ is what the neighbors account for, through every column. The local part $L$ is what is left. The \emph{exact filter} uses the true $\Lambda$. Then the local part is the shock, $L=E^{*}$ (Appendix~\ref{app:cov}, step~\ref{st:b-local}): its rows are independent draws from $\mathcal N(0,\SigG)$. The \emph{estimated filter} uses the quasi-maximum likelihood estimate $\hat\Lambda$ of \citet{YangLee2017}, with $W$ known, and gives $\hat F=WY\hat\Lambda$ and $\hat L=Y-\hat F$. The thesis assumes that $\Lambda$ is identified; \citet{YangLee2017} give conditions for this, and the study of these conditions for the spatial weights of this thesis is future work. The model has no intercept. In the application the columns are centered before the fit; when every row of $W$ adds to one, this removes an intercept up to the sampling error of the column means, and the learners center each table again (Section~\ref{sec:shared}). A site with an empty row of $W$ has a zero field part, so its local part is its centered value.
+
+The learner is given $Y$, the original columns, and $L$, the filtered table. A third table, $\LF$, the local and field parts side by side, keeps the removed part as additional columns, for the exploratory analysis of RQ2B. A column of $F$ that is zero is removed from $\LF$ and reported.
+
+Preliminary results for RQ1, on what PC and the BIC read from $Y$ and from $L$, are in Appendix~\ref{app:rq1}, with the derivations in Appendices~\ref{app:cov} and~\ref{app:tests}. A first illustrative simulation for RQ2 is in Appendix~\ref{app:sim}.

@@ -1,0 +1,38 @@
+Changes of 7 December 2026, version 2, to the HTML presentation: corrections from the merged review of the same day (msar_sl_merged_review.md)
+
+Follows the proposal of 7 December 2026, version 2 (msar_sl_thesis_proposal_2026-12-07_v2). The presentation still has 46 slides, in the same order. The reasons for each change are in the change log of the proposal.
+Decisions of the author: the joint table stays; 36 columns of counts are the plan, the 18 sections the fallback, the 72 columns an extension; the logarithm of population is a column.
+Checked: built from the source without a KaTeX error; no message in the browser console; at 1920 x 1080, 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720 the content of every slide stays inside the slide, also with every "+" detail open at 1536 x 864 and 1280 x 720; the 37 sheets open inside the window; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged. The light theme is still the default, and the toggle is unchanged.
+
+The two quantities
+- Slide 20: the partial correlations of the table "can then differ from the graph's"; "The variance of a correlation is kappa = n/n_eff times what the test assumes. When kappa > 1, unrelated columns are called related too often." The drawing: "Here kappa > 1: outside far more often", and its description says that it is drawn for a factor above one.
+- Slide 27: with correlated rows "Its variance is no longer 1/n" (was "It usually spreads more"); kappa is "the variance, divided by the variance that the test assumes"; the detail adds "The direction depends on the two columns: kappa can be below one, and the test is then too strict."
+- Slide 28: "Inside every site, a chain among the site's own shocks". The sheet of the formula follows.
+- Slide 29, strategy 1, and its sheet: the correction works "one pair at a time, with no column held fixed".
+- Slide 19: the example for the number of tests is p = 10 and q = 2, 3,330 tests (was 72 columns with q = 1).
+
+The model
+- Slide 30: the true graph is "the graph that the shocks follow inside one site". The sheet of the assumptions has the new words of Definition 1.
+- Slide 31 and the sheet of the model: Lambda holds "the coefficient of each column at the neighbors in each column here" (was "acting on"); lambda_aj is a coefficient "in the equation of column j". The list of terms follows.
+- Slide 32: with the true Lambda, "L = E* by the definition of the model, so independent rows". The detail of "tables" ends with "Filtering does not analyze the removed part; RQ2B asks whether keeping it changes the graph among the local parts" (was the sentence that filtering may remove dependencies that the analysis is meant to find). The sheet: the sentence that the joint table does not repair an error of the estimate is removed; centering "removes an intercept up to the sampling error of the column means, and the learners center each table again", with the case of a site with an empty row.
+
+Preliminary results
+- Slide 33: a zero partial correlation "can be non-zero in M_Y"; on Y the statements hold "Where it stays away from zero as n grows"; the note under the table adds "In (a), M_Y is a multiple of Sigma_G, so the zero stays." The sheet follows.
+- Slide 34: the test rejects a true zero with a probability that is "more than alpha when kappa > 1"; "kappa multiplies its variance"; the detail under the table adds the condition for "-> 1" and says "does not reject". The sheet: the question is "How does the variance of r-hat change when the rows are correlated?", and the formula for the BIC is called a normal approximation.
+- Slide 35: in case (a) "The covariance of the table is then a multiple of Sigma_G, so A and C stay unrelated given B"; the note adds "More columns to hold fixed can also remove a true edge; not here, where both edges are strong", and "37 columns".
+
+The plan
+- Slide 36: "exact filters as the reference"; "The rule of comparison, seeds, replication counts and failure rules"; the application reports "the associations that remain when the band radius changes", and its drawing says "kept: remains at every radius".
+- Slide 37: the cells of RQ2A, RQ2B and RQ3 have the text of Table 3 of the proposal: no gain assumed and no prediction; the reference; the paired difference; false and missed edges; one check. The terms under the table are "reference", "local block" and "paired difference".
+- Slide 38: "Runs on L with the exact filter are the reference ... They are reported, and the cost of estimating Lambda is measured against them."
+- Slide 39, new title "Simulation study: design and questions": the table of predictions is replaced by the four questions of Section 5.3 of the proposal, with the reference and the rule of comparison under them. The left column has a new line for the filters; the details say that edge weights, noise variances and the size and sign of the entries between columns are stated with the levels, that false and missed edges are reported separately, and what happens to failed runs. The relative reduction is removed.
+- Slide 40: 37 columns; "The single entries of Lambda-hat are not interpreted"; [L,F] has 74 nodes; "One check: the band radius", with the graphs from L and [L,F] learned again and PC and GES compared side by side; "Associations that remain at all three radii". The figure: "spillover matrix, 37 x 37", the note of stage 2, and stage 5.
+- Slide 41: "18 industry sections by 2 size classes, and the logarithm of population: 37 columns", with the size classes, the fallback and the extension in the detail; p = 37; the risks are "Suppressed cells, many zeros", and the detail gives the reason for the population column. The sheet of the table follows (666 pairs of columns).
+- Slide 44: the derivation no longer lists the absence of the two quantities from the local parts; the simulation is "How much an estimated filter brings the graph closer to the truth, and where it does not"; the limitations follow the proposal (1,369 entries; the radius check; town size; aggregation); "Which associations remain when the radius changes."
+- Slide 45: "Fix the rules of the study"; the risks name the 37 columns, the 18 sections, the extension and the 74-node joint table; the drawing of the work plan follows.
+
+The list of terms and the outline sheets
+- Terms: "reference" replaces "benchmark"; "paired difference" is new; kappa, lambda_aj, lambda_AC and "filtering alone" follow the proposal.
+- The outline sheet of part 6: slides 37, 39, 40, 41 and 45 are described with the new words. Two sheets on pairs of columns say "666 at p = 37".
+
+Not changed, because each needs a decision from the author: the level of PC (0.05 on slide 39; 0.01 in the proposal for the application); "defense" on slide 45.

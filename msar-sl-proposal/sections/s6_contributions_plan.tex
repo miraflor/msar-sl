@@ -1,0 +1,60 @@
+\section{Expected contributions, limitations and work plan}
+\label{sec:contrib}
+
+\subsection{Expected contributions}
+
+\begin{enumerate}[label=(\arabic*)]
+\item A derivation, step by step from the multivariate spatial autoregression, of how spatial autocorrelation reaches the decisions of PC and of the BIC of GES, through the variance factor $\kappa=n/n_{\mathrm{eff}}$ of correlated rows and through the shift $\bar\Delta$ of the covariance that both learners read (Appendices~\ref{app:cov} and~\ref{app:tests}).
+\item A simulation study, with its questions and its rule of comparison fixed before the first run and Monte Carlo errors reported, of how much filtering with an estimated spillover matrix reduces the structural Hamming distance to the true graph as the spatial dependence grows, and of where it does not; and, as an exploratory analysis, of whether keeping the field parts as columns changes the graph among the local parts.
+\item An open implementation, \texttt{msar-sl}, and a reproducible application to an archipelago.
+\end{enumerate}
+
+The application can show that the method runs on an archipelago, how much spatial dependence the filter removes, and which associations remain when the radius changes. It cannot show that the learned graph is the true one, because the truth is unknown, and reading its edges as supplier and buyer links stays a hypothesis.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item \textbf{The transform.} Counts after $\log(1+\text{count})$ are neither Gaussian nor free of zeros, so the application is read as an approximation to the model class of Section~\ref{sec:scope}.
+\item \textbf{The spatial weights.} In the application $W$ is a modeling choice: a ferry kilometer counts like a road kilometer, and road quality, schedules and fares are ignored. The radius check shows how much the results depend on it; it does not make it correct.
+\item \textbf{The spillover matrix.} With 37 columns it has 1,369 entries, estimated from about 1,600 sites; an estimate that is poor in some entries leaves an error in the local parts.
+\item \textbf{Hidden common causes.} Causal sufficiency is assumed inside a site. Unmeasured regional factors that act on several columns are not removed by the filter. The size of a town would be such a factor, so the logarithm of its population is a column of the table (Section~\ref{sec:app-data}).
+\item \textbf{Aggregation.} Towns are administrative units, and the columns group establishments by section and size class. Results can change with either grouping, and the application does not test this.
+\item \textbf{The derivations.} The variance factor $\kappa$ is derived to first order in a special case, and the normal limit with correlated rows is assumed (Section~\ref{sec:proofs}). The effect on the whole graph returned by PC and GES is stated, not derived.
+\end{itemize}
+
+\subsection{Work done so far}
+
+The work began in August 2026; the defense is in mid-December 2026. As of 5 December 2026:
+\begin{itemize}
+\item \textbf{Data: done.} Establishment counts, geographic codes, population and the road-and-ferry distance matrix are assembled and matched by geographic code.
+\item \textbf{Code: partly done.} \texttt{net-distance-ph} computes the shortest road-and-ferry distances between towns from OpenStreetMap. \texttt{msar-sl} decomposes the columns and runs PC and GES on $Y$, $L$ and $\LF$. The multivariate estimator of $\Lambda$ remains to be added.
+\item \textbf{Derivations: started.} A first version is in Appendices~\ref{app:rq1} to~\ref{app:tests}, as preliminary results (Section~\ref{sec:proofs}).
+\item \textbf{Simulations: started.} A first illustrative simulation is in Appendix~\ref{app:sim}, as a preliminary result.
+\end{itemize}
+
+\subsection{Work plan}
+\label{sec:plan}
+
+Table~\ref{tab:plan} places the work between August 2026 and the defense, with the status of each item on 5 December 2026. The questions and the rule of comparison of the simulation study are fixed before its first run, and the data year, unit list and transform of the application are fixed before any real graph is looked at.
+
+\begin{table}[ht]
+\centering\small
+\caption{Work plan, August to mid-December 2026, and status on 5 December 2026.}
+\label{tab:plan}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+ & Work & Months & Status\\
+\midrule
+1 & Literature review; model and definitions (Section~\ref{sec:framework}) & Aug--Sep & partly done: relational and network-dependent discovery to complete\\
+2 & Assemble the data: establishment counts, codes, population, distances & Aug--Oct & done\\
+3 & Code: \texttt{net-distance-ph} and \texttt{msar-sl} & Aug--Dec & partly done: multivariate estimator of $\Lambda$ remaining\\
+4 & Derivations for RQ1 (Appendices~\ref{app:cov} and~\ref{app:tests}) & Sep--Dec & started: preliminary results in Appendices~\ref{app:rq1} to~\ref{app:tests}\\
+5 & Fix the rule of comparison, seeds, replication counts, factor levels and failure rules & Dec & remaining\\
+6 & Simulations for RQ2: estimated filters; exact filters as the reference & Dec & started: illustrative simulation in Appendix~\ref{app:sim}, preliminary\\
+7 & Application: fix year, unit list and transform; fit the model, five graphs, the radius check & Dec & remaining; data ready\\
+8 & Write the thesis; defense & Nov--Dec & partly done: this proposal; defense in mid-December\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+If the multivariate fit does not converge, or is unstable, on the 37 columns, the application is run on the 18 industry sections without size classes, with the population column. The four size classes, 72 columns of counts, are an extension, run after the main table. An exploratory search on the joint table that does not finish is reported as not finished (Section~\ref{sec:app-graphs}).

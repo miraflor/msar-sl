@@ -1,0 +1,25 @@
+Changes of 10 December 2026, version 2, to the HTML presentation: a slide on the Gaussian Bayesian network; the truth on the slide of the shift opens into its equations; the variance factor first on the slide of the two quantities
+
+The presentation now has 47 slides (was 46) and still 37 sheets. The proposal and the Beamer slides are not changed; they stay at version 4 of 7 December 2026.
+Decision of the author: (1) after slide 6, a slide on the Gaussian Bayesian network, with the equations of the chain and the graph they define, and little text; (2) on the slide of the shift of the covariance, the bullet "truth" opens into the equations of A, B and C, to show what space changes; (3) on the slide of the two quantities, the variance factor is 1 and the shift is 2, because the slides discuss the variance factor first.
+Checked: built from the source without a KaTeX error; no message in the browser console; at 1920 x 1080, 1536 x 864 (a 1080-line screen at 125% zoom), 1366 x 768 and 1280 x 720 the content of every slide stays inside the slide, also with every "+" detail open at 1536 x 864 and 1280 x 720; the 37 sheets open inside the window; patch_deck.py still changes nothing; katex.css, fonts.css and the fonts are unchanged; the light theme is still the default, also when the system is set to dark. Every slide number in the outline, in the outline sheets and in the text points at the slide it names: the 8 buttons of the outline slide, the 40 entries and 40 panels of the outline sheets, and the 6 references in the text. The GES figure still starts by itself on its slide, now slide 19. Slides 7, 21 and 29 were examined as images, closed and with every detail open, at 1536 x 864 and 1280 x 720; slide 7 also in the dark theme. The visible text of the other slides and sheets is the same as in version 1 of 10 December 2026, except for the slide numbers below.
+
+New slide 7, Gaussian Bayesian network (proposal, Section 1.1, equations (1) and (2))
+- The chain A -> B -> C at site i: A_i = e_iA, B_i = beta_BA A_i + e_iB, C_i = beta_CB B_i + e_iC, each equation above its column in the graph. The arrows carry beta_BA and beta_CB; each column receives its own noise term.
+- Under the graph: "The equations define the graph: B is in the equation of C, so B -> C; A is not, so there is no arrow from A to C."
+- In general, column j at site i: y_ij = sum over k in pa(j) of beta_jk y_ik + e_ij, e_ij ~ N(0, sigma_j^2), with its four symbols defined in one line.
+- The new slide takes the "So far" line of the slide after it: "Target: a graph over the columns, worked out from the rows." That slide, now 8, gets a new one: "Inside a row, each column is a weighted sum of its parents, plus its own Gaussian noise."
+
+Slide 21 (was 20), Spatial dependence: two quantities
+- In the drawing and in the two cards, 1 is now the variance factor kappa and 2 the shift of the covariance Delta-bar (were the other way round). The text of each is unchanged.
+- In the outline sheet of section 3, the panel of this slide names them in the same order.
+- Not changed: the proposal (Section 1.2 and its Figure 2 still put the shift first), and the results for RQ1 on slides 34 and 35, which are still (1) the shift and (2) the variance factor.
+
+Slide 29 (was 28), The shift of the covariance
+- The bullet "truth" opens (+) into the three equations of the chain, as on slide 7: A_i = e_iA, B_i = beta_BA A_i + e_iB, C_i = beta_CB B_i + e_iC. The key equation under it shows what space changes: C_i gains the term lambda_AC times the sum over h of w_ih A_h.
+- When the column is narrow, the three equations wrap onto two lines.
+
+Slide numbers
+- Every slide after slide 6 moves by one: on the outline slide (6-20, 21-31, 32-35, 36, 37-46 and 47; were 6-19, 20-30, 31-34, 35, 36-45 and 46), in the four outline sheets (their ranges, entries, panels and buttons), and in the text: "as on slide 28" (was 27), "slide 36" (was 35, twice), "slide 32" (was 31), "slide 23" (was 22), "slides 43 and 44" (were 42 and 43).
+- The outline slide: section 2 draws on Sections 1.1 and 2 of the proposal (was 2). The outline sheet of section 2 has an entry and a panel for the new slide 7, and its order of the slides reads "Slides 6-8. The target: a graph over the columns. The model of a row: a Gaussian Bayesian network. Two families of learner."
+- In the code, the comments that name a slide are renumbered too.

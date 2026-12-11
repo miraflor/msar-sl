@@ -1,0 +1,116 @@
+% Thesis proposal: Multivariate Spatial Autoregressive Filtering for Structure Learning.
+% Compile: pdflatex, bibtex, pdflatex, pdflatex.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\captionsetup{font=small}
+\captionsetup[table]{skip=6pt}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[title,titletoc]{appendix}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% shades of gray for the diagrams
+\colorlet{ink}{black}
+\colorlet{ink2}{black!85}
+\colorlet{muted}{black!60}
+\colorlet{accent}{black}
+\colorlet{localblue}{black}
+\colorlet{rule}{black!40}
+\colorlet{band}{black!4}
+
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.2em}
+
+% statements
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{attempt}{Attempted proposition}
+\newcommand{\status}[1]{\par\smallskip\noindent\textit{Status.} #1\par\smallskip}
+\newcommand{\headfont}{}
+
+% notation
+\newcommand{\G}{\mathcal G}
+\newcommand{\Gs}{\mathcal G^{*}}
+\newcommand{\SigG}{\Sigma_{\mathcal G}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\LF}{[\,L,F\,]}
+\newcommand{\ci}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\BIC}{\mathrm{BIC}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% numbered steps of the derivations in Appendices B and C; a step does not start in the last lines of a page
+\newcounter{dstep}[section]
+\newcommand{\dstep}{\par\Needspace{4\baselineskip}\medskip\noindent\refstepcounter{dstep}\textbf{Step~\thedstep.}\enspace}
+
+\hypersetup{pdftitle={Multivariate Spatial Autoregressive Filtering for Structure Learning: thesis proposal},pdfauthor={James Matthew Miraflor}}
+
+\title{Multivariate Spatial Autoregressive Filtering\\for Structure Learning\\[0.6em]
+\large Thesis Proposal}
+\author{James Matthew Miraflor\\[0.4em]
+\normalsize Scientific Computing Laboratory, Department of Computer Science\\
+\normalsize College of Engineering, University of the Philippines Diliman}
+\date{Master of Science in Computer Science\\
+Adviser: Prof.\ Adrian Roy L.\ Valdez\\[0.6em]
+December 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections/s1_introduction}
+\input{sections/s2_structure_learning}
+\input{sections/s3_literature}
+\input{sections/s4_framework}
+\input{sections/s5_methodology}
+\input{sections/s6_contributions_plan}
+\input{sections/ai_statement}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\begin{appendices}
+\input{sections/appA_rq1}
+\clearpage
+\input{sections/appB_covariance}
+\clearpage
+\input{sections/appC_tests}
+\clearpage
+\input{sections/appD_simulation}
+\clearpage
+\input{sections/appE_symbols}
+\end{appendices}
+
+\end{document}

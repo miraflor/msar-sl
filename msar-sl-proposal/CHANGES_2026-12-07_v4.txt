@@ -1,0 +1,94 @@
+Changes of 7 December 2026, version 4: Appendices A, B and C are replaced
+
+Instructions applied
+- Decisions of the author on 7 December 2026, in this order. (1) Simplify the mathematics of Appendices A, B and C: matrices in place of sums over entries, as few symbols as possible, an outline before the mathematics of Appendices B and C, numbered steps, and the core results only. (2) Add diagrams that show what the appendices aim at. (3) Use revision 3 of the three appendices, supplied by the author, as the base. (4) Fix the symbols and words that clash in revision 3, and write its technical phrases in plain words, with the same content. (5) Put the result in the proposal. (6) Start each appendix on a new page.
+- The model, the research questions, the two results of Appendix A and every number are those of version 3. No simulation was run for this version.
+- The slides follow this version (msar_sl_slides_2026-12-07_v4). The HTML presentation is not changed; it is still version 3.
+
+Result
+- 40 pages (version 3: 49). The contents are one page shorter, because the appendices have no sub-subsections now. The main text therefore runs from page 4 to page 20 (version 3: pages 5 to 21). Its sections, tables, figures and equations keep their numbers.
+- Each appendix starts on a new page: Appendices A, B, C, D and E start on pages 24, 26, 32, 38 and 39 (version 3: pages 25, 26, 35, 47 and 48). Appendix B has 21 numbered steps, and Appendix C has 21.
+- Three new figures: Figure 4 (Appendix A), Figure 5 (Appendix B) and Figure 6 (Appendix C). They are placed where the text introduces them and do not move. Table 6 (Appendix A) and Table 7 (Appendix D) keep their numbers.
+- Equations of the appendices: (16) and (17) keep their numbers, and (18) is new. The equations inside the steps have no numbers; the text refers to the steps.
+- No undefined reference, no overfull box.
+- References: 48 (version 3: 49). Horn and Johnson (2013) was cited only in the proof of convergence, which is removed.
+- Length: 22,021 words in the text of the PDF (24,843 in version 3).
+
+Appendix A, "The covariance the learner reads"
+- First paragraph: the status of the results in plain words. "These results are preliminary: every step still has to be checked. The results of Appendix B are exact under the model. The results of Appendix C hold for large n and concern one decision at a time; its formula for the variance is an approximation, derived in one special case, and the conditions of the normal approximation used there have not been verified."
+- New second paragraph: a learner uses two things from a table, its sample covariance and its number of rows; a table can therefore mislead a learner in two ways.
+- New Figure 4: the route of Appendices B and C, for the original columns and for the local parts, with the appendix and the steps of each row.
+- Result 1: the shift is now one formula in W and Lambda, equation (17): the sum over pairs (t, t') of c_tt' (Lambda^t)' Sigma_G Lambda^t', with c_tt' = tr((W^t)' W^t') / n. It is the formula of version 3 written with matrices; check 1 of checks/appendix_checks.py compares it with the exact covariance.
+- Result 2: the variance factor has its own equation, (18): kappa = tr(R_j R_k) / n = n / n_eff. The wording is more careful than in version 3: the rows of Y "can be correlated", and the variance of the sample correlation is "approximately" kappa / n in the special case.
+- Table 6: "can be correlated", "about kappa/n", "about 1/n", and "rejects with probability tending to alpha" for the local parts.
+
+Appendix B, "Covariance of the original columns and of the local parts"
+- B.1 Purpose and outline: the question of the appendix, Figure 5 (one shock followed in the two tables), and the five groups of steps.
+- B.2 Notation: one table of twelve symbols (version 3: 51 rows in six tables), and six facts about matrices that the steps use.
+- B.3 Assumptions: seven (version 3: nine). See "Assumptions" below.
+- B.4 Solving the model for Y: steps 1 to 7. The model is put into itself until Y is written with the shocks only.
+- B.5 The local parts: steps 8 to 10. L is the table of the shocks, so the covariance read from it is Sigma_G.
+- B.6 A rule for the shocks: steps 11 to 13, with an example with two sites.
+- B.7 The original columns: a grid of products that shows why there are two counters, t and t'; then steps 14 to 19, which give M_Y = Sigma_G plus the shift; then three short paragraphs on the meaning of the shift, on the column means, and on the rows.
+- B.8 When the shift changes no correlation: steps 20 and 21, and the example on a ring.
+
+Appendix C, "Effect of spatial dependence on Fisher's z-test and the BIC"
+- C.1 Purpose and outline: the question of the appendix, Figure 6 (the sample partial correlation and the limits of the test), and the four groups of steps.
+- C.2 Both learners decide with the sample partial correlation: steps 1 to 7. After step 5, three lines of algebra show why a new parent multiplies the residual variance by 1 minus the squared partial correlation.
+- C.3 The shift: steps 8 to 11.
+- C.4 The correlated rows: steps 12 to 21, in the special case, with the sample correlation written in full (step 16) and the variance of a sum (step 17).
+- C.5 Scope of these results: as in version 3, with one more remark: with a test level that stays fixed as n grows, the tests of PC alone do not guarantee that the graph is recovered.
+
+Assumptions (Section B.3)
+- "Zero-mean shocks" and "Shock covariance" are one assumption, "Shocks". It now also says that the shocks of one site are jointly normal, that Sigma_G has an inverse, and that the rows of different sites are independent, as Assumption 2 of Section 4.1 does. Steps 10 and 13 of Appendix C use this.
+- "Convergence" replaces the proof with Gelfand's formula: the terms of the sums become small fast enough, and the condition of Assumption 2 guarantees it.
+- "Large samples" now also assumes that the inverses used for partial correlations do not grow without bound as n grows.
+- "Normal limit" is now stated for the special case for correlated rows, where the true correlation is zero.
+- "Gaussian Bayesian network" is not listed: Section 2.4 defines the BIC under that model.
+
+Fixes applied to revision 3
+- The letter A had three meanings. In step 17 of Appendix C the random variables are now q_1, q_2 and q_i.
+- Section B.2 says where the letters that are used only briefly are defined (P_t, the column means, u, v, b and q_i).
+- The letter T was a number of substitutions in Appendix B and a set of columns in Appendix C. Step 8 of Appendix C now describes the computation in words, with the matrix K of equation (7).
+- Var and Cov meant sample values in one paragraph. That paragraph now uses a bar for an average over the sites.
+- The sample covariance is written S_Y, as in Section 2.5 and Appendix E.
+- "Propagation" is "moves"; "local graph" is "the graph inside a site"; "arctanh" is the z of step 1.
+- "The conditioning assumption in Appendix B" is now "Large samples", the assumption that holds the condition.
+- Step 19 of Appendix C defined kappa twice. It now defines kappa as tr(R_j R_k) / n and says that this is, to first order, the variance of the sample correlation divided by 1/n.
+- Figure 4: no abbreviation; the cautious wording is in words.
+- Appendix A says again that every step still has to be checked, as Section 5.2 does.
+
+Technical phrases written in plain words (same content)
+- "expected uncentered second-moment matrix": "the expectation of (1/n) Y'Y, the sample covariance before the column means are subtracted".
+- "converges in mean square": "this is allowed for a sum without end because, by Convergence, its terms become small fast enough".
+- "of order 1/sqrt(n) in probability": "its size is of the order of 1/sqrt(n)".
+- "eigenvalues bounded away from zero, so small estimation errors do not destabilize their inverses": "the inverses ... are also assumed not to grow without bound as n grows; a small error in a covariance then gives a small error in its partial correlations".
+- "residualization identity": "a regression of column j on the parents and on m leaves the same residual as a regression of u on v alone; this is a known property of regressions".
+- "population target": "the value that the sample partial correlation is close to".
+- "potentially correlated", "variance inflation", "single-decision results", "conditional, special-case variance approximation": written as sentences with "can", "the variance is larger", "one decision at a time", and "an approximation, derived in one special case".
+
+Removed from the appendices of version 3
+- The model and the local part written entry by entry, and the tables of indices.
+- The covariance at one site and its extra term; the covariance of the whole table is derived directly.
+- The proof of convergence with Gelfand's formula, and the remark on uniqueness.
+- The algebra of the sample covariance entry by entry.
+- The algebra of the partial correlation with one column held fixed, and its recursion for larger sets. Section 2.2 defines partial correlations.
+- The derivation of the BIC from the likelihood. Section 2.4 has the score.
+- The detailed conditions for kappa above one, and the summary table at the end of Appendix C. Table 6 of Appendix A stays.
+
+Changes outside the three appendices
+- Main file: the package needspace, and the counter and the command of the numbered steps. A step does not start in the last lines of a page.
+- Main file: a page break before Appendices B, C, D and E, so that each appendix starts on a new page. Appendix A already did.
+- Section 4.1: "Appendix B solves this model for Y (step 7)." (was "Appendix B writes the model element by element (equation (28)).").
+- Section 4.2: "(Appendix B, step 8)" (was "(Appendix B, equation (33))").
+- Section 5.2: "the normal limit of the sample correlation when the rows are correlated (assumption Normal limit), and the first-order variance of the sample correlation; both are for a special case (assumption Special case for correlated rows)". Version 3 said "the sample partial correlation", and "which is derived in a special case" for the variance only.
+- Section 5.3 and Appendix D print "Section C.3" for the section on the shift (was C.2). Appendix E prints "Section B.2" for the notation (was B.1). The text is not changed.
+- README.txt: needspace in the list of packages.
+- checks/appendix_checks.py: check 1 compares the new form of the formula of M_Y with the exact covariance, and the comments at the top point to the new places. The first line of the saved output is new; the other lines are those of version 3.
+- Not changed: the abstract, Sections 1 to 3 and 6, the statement on AI assistance, Appendices D and E (except the two printed section numbers), and refs.bib.
+
+Points that the author may wish to check
+- The slides and the HTML presentation still show the results of RQ1 with the formula of the shift over entries, and the derivations of Appendices B and C entry by entry. The results are the same as in this version; their form differs from the paper.
+- The statement on AI assistance lists four models. If revision 3 was prepared with another model, the list needs it.
+- The 50% in Appendix A comes from one simulation of 4,000 data sets with a fixed seed (checks/appendix_checks.py). A run with other random numbers gave 47%. The formula gives 49%. The sentence is not changed.
+- In the appendices the word "step" names a numbered step, and the letter t counts the "moves" of a shock.

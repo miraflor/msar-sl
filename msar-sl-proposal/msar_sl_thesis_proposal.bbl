@@ -1,0 +1,317 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahsan et~al.(2022)Ahsan, Arbour, and Zheleva]{Ahsan2022}
+R.~Ahsan, D.~Arbour, and E.~Zheleva.
+\newblock Relational causal models with cycles: Representation and reasoning.
+\newblock In \emph{Proceedings of the First Conference on Causal Learning and
+  Reasoning}, volume 177 of \emph{Proceedings of Machine Learning Research},
+  pages 1--18, 2022.
+
+\bibitem[Ahsan et~al.(2023)Ahsan, Arbour, and Zheleva]{Ahsan2023}
+R.~Ahsan, D.~Arbour, and E.~Zheleva.
+\newblock Learning relational causal models with cycles through relational
+  acyclification.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  37\penalty0 (10):\penalty0 12164--12171, 2023.
+\newblock \doi{10.1609/aaai.v37i10.26434}.
+
+\bibitem[Akbari et~al.(2023)Akbari, Winter, and Tomko]{Akbari2023}
+K.~Akbari, S.~Winter, and M.~Tomko.
+\newblock Spatial causality: A systematic review on spatial causal inference.
+\newblock \emph{Geographical Analysis}, 55\penalty0 (1):\penalty0 56--89, 2023.
+
+\bibitem[Anderson(2003)]{Anderson2003}
+T.~W. Anderson.
+\newblock \emph{An Introduction to Multivariate Statistical Analysis}.
+\newblock Wiley, Hoboken, NJ, 3rd edition, 2003.
+
+\bibitem[Andersson et~al.(1997)Andersson, Madigan, and Perlman]{Andersson1997}
+S.~A. Andersson, D.~Madigan, and M.~D. Perlman.
+\newblock A characterization of {M}arkov equivalence classes for acyclic
+  digraphs.
+\newblock \emph{The Annals of Statistics}, 25\penalty0 (2):\penalty0 505--541,
+  1997.
+
+\bibitem[Anselin(1988)]{Anselin1988}
+L.~Anselin.
+\newblock \emph{Spatial Econometrics: Methods and Models}.
+\newblock Kluwer Academic Publishers, Dordrecht, 1988.
+
+\bibitem[Chickering(2002)]{Chickering2002}
+D.~M. Chickering.
+\newblock Optimal structure identification with greedy search.
+\newblock \emph{Journal of Machine Learning Research}, 3:\penalty0 507--554,
+  2002.
+
+\bibitem[Clifford et~al.(1989)Clifford, Richardson, and
+  H{\'e}mon]{Clifford1989}
+P.~Clifford, S.~Richardson, and D.~H{\'e}mon.
+\newblock Assessing the significance of the correlation between two spatial
+  processes.
+\newblock \emph{Biometrics}, 45\penalty0 (1):\penalty0 123--134, 1989.
+
+\bibitem[Colombo and Maathuis(2014)]{Colombo2014}
+D.~Colombo and M.~H. Maathuis.
+\newblock Order-independent constraint-based causal structure learning.
+\newblock \emph{Journal of Machine Learning Research}, 15\penalty0
+  (116):\penalty0 3921--3962, 2014.
+
+\bibitem[Disdier and Head(2008)]{DisdierHead2008}
+A.-C. Disdier and K.~Head.
+\newblock The puzzling persistence of the distance effect on bilateral trade.
+\newblock \emph{The Review of Economics and Statistics}, 90\penalty0
+  (1):\penalty0 37--48, 2008.
+
+\bibitem[Drton and Maathuis(2017)]{Drton2017}
+M.~Drton and M.~H. Maathuis.
+\newblock Structure learning in graphical modeling.
+\newblock \emph{Annual Review of Statistics and Its Application}, 4:\penalty0
+  365--393, 2017.
+
+\bibitem[Dutilleul(1993)]{Dutilleul1993}
+P.~Dutilleul.
+\newblock Modifying the $t$ test for assessing the correlation between two
+  spatial processes.
+\newblock \emph{Biometrics}, 49\penalty0 (1):\penalty0 305--314, 1993.
+
+\bibitem[Ebert-Uphoff and Deng(2012)]{EbertUphoff2012}
+I.~Ebert-Uphoff and Y.~Deng.
+\newblock Causal discovery for climate research using graphical models.
+\newblock \emph{Journal of Climate}, 25\penalty0 (17):\penalty0 5648--5665,
+  2012.
+\newblock \doi{10.1175/JCLI-D-11-00387.1}.
+
+\bibitem[Fisher(1921)]{Fisher1921}
+R.~A. Fisher.
+\newblock On the ``probable error'' of a coefficient of correlation deduced
+  from a small sample.
+\newblock \emph{Metron}, 1:\penalty0 3--32, 1921.
+
+\bibitem[Fisher(1924)]{Fisher1924}
+R.~A. Fisher.
+\newblock The distribution of the partial correlation coefficient.
+\newblock \emph{Metron}, 3:\penalty0 329--332, 1924.
+
+\bibitem[Flaxman et~al.(2015)Flaxman, Neill, and Smola]{Flaxman2015}
+S.~R. Flaxman, D.~B. Neill, and A.~J. Smola.
+\newblock Gaussian processes for independence tests with non-iid data in causal
+  inference.
+\newblock \emph{ACM Transactions on Intelligent Systems and Technology},
+  7\penalty0 (2):\penalty0 article 22, 2015.
+\newblock \doi{10.1145/2806892}.
+
+\bibitem[Gao et~al.(2023)Gao, Yang, Chen, Sugihara, Li, Stein, Kwan, and
+  Wang]{Gao2023}
+B.~Gao, J.~Yang, Z.~Chen, G.~Sugihara, M.~Li, A.~Stein, M.-P. Kwan, and
+  J.~Wang.
+\newblock Causal inference from cross-sectional earth system data with
+  geographical convergent cross mapping.
+\newblock \emph{Nature Communications}, 14:\penalty0 5875, 2023.
+
+\bibitem[Getis and Griffith(2002)]{GetisGriffith2002}
+A.~Getis and D.~A. Griffith.
+\newblock Comparative spatial filtering in regression analysis.
+\newblock \emph{Geographical Analysis}, 34\penalty0 (2):\penalty0 130--140,
+  2002.
+
+\bibitem[Hermes et~al.(2025)Hermes, van Heerwaarden, and Behrouzi]{Hermes2025}
+S.~Hermes, J.~van Heerwaarden, and P.~Behrouzi.
+\newblock A spatial autoregressive graphical model.
+\newblock \emph{Spatial Statistics}, 67:\penalty0 100893, 2025.
+
+\bibitem[Herrera et~al.(2016)Herrera, Mur, and Ruiz]{Herrera2016}
+M.~Herrera, J.~Mur, and M.~Ruiz.
+\newblock Detecting causal relationships between spatial processes.
+\newblock \emph{Papers in Regional Science}, 95\penalty0 (3):\penalty0
+  577--594, 2016.
+
+\bibitem[Jenish and Prucha(2009)]{JenishPrucha2009}
+Nazgul Jenish and Ingmar~R. Prucha.
+\newblock Central limit theorems and uniform laws of large numbers for arrays
+  of random fields.
+\newblock \emph{Journal of Econometrics}, 150\penalty0 (1):\penalty0 86--98,
+  2009.
+\newblock \doi{10.1016/j.jeconom.2009.02.009}.
+
+\bibitem[Kalisch and B{\"u}hlmann(2007)]{Kalisch2007}
+M.~Kalisch and P.~B{\"u}hlmann.
+\newblock Estimating high-dimensional directed acyclic graphs with the
+  {PC}-algorithm.
+\newblock \emph{Journal of Machine Learning Research}, 8:\penalty0 613--636,
+  2007.
+
+\bibitem[Kelejian and Prucha(2001)]{KelejianPrucha2001}
+H.~H. Kelejian and I.~R. Prucha.
+\newblock On the asymptotic distribution of the {M}oran {I} test statistic with
+  applications.
+\newblock \emph{Journal of Econometrics}, 104\penalty0 (2):\penalty0 219--257,
+  2001.
+
+\bibitem[Kelejian and Prucha(2004)]{KelejianPrucha2004}
+H.~H. Kelejian and I.~R. Prucha.
+\newblock Estimation of simultaneous systems of spatially interrelated cross
+  sectional equations.
+\newblock \emph{Journal of Econometrics}, 118\penalty0 (1--2):\penalty0 27--50,
+  2004.
+
+\bibitem[Lauritzen(1996)]{Lauritzen1996}
+S.~L. Lauritzen.
+\newblock \emph{Graphical Models}.
+\newblock Oxford University Press, Oxford, 1996.
+
+\bibitem[Lee(2004)]{Lee2004}
+L.-F. Lee.
+\newblock Asymptotic distributions of quasi-maximum likelihood estimators for
+  spatial autoregressive models.
+\newblock \emph{Econometrica}, 72\penalty0 (6):\penalty0 1899--1925, 2004.
+
+\bibitem[Lee and Ogburn(2021)]{LeeOgburn2021}
+Y.~Lee and E.~L. Ogburn.
+\newblock Network dependence can lead to spurious associations and invalid
+  inference.
+\newblock \emph{Journal of the American Statistical Association}, 116\penalty0
+  (535):\penalty0 1060--1074, 2021.
+
+\bibitem[Li et~al.(2024)Li, Madrid~Padilla, and Zhou]{Li2024}
+H.~Li, O.~H. Madrid~Padilla, and Q.~Zhou.
+\newblock Learning {G}aussian {DAG}s from network data.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0
+  (377):\penalty0 1--52, 2024.
+
+\bibitem[Lyu et~al.(2026)Lyu, Dai, Song, Zhao, Yi, Xiao, and Jia]{Lyu2026}
+W.~Lyu, S.~Dai, Y.~Song, W.~Zhao, W.~Yi, Y.~Xiao, and N.~Jia.
+\newblock Measuring causal strengths from spatial cross-sectional data with
+  geographical cross mapping cardinality.
+\newblock \emph{International Journal of Geographical Information Science},
+  2026.
+\newblock \doi{10.1080/13658816.2026.2687121}.
+
+\bibitem[Maier et~al.(2013)Maier, Marazopoulou, Arbour, and Jensen]{Maier2013}
+M.~Maier, K.~Marazopoulou, D.~Arbour, and D.~Jensen.
+\newblock A sound and complete algorithm for learning causal models from
+  relational data.
+\newblock In \emph{Proceedings of the Twenty-Ninth Conference on Uncertainty in
+  Artificial Intelligence}, 2013.
+\newblock Reissued as Proceedings of Machine Learning Research R11, 510--519.
+
+\bibitem[Meek(1995)]{Meek1995}
+C.~Meek.
+\newblock Causal inference and causal explanation with background knowledge.
+\newblock In \emph{Proceedings of the Eleventh Conference on Uncertainty in
+  Artificial Intelligence}, pages 403--410, 1995.
+
+\bibitem[Moran(1950)]{Moran1950}
+P.~A.~P. Moran.
+\newblock Notes on continuous stochastic phenomena.
+\newblock \emph{Biometrika}, 37\penalty0 (1/2):\penalty0 17--23, 1950.
+
+\bibitem[Morris et~al.(2019)Morris, White, and Crowther]{Morris2019}
+T.~P. Morris, I.~R. White, and M.~J. Crowther.
+\newblock Using simulation studies to evaluate statistical methods.
+\newblock \emph{Statistics in Medicine}, 38\penalty0 (11):\penalty0 2074--2102,
+  2019.
+
+\bibitem[Nandy et~al.(2018)Nandy, Hauser, and Maathuis]{Nandy2018}
+P.~Nandy, A.~Hauser, and M.~H. Maathuis.
+\newblock High-dimensional consistency in score-based and hybrid structure
+  learning.
+\newblock \emph{The Annals of Statistics}, 46\penalty0 (6A):\penalty0
+  3151--3183, 2018.
+
+\bibitem[Ord(1975)]{Ord1975}
+K.~Ord.
+\newblock Estimation methods for models of spatial interaction.
+\newblock \emph{Journal of the American Statistical Association}, 70\penalty0
+  (349):\penalty0 120--126, 1975.
+
+\bibitem[Pearl(2009)]{Pearl2009}
+J.~Pearl.
+\newblock \emph{Causality: Models, Reasoning, and Inference}.
+\newblock Cambridge University Press, Cambridge, second edition, 2009.
+
+\bibitem[Reich et~al.(2021)Reich, Yang, Guan, Giffin, Miller, and
+  Rappold]{Reich2021}
+B.~J. Reich, S.~Yang, Y.~Guan, A.~B. Giffin, M.~J. Miller, and A.~Rappold.
+\newblock A review of spatial causal inference methods for environmental and
+  epidemiological applications.
+\newblock \emph{International Statistical Review}, 89\penalty0 (3):\penalty0
+  605--634, 2021.
+
+\bibitem[Runge et~al.(2019)Runge, Nowack, Kretschmer, Flaxman, and
+  Sejdinovic]{Runge2019}
+J.~Runge, P.~Nowack, M.~Kretschmer, S.~Flaxman, and D.~Sejdinovic.
+\newblock Detecting and quantifying causal associations in large nonlinear time
+  series datasets.
+\newblock \emph{Science Advances}, 5\penalty0 (11):\penalty0 eaau4996, 2019.
+
+\bibitem[Schwarz(1978)]{Schwarz1978}
+G.~Schwarz.
+\newblock Estimating the dimension of a model.
+\newblock \emph{The Annals of Statistics}, 6\penalty0 (2):\penalty0 461--464,
+  1978.
+
+\bibitem[Spirtes et~al.(2000)Spirtes, Glymour, and Scheines]{Spirtes2000}
+P.~Spirtes, C.~Glymour, and R.~Scheines.
+\newblock \emph{Causation, Prediction, and Search}.
+\newblock MIT Press, Cambridge, MA, second edition, 2000.
+
+\bibitem[Tibau et~al.(2022)Tibau, Reimers, Gerhardus, Denzler, Eyring, and
+  Runge]{Tibau2022}
+X.-A. Tibau, C.~Reimers, A.~Gerhardus, J.~Denzler, V.~Eyring, and J.~Runge.
+\newblock A spatiotemporal stochastic climate model for benchmarking causal
+  discovery methods for teleconnections.
+\newblock \emph{Environmental Data Science}, 1:\penalty0 e12, 2022.
+
+\bibitem[Tiefelsdorf and Griffith(2007)]{TiefelsdorfGriffith2007}
+M.~Tiefelsdorf and D.~A. Griffith.
+\newblock Semiparametric filtering of spatial autocorrelation: The eigenvector
+  approach.
+\newblock \emph{Environment and Planning A}, 39\penalty0 (5):\penalty0
+  1193--1221, 2007.
+
+\bibitem[Tsamardinos et~al.(2006)Tsamardinos, Brown, and
+  Aliferis]{Tsamardinos2006}
+I.~Tsamardinos, L.~E. Brown, and C.~F. Aliferis.
+\newblock The max-min hill-climbing {B}ayesian network structure learning
+  algorithm.
+\newblock \emph{Machine Learning}, 65\penalty0 (1):\penalty0 31--78, 2006.
+
+\bibitem[Uhler et~al.(2013)Uhler, Raskutti, B{\"u}hlmann, and Yu]{Uhler2013}
+C.~Uhler, G.~Raskutti, P.~B{\"u}hlmann, and B.~Yu.
+\newblock Geometry of the faithfulness assumption in causal inference.
+\newblock \emph{The Annals of Statistics}, 41\penalty0 (2):\penalty0 436--463,
+  2013.
+
+\bibitem[Verma and Pearl(1990)]{Verma1990}
+T.~Verma and J.~Pearl.
+\newblock Equivalence and synthesis of causal models.
+\newblock In \emph{Proceedings of the Sixth Conference on Uncertainty in
+  Artificial Intelligence}, pages 255--270, 1990.
+
+\bibitem[Yang and Lee(2017)]{YangLee2017}
+K.~Yang and L.-F. Lee.
+\newblock Identification and {QML} estimation of multivariate and simultaneous
+  equations spatial autoregressive models.
+\newblock \emph{Journal of Econometrics}, 196\penalty0 (1):\penalty0 196--214,
+  2017.
+
+\bibitem[Zheng et~al.(2024)Zheng, Huang, Chen, Ramsey, Gong, Cai, Shimizu,
+  Spirtes, and Zhang]{Zheng2024}
+Y.~Zheng, B.~Huang, W.~Chen, J.~Ramsey, M.~Gong, R.~Cai, S.~Shimizu,
+  P.~Spirtes, and K.~Zhang.
+\newblock Causal-learn: Causal discovery in {P}ython.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0
+  (60):\penalty0 1--8, 2024.
+
+\bibitem[Zhou(2014)]{Zhou2014}
+S.~Zhou.
+\newblock Gemini: Graph estimation with matrix variate normal instances.
+\newblock \emph{The Annals of Statistics}, 42\penalty0 (2):\penalty0 532--562,
+  2014.
+
+\end{thebibliography}

@@ -1,0 +1,66 @@
+Changes of 7 December 2026, version 2: corrections from the merged review of the same day (msar_sl_merged_review.md)
+
+Instructions applied
+- "Correct everything", with no additional mathematics, and with reductions where possible. Part numbers below are those of the merged review.
+- Decisions of the author: the joint table stays (RQ2B, the third table, the fifth graph of the application). The application uses 36 columns of counts: 18 industry sections by 2 size classes, which are micro, small and medium establishments together, and large establishments. The 18 sections without size classes are the fallback. The four size classes, 72 columns of counts, are an extension. The logarithm of population is a column of the table.
+- The title, the research questions and the order of the sections are not changed.
+
+Result
+- 49 pages, as before; the main text ends on page 21, as before. Sections, tables, figures and appendices keep their numbers. Section 5.4.4 is now "Five graphs and one check".
+- One equation is removed (the relative reduction, equation 15 of version 1). Equation numbers after (14) are therefore one lower: the spatial weights are (15), M_Y is (16), the shift is (17). The equation numbers quoted in the merged review are those of version 1.
+- No undefined reference, no overfull box. BibTeX rerun, so the .bbl is current: Kelejian and Prucha (2001) is added; Mityagin (2020) is no longer cited and is removed from refs.bib.
+- Length: 24,687 words in the text of the PDF (24,367 in version 1). The conditions added to statements are longer than the passages removed. What is shorter is the mathematics: one equation, the second form of the model, the argument with real analytic functions, the four predictions, two checks of the application and the mapping between resolutions.
+- The check scripts in checks/ are unchanged.
+
+Removed (Part 6.2)
+- 2.3: the bound on the number of tests for 72 columns with q = 1.
+- 4.1: the two sentences on the second form of the model, Y = Y B' + W Y Lambda (I - B') + noise.
+- 5.3: the relative reduction and its equation; "the precision and recall of edges" (false and missed edges are reported in their place); the four predictions and the rule "within three Monte Carlo standard errors".
+- 5.4.3: "Lambda-hat is also reported as a result: the diagonal ... gives the spillover of each column on itself, and its other entries the spillovers between columns." 5.4.4, "Reported": Lambda-hat is no longer in the list.
+- 5.4.4: check 3 (learner settings), check 4 (aggregation) and the paragraph "Comparing resolutions".
+- 6.1 (1): "and of their absence from the local parts computed with the true spillover matrix". With the true matrix the local parts are the shocks by the definition of the model; this is not a result.
+- 6.2, the spillover matrix: "and the joint table does not repair it, because ...". The statement was not exact.
+- Appendix C.2: the argument that the shift is not zero for almost all parameter values, with the reference to Mityagin (2020). Appendix C.5: the sentence for PC that used it.
+
+Corrected statements (Part 6.1)
+1. Variance factor (finding 4.2.3). It can be below one, and it is derived for two columns with no column held fixed. Abstract: "The variance factor is derived in a special case; when kappa > 1, a test at a fixed level rejects a true zero too often." 1.2: "The variance of the sample correlation of two unrelated columns is then kappa = n/n_eff times what the test assumes ... When kappa > 1, the test calls unrelated columns related too often (Section 3.1; Appendix C)." Caption of Figure 2: "drawn for kappa > 1". 1.6: "a variance factor of correlated rows, which an effective sample size corrects for a pair of columns". 3.1: "It corrects for the variance factor ... in a test of two columns with no column held fixed." Appendix A: "The variance of the sample correlation of two columns is then not the 1/n that the test assumes"; "the factor kappa multiplies its variance". Appendix C.6: "more than alpha when kappa > 1". Appendix E follows.
+2. The case Lambda = rho I (finding 4.2.2). Appendix C.2, in place of the removed argument: the shift can be non-zero (the ring example stays), and it can be zero: with the same spillover for every column and none between columns, M_Y is a multiple of Sigma_G, so every partial correlation of Y equals that of the shocks. Appendix D gives this as the reason for the zero in case (a) (was "in this example"). This is the one mathematical statement that is added; it replaces a longer one.
+3. "Probability tending to one" (findings 4.2.4 and 4.2.5). The condition is added in the abstract, in Appendix A (text and caption of Table 6), and in Appendices C.3 and C.4: the shifted partial correlation has to stay away from zero as the number of sites grows, because W changes with n. In the summary table of Appendix C.6 the two rows now say "a zero partial correlation that the shift removes", with a note for the condition.
+4. Formula for the BIC with correlated rows (finding 4.2.6). Appendix C.4: "This is a normal approximation: the threshold ln n grows with n, and a normal limit alone does not give its accuracy there." The summary table says "about" for the three approximate probabilities.
+5. The model and the example (findings 4.1.1 and 4.1.2). 1.2: the chain holds "among the site's own shocks (Section 4.1)". 4.1: lambda_aj is "the coefficient of column a at the neighboring sites, W y_a, in the equation of column j" (was "the effect ... on column j"); "Equation (3) of Section 1.2 is the equation of column C in this model when the only non-zero entries of Lambda are lambda_AA and lambda_AC: column B then has no spatial term, so B_i is its own shock, and the shock of C is beta_CB B_i + epsilon_iC." Definition 1: "the graph that the shocks of the columns follow inside one site, the same in every site; the text calls it the graph inside a site". The caption of Table 2 and Appendix E use the same words.
+6. Exact and estimated filter (finding 4.1.3). Abstract: "With the true spillover matrix the local parts are the shocks of the model, by definition, so neither quantity is present." Table 3, RQ1: "by the definition of the model".
+7. Centering (finding 4.8.5). 4.2: "when every row of W adds to one, this removes an intercept up to the sampling error of the column means, and the learners center each table again (Section 2.5). A site with an empty row of W has a zero field part, so its local part is its centered value." (was "removes the intercept of the model exactly")
+8. The normal limit (finding 4.2.8). It stays an assumption. Appendix B.2 now cites a central limit theorem for linear and quadratic forms of independent shocks (Kelejian and Prucha 2001) in place of one for mixing random fields, and says that its conditions remain to be checked for this model.
+9. Smaller statements (finding 4.2.9). 3.2: every site varies "with every site that it is connected to, directly or through other sites". 2.5: the learners depend on the table through its sample covariance "and through the number of rows n". Appendices A, C.3, C.5 and D: a test "does not reject independence" (was "accepts"). Appendix D: 95% equals one minus the level "because, with edges this strong, the only error that occurs is a false edge A-C".
+
+The joint table, kept and corrected (Part 4.3)
+- 1.2: the sentence that gave its reason is replaced by "The removed part is then not analyzed. This thesis keeps it as additional columns, and asks whether they change the graph learned from what remains." The old reason, that filtering may remove dependencies that the analysis is meant to find, disagreed with Definition 1.
+- Table 3, RQ2B: the block of local parts of [L,F] is compared with L on the same data sets. "No prediction: more columns to hold fixed can remove a false edge or a true edge." False and missed edges are reported separately. 5.3, "Targets" and question (4), say the same.
+- Appendix D: "More conditioning sets can also remove a true edge; this does not occur here, where both edges are strong."
+
+The design of the simulation study (Part 6.3)
+- The exact filter on L is the reference and is reported (was "a check of the code ... not reported as a result"): 5.2, Aims, Table 3, Table 4 and Table 5. Appendix E has an entry for "reference". The word "benchmark" is no longer used for it.
+- 5.3, "Questions and rule of comparison, fixed before the first run", in place of the predictions: four questions, with no answer assumed, and one rule. Two tables are compared by the paired difference of their distances on the same data sets, read against a margin in edges per graph. The value of the margin is not set here.
+- Table 4: edge weights and noise variances, and the size and the sign of the entries of Lambda between columns, are stated with the levels; the largest eigenvalue does not measure the entries between columns.
+- Replications: 625 data sets is a count for rates; every mean distance and paired difference is reported with its standard error. Failed runs: they stay in the denominators of rates; mean distances and paired differences use the data sets on which both tables gave a graph, and the share of such data sets is reported.
+- 5.1, the abstract, 6.1 (2), 6.4, Table 5 and Appendix D say "questions" and "rule of comparison" where they said "predictions"; the abstract and 6.1 (2) add "and where it does not".
+
+The application
+- 5.4.1: 36 columns of counts and the logarithm of population, 37 columns and 666 pairs; the fallback and the extension are named. Known risks: the number of towns with a non-zero count is reported for every column, and a column that is zero in every town is removed; the size of a town is no longer a hidden common cause, because the logarithm of population is a column. 6.2 follows (hidden common causes; aggregation).
+- 3.4 and 6.2: the spillover matrix has 1,369 entries for the 37 columns (was 5,184 for 72).
+- 5.4.4: the joint table has 74 nodes; the benchmark of the package at 145 nodes is about twice as many, "so the searches on the joint table may need a restriction". One check, the band radius: the model is fitted again with the shorter and the longer radius, and the graphs from L and from [L,F] are learned again; the graphs from Y do not depend on the radius. PC and GES are reported side by side, as a description. Reported: the associations that remain at all three radii, and which learner finds each.
+- 6.1, 6.2 and 6.4 follow: "which associations remain when the radius changes"; "the radius check"; the fallback is the 18 sections without size classes, with the population column, and the 72 columns of counts are an extension.
+
+Not applied, because each adds mathematics or a new part to the design
+- The condition under which Sigma_G is identified, and the rank and symmetry measures of W (Parts 4.5 and 6.3 item 2).
+- The equation for the error of the estimated local parts, and the sentence that contrasts the test and the BIC as n grows (Parts 6.1 items 4 and 6).
+- A table of least-squares residuals, one cell with a wrong radius, and a rule based on Moran's I (Part 6.3 items 1, 4 and 9).
+- The optional cut of the orientation of edges in Section 2 (Part 6.2 item 9).
+
+Not changed, because each needs a fact or a decision from the author
+- The level of PC: 0.05 in the simulation study (Table 4), 0.01 in the application (5.4.4).
+- Whether GES stays in the simulation study.
+- The value of the margin of the rule of comparison; the edge weights and noise variances; the size and the sign of the entries of Lambda between columns.
+- Which defense "mid-December" is (6.3 and Table 5).
+- The data year, the number of towns, the treatment of suppressed counts, the radius and its rule.
+- A rule for columns of large establishments with very few non-zero towns, beyond removing a column that is zero everywhere.

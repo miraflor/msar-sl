@@ -1,0 +1,32 @@
+Changes of 11 December 2026, version 6, to the HTML presentation: "Problem statement" in the top bar; slide 21 without the line above its title; every slide checked at the author's screen for too much empty space or too little room
+
+The presentation still has 51 slides. The proposal and the Beamer slides are not changed in this version; the author will decide on the Beamer slides later.
+
+Reason: the author agreed, on 11 December 2026, to the following.
+- Remove the line "3 · Problem statement" above the title of slide 21.
+- Rename "What breaks" in the top bar to "Problem statement".
+- Then check every slide at 1216 x 691 (Windows scaling 125%, browser zoom 125%): not too much empty space, and not too cramped.
+
+Checked: built from the source without a KaTeX error; no message in the browser console; every slide number in the outline, its sheets and the text points at the slide it names (no mismatch); the light theme is still the default, also when the system is set to dark; patch_deck.py, katex.css, fonts.css and the fonts are unchanged. Every slide fits with its "+" details closed at 1216 x 691, 1280 x 720, 1366 x 768 and 1536 x 864; at 1216 x 691 every slide also fits with each "+" detail open, one at a time. "Previously" is visible on every slide at 1216 x 691 and 1280 x 720. No displayed equation is wider than its box at the default size. The animation of slide 41 still works, with Previous round. Pictures of every slide were looked at, in the light and the dark theme.
+
+The changes asked for
+- Slide 21: the line "3 · Problem statement" above the title is removed. The title "Problem statement: spatial dependence" is unchanged.
+- Top bar: the link to Section 3 reads "Problem statement" (was "What breaks"). The longer name needs room, so the links are a little closer together (11 pixels apart, was 15) and so are the parts of the bar (14 pixels, was 16). On windows narrower than 1210 pixels the links are hidden (was: narrower than 1181 pixels), so the title of the presentation is never cut. Checked at every width from 1209 to 1216 pixels, and at 1220, 1240, 1280, 1366, 1536 and 1920 pixels, with each section of the presentation on the screen.
+
+The check at 1216 x 691 (the empty space above and below the content of the slide, in pixels, before and after)
+- Slide 2, the outline: the rows are a little closer together; the outline no longer touches the top and the bottom of the window (9 and 5, now 28 and 29).
+- Slide 3: the figure is larger (93 and 102, now 72 and 82).
+- Slide 4: the drawing "Every site becomes one row" is taller, with the same content: more room between the sites, and taller rows in the table (114 and 113, now 93 and 93).
+- Slide 5: the rows of the table of fields are further apart (138 and 138, now 112 and 112).
+- Slides 10 to 14, the steps of the PC algorithm: the title "The PC algorithm", with "from the complete graph to the CPDAG" under it, now stays at the top of the left column while the steps pass, as the title does on the slides about spatial dependence (22 to 27). Before, the left column of these slides held only the card of the step, with empty space above it. Slide 9, the first step, is unchanged: it has its own title and the setup. The title that stays was checked at 1024 x 768, 1216 x 691, 1280 x 720, 1366 x 768, 1536 x 864 and 1920 x 1080: every card is below it and inside the window; it is not on the screen of slide 9 and covers nothing while slide 9 moves away; it leaves before the title of slide 15 arrives. On windows too narrow for two columns, or very low, it is not shown, and slides 10 to 14 look as in version 5.
+- Slide 16: the drawing of the true graph, the covariance and the precision is taller, with larger nodes and larger 3 x 3 tables and the same content (120 and 126, now 112 and 126; the drawing already fills the width of its column).
+- Slide 30: the card of strategy 2, which has the most text, is wider than the other cards, so the slide no longer touches the bottom of the window (16 and -2, now 22 and 15).
+- Slide 37: the definitions under the table are shorter, so they fit on one line and the table has room above and below (9 and 2, now 19 and 20). "reference: L from the exact filter" (was "L from the exact filter, whose rows are independent"); "paired difference: two tables on the same data sets" (was "between two tables, on the same data sets").
+- Slide 49: more space between the lines of the cards and of the list on the left (147 and 147, now 122 and 123).
+
+Not changed
+- Slide 32 is still the fullest slide at 1216 x 691: its last box ends 14 pixels above the bottom of the window (38 and 15 before, 39 and 14 now). More room there would mean removing text, for example the small heading "Comparison of the strategies" above the table.
+- Slides 16 and 49 still have the most empty space (about 120 pixels above and below): their content is short, and more space between their lines would look loose.
+- Slides 7, 30, 37 and 41 are full but fit, with at least 15 pixels to spare at the top and at the bottom.
+- When the equations are made one step larger with the "+" in the top bar, the same equations as before (slides 18, 20 and 48) are a little wider than their box and scroll sideways.
+- At 412 pixels wide (a phone), some slides run past the right edge, as before.

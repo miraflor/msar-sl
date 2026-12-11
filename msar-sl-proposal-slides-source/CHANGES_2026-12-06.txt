@@ -1,0 +1,354 @@
+Changes of 6 December 2026 to the HTML presentation
+
+Starting point: the presentation published at https://miraflor.github.io/sdd4cd/ (repository miraflor/sdd4cd, commit 28abe6d).
+Target: the thesis proposal of 6 December 2026, "Multivariate Spatial Autoregressive Decomposition for Structure Learning",
+and the PDF slides made from it. The appendix of the PDF slides (the derivations step by step, and the backup slides) is not
+added here. The presentation still has 46 slides.
+
+In the whole presentation
+  - New title in the browser tab, the header and the title slide. The title is set a little smaller on the title slide, because
+    it is longer.
+  - The floating link on the last three slides now points to https://miraflor.github.io/msar-sl/ (patch_deck.py changed with it).
+  - The outline has a new column, "proposal", with the section of the proposal for each part. Every slide in the outline sheets
+    (the + on parts 2, 3, 4 and 6) names its section of the proposal.
+  - The list of terms: new entries for the spillover matrix, the shocks, the shift, the variance factor, the exact and estimated
+    filters, the skeleton, the structural Hamming distance, the benchmark and the Monte Carlo standard error. Removed: the
+    covariates, the per-column shock, the precision between sites, and the spatial Durbin model. The references gain Lee (2004),
+    Disdier and Head (2008), Moran (1950) and Morris et al. (2019), and lose Burridge (1981) and Durbin (1960).
+
+Slide by slide (new numbers)
+  1     Title slide: new title; the proposal is one multivariate spatial model for all columns.
+  2     Outline: new descriptions and slide ranges; the proposal column.
+  3     The research questions of the proposal (Section 1.4). The labels on the three tables now say RQ1 and RQ2 for Y and L,
+        RQ2 for [L,F].
+  4     The target is the skeleton (the line about arrows is replaced).
+  6     Title "Target graph: DAG, CPDAG and skeleton"; the target of the thesis is the skeleton.
+  20    "Spatial dependence: two quantities": the spread kappa and the shift Delta-bar (Section 1.2).
+  27    "The rows repeat each other: kappa". The formula of Clifford, Richardson and Hemon is written with the trace, as in the
+        proposal (Section 3.1); the variance factor kappa is added, with its value from the browser simulation.
+  28    "The covariance shifts: Delta-bar". The spillover strength is theta, as in the proposal (Section 1.2).
+  29-30 Related work and the research gap as in Sections 3.3 to 3.5: strategy 6 reads its graph from a precision matrix; the row
+        "Asked here" is "skeleton of a DAG, from PC and GES" and "estimated, and kept as columns"; the gap is the question of
+        Section 3.5.
+  31    New: the generating model, Y = W Y Lambda + E*, with Assumptions 1 and 2 and Definition 1 in a sheet (Section 4.1).
+        The figure shows one column of the chain A -> B -> C, split into its two terms.
+  32    New: the decomposition and the three tables, with the exact and the estimated filter (Section 4.2). The map figure is
+        kept: with one column, the spillover matrix is one number.
+  33    New: what the learner reads (1), the shift Delta-bar, with the partial correlations of Table 4 of the proposal
+        (Section 4.3).
+  34    New: what the learner reads (2), the variance factor kappa, the two decision rules and Table 3 (Section 4.3).
+  35    The illustrative simulation of Section 4.4: three spillover matrices (a), (b), (c), and the shares of Table 4 next to
+        the run in the browser. The browser now uses the multivariate exact filter: the spillover from A goes into the field
+        part of C, so the local parts are the shocks in all three cases.
+  36-37 Research design and Table 5 of the proposal (Section 5.1).
+  38    New: "Derivations, and what the thesis needs at minimum" (Section 5.2), with the route of Appendices A and B.
+  39    The simulation study of Section 5.3: its design, and the predictions fixed before the first run.
+  40    The pipeline of Sections 5.4.3 and 5.4.4: one multivariate model for the 72 columns, at one radius fixed in advance.
+  41    The data of Section 5.4.1: no covariates, the columns centred, the known risks.
+  42    The network-based weights matrix, moved here from the model part (Section 5.4.2).
+  43    The road-and-ferry weights of Section 5.4.2: one radius for all columns, fixed in advance; the first power of distance.
+  44    The three expected contributions and the limitations of Sections 6.1 and 6.2.
+  45    The work plan of Table 7, status on 5 December 2026, and the risks.
+
+Removed
+  - The slide "Range of spatial dependence" (one site, three maps), with its script and its sheet.
+  - The slide "When is filtering alone enough?", with its drawing, its script and its sheet.
+  - The slide "Theoretical analysis: covariance under spatial dependence" (the three cases), with its sheet.
+  - The spatial Durbin model per column, its covariates, and the radius chosen for each column by the BIC.
+
+Not changed
+  - Parts 1 and 2 (the data, the learners and their tutorials), apart from the target.
+  - The six steps of slides 21-26, the PC and GES figures, the logos and the favicons.
+  - The names of the folders and files (sdd4cd_proposal_deck, sdd4cd_proposal_deck_source) and the GitHub workflow.
+
+Second pass, same day: layout at 125% zoom
+  Checked at window sizes of 2048 x 1000, 1536 x 760, 1366 x 700 and 1280 x 720 pixels, in light and dark mode.
+  - Slide 31: the equation in the figure is centred and larger, with the sums written at full size. The key formula is now
+    Y = W Y Lambda + E* alone; the formula for Sigma_G is behind the + of the line on the shocks. Before, the two formulas
+    side by side ran wider than their column in windows narrower than about 1,450 pixels. The spillover matrix has its own
+    line; the map is a little smaller, so the two columns are of similar height.
+  - Slides 32, 33 and 34: the eyebrow and the title run across the full width, as on the methodology slides, so each title
+    stays on one line. Shorter lines and labels; details behind the +.
+  - Slide 33: the drawing of the two shocks sits in a card at a readable size; the label "correlated" no longer crosses the
+    box.
+  - Slide 35: the three buttons are named in words again ("one spillover for all columns", "a spillover per column",
+    "A at the neighbours acts on C"); the matrices are in the notes and on slide 33.
+  - Slide 38: the route of Appendices A and B is drawn as a strip under the two columns; shorter labels.
+  - Slides 1, 3, 20, 27, 28, 39, 40, 41, 42, 43 and 44: shorter lines and labels in the style of the earlier slides. The
+    title slide shows the title on three lines. Where a line of the live version had been lengthened (the definition of L
+    on slide 3, the band radius on slide 40, the network on slide 42), its earlier text is back.
+  - The recap lines at the upper right are short enough for their box.
+  - The sheet of slide 33: the long covariance is on two lines.
+  - A sheet of part 2 that was already in the live version (slide 6, "What does it mean that a graph describes a row?"):
+    one equation is set smaller, because it ran wider than its box at 2048 x 1000.
+  Result: no slide runs past the window at any of the four sizes; no "+" detail, when opened, pushes a revised slide past
+  the window; no equation is wider than its box.
+
+Third pass, same day: no movement on interaction; wording
+  - Slide 31: pointing at a term of the equation no longer moves the slide. The two notes and the three map captions are
+    all in the page from the start, in one cell; pointing only changes which one is visible, so the box keeps the height
+    of the longest. Before, a note of a different length changed the height of the card, and the content, which is
+    centred in the window, moved up or down.
+  - Slide 32: moving the slider no longer moves the slide. The sentence with the share of the variance has its own line
+    under the controls, and the number has a box of fixed width. Before, the sentence sat in the row of controls; in
+    some window widths (1,260 pixels, for example) a change from one digit to two made it wrap, and the slide moved.
+  - Slide 35 (not asked; same cause): the three case notes are in the page from the start, so changing the case does not
+    move the slide.
+  - Title slide: "The rows" is now "Data". The proposal is a checklist of three items.
+  - Slide 2: the line on AI assistance reads "Which AI models were used for what; what is the author's own."
+  - Slide 3: RQ2 is split into RQ2A (local parts against original columns, in simulation) and RQ2B (adding the field
+    parts as columns). The note and the labels on the drawing name RQ2A and RQ2B. The questions are set a little larger.
+  - Slide 4: "The sites stacked up. n rows, p columns, both of them large." is shown in full, without a +.
+  - Slide 5: a new line under "connection": "Influence weakens with the distance it travels along the network; in this
+    thesis, a neighbour counts in inverse proportion to its distance." The line "The rows are not independent." no longer
+    has the second sentence.
+  - Slide 6: "The independencies identify G only up to a set: all DAGs with the same independencies." The next line reads
+    "Set shares a skeleton; same colliders whose two parents are not joined."
+  - Slides 31, 32 and 34 (not asked): where a short line ends in a formula, its full stop and its + stay on the line of
+    the formula.
+  Not changed: the question of slide 46 still reads "Which AI models were used, for what, and what is the author's own?".
+  RQ2 still appears as one question, or as "first part" and "second part", in the glossary, on slides 36, 37 and 38, in
+  the work plan of slide 45 and in the sheets of the outline.
+  Checked: no slide moves when a term is pointed at, the slider moves or the case changes, at eight window sizes from
+  1280 x 720 to 2048 x 1000, and at every width from 1,200 to 2,100 pixels for the slider; no slide runs past the window
+  at 1536 x 730, 1366 x 700, 1280 x 720 or 2048 x 1000.
+
+Fourth pass, same day: wording requested at 14:51, and a check against common AI-writing patterns
+  Requested (word for word):
+    - Title slide, question: "Can a causal graph be learned from spatially interconnected observations?"
+    - Title slide: "context: Structure learner returns a graph of conditional dependencies based on a table of independent draws." and "problem: Sites laid out in space, each affected by the sites connected to it; draws are not independent."
+    - Slide 5, decay: "Influence weakens with the distance it travels along the network." (the part after the semicolon removed).
+    - Slide 6: "Independencies identify an equivalence class of DAGs, not a unique G." / "DAGs share the same skeleton and colliders with nonadjacent parents." / "G is a CPDAG: Completed Partially Directed Acyclic Graph." (CPDAG in bold). G is set as the script G used on the rest of the slide.
+  Kept in step with these (not asked): the summary of slide 6 in the outline sheet of part 2 now reads "Independencies identify an equivalence class of DAGs, not a unique G. The class is drawn as one graph, the CPDAG: Completed Partially Directed Acyclic Graph." The CPDAG entry of the key on slide 6 says "every DAG of the class" instead of "every graph of the set". The notes at the top of patch_deck.py quote the new question.
+  Check against the 49 patterns listed at tropes.fyi: every text a reader can see was extracted (slides, "+" details, sheets, terms, notes, and the messages the figures write) and searched for each pattern; the hits were read one by one. Patterns found and rephrased: figurative wording ("sites follow their neighbours", "the rows repeat each other", "wobble", "picture" for a graph, "the world the test assumes", "a step apart"); lines written to sound quotable ("A limit found under stated conditions...", "The model makes the split...", "900 sites carry nothing like...", "Whatever the field, the shape is this one", "No route, no weight"); short fragments for emphasis; the same point repeated ("No test is run" five times); counts announced before a list ("Two quantities:", "Four checks:", "Six differences:"); labels and headings built on question words ("why it matters", "What the two share", "What it leaves open", and "Where it comes from", 52 times in the sheets, now "The whole equation"); the corporate word "workstream" (now "method"); three names for kappa ("the spread", "the rows repeat each other", "the variance factor"; now "the variance factor" throughout); an unsupported "standard" (the weights sheet now names Anselin 1988 and LeSage and Pace 2009, from its own source line); a "Not X, nothing Y, just Z" message in the figure of slide 7. Titles renamed on slides 27, 28 and 38 are renamed in the outline sheets too.
+  Kept on purpose: contrasts that carry the argument ("the CPDAG, not a single DAG"; "kappa, not the shift"; "road-and-ferry distance, not straight-line distance"); the question that opens each formula sheet ("How far from zero is far enough?"), because it states the question the formula answers; the orange labels and bold names of parts, which are the layout of the presentation; the research questions, which are the proposal's wording; the question of slide 46; the labels of the top bar.
+  Every rephrased line, old → new (text only; [+ ...] is a detail behind a +):
+  Title slide and outline:
+    - "Three measured quantities, at the same connected sites. The graph between them is to be learned." → "Three quantities measured at the same connected sites; the graph between them is to be learned."
+    - "Two quantities reach the learner: the rows repeat each other, and the covariance shifts." → "Correlated rows and a shifted covariance reach the learner."
+  Slide 3:
+    - "A limit found under stated conditions answers a question as well as an improvement does." → "Showing where the method does not help, and under which conditions, also answers the questions."
+  Slide 4:
+    - "Skeleton: the edges without their directions. The target of this thesis." → "Skeleton: the edges without their directions; the target of this thesis."
+    - "Bars stand for the measured values, and are illustrative. Whatever the field, the shape is this one." → "The bars show illustrative values. The table has this shape in every field."
+    - "Compactly: one block of numbers, a row count, a column count." → "The same table as a matrix:"
+  Slide 6:
+    - "markov: Separation in the graph, independence in the distribution." → "markov: Separation in the graph implies independence in the distribution."
+    - "blocks every path between them in the picture." → "blocks every path between them in the graph."
+    - "at most: From the table alone, a learner recovers the CPDAG, not a single DAG." → "at most: From the table alone, a learner recovers the CPDAG."
+    - "CPDAG an arrow where every graph of the set has that direction" → "CPDAG an arrow where every DAG of the class has that direction"
+  Slide 7:
+    - "input: The table, nothing else. No theory, no ordering." → "input: The table only, without background knowledge or an ordering of the columns."
+    - "[+ Score each candidate graph, search for the best. No test run.]" → "[+ Score each candidate graph and search for the best one.]"
+    - "Follows the constraint side first [+, because a test makes the effect of spatial dependence easy to see. The effect itself is on Σ, so it reaches both]. Thesis uses both." → "The slides follow the constraint side first [+, because a test makes the effect of spatial dependence easy to see. The effect itself is on Σ, so it reaches both families]. The thesis uses both."
+    - "What each family actually does" → "One table, two families of learner"
+    - "Both families see the same table, and return a graph of the same kind." → "Both families take the same table and return a graph of the same kind."
+    - "The true graph is hidden. The learner joins every pair to begin with." → "The true graph is hidden. The learner starts with every pair joined." (2 places)
+  Slides 8-12, the PC steps:
+    - "No theory, no ordering, no arrows." → "The learner uses the data alone."
+    - "Every pair joined. Nothing tested yet." → "Every pair is joined, and nothing is tested yet."
+    - "Edge goes. Learner records that it held nothing fixed." → "The edge goes, and the learner records that nothing was held fixed."
+    - "Whatever they share passes through B. Pair C,D the same." → "What they share passes through B. The same holds for C and D."
+    - "B did not separate them. Only one arrangement explains that." → "B did not separate them, and only one arrangement explains that."
+  Slide 13:
+    - "why it matters / Independence test in PC algorithm" → "consequence / Independence test in PC algorithm"
+    - "Every arrow came from a collider found, or ruled out." → "Arrows came from colliders found or ruled out."
+    - "A test wrong too often is not a detail of the method." → "A test that is wrong too often gives a wrong graph."
+  Slide 14:
+    - "what it is:" → "definition:"
+    - "A → B → C: pair A,C related, all of it through B. [+ Hold B fixed, nothing left.]" → "A → B → C: A and C are related only through B. [+ With B held fixed, no relation is left.]"
+    - "A → C ← B runs the other way. [+ A, B start unrelated. Hold C fixed, a relation appears.]" → "A → C ← B works the other way. [+ A and B are unrelated, but with C held fixed, a relation appears.]"
+    - "[+ Press the buttons, watch the zeros move.]" → "[+ Press the buttons to see the zeros move.]"
+    - "Both tables are computed from the covariance matrix Σ, not one from the other. [+ The same formula, with two choices of S.]" → "Each table is computed directly from the covariance matrix Σ. [+ The formula is the same; only the choice of S differs.]"
+  Slide 15:
+    - "which is why: PC tests small sets first, not the whole rest." → "which is why: PC starts with small sets and enlarges them only while edges remain."
+  Slide 16:
+    - "It wobbles from sample to sample, by an amount that depends on its own size." → "It varies from sample to sample, by an amount that depends on its own size."
+    - "[+ Rescales it so the wobble no longer depends on the value.]" → "[+ Rescales it so that its spread no longer depends on the value.]"
+  Slide 17:
+    - "the idea: One number for a whole graph. The graph with the highest number is kept. No test is run." → "the idea: One number for a whole graph; the graph with the highest number is kept."
+  Slide 19:
+    - "So far · GES reaches a CPDAG by comparing scores. No test is run." → "So far · GES reaches a CPDAG by comparing scores."
+    - "Not one explaining the other: a sweep of tests, or a search over whole graphs." → "PC runs a series of tests; GES searches over whole graphs."
+    - "Polynomial in p columns when no column carries more than q lines." → "Polynomial in p columns when no column has more than q lines."
+    - "up to 362,952 tests, a bad test used in every one." → "up to 362,952 tests. A miscalibrated test affects every one of them."
+    - "Keeps the graph with the highest score. [+ No test is ever run.]" → "Keeps the graph with the highest score."
+    - "cost: A search over graphs, not a sweep over pairs." → "cost: Set by the number of graphs the search visits."
+    - "minus a price per free parameter. Higher is better." → "minus a penalty for each free parameter; higher is better."
+    - "What the two share" → "Common to both"
+  Slide 20:
+    - "why two: A method can repair one without repairing the other." → "reason: A method can correct one quantity without correcting the other."
+    - "so: Kept apart throughout the proposal. The two can occur together." → "so: The proposal treats them separately, although both can occur at once."
+    - "1 · The rows repeat each other: κ" → "1 · The variance factor: κ"
+    - "2 · The covariance shifts: Δ̄" → "2 · The shift of the covariance: Δ̄"
+    - "A column at one site acts on another column next door." → "A column at one site acts on another column at a neighbouring site."
+    - "Each value drawn on its own. This is the world the test assumes." → "Each value is drawn on its own, as the test assumes." (2 places)
+    - "The same numbers, now following their neighbours." → "The same numbers, now with each site depending on its neighbours."
+    - "ρ how strongly a site follows its neighbours" → "ρ how strongly a site depends on its neighbours"
+  Slides 21-26, the six steps:
+    - "As a model: independent draws, same spread." → "In the model: independent draws with the same spread."
+    - "Same random numbers, nothing added." → "The random numbers are the same; nothing is added."
+    - "The noise gathers into patches." → "The noise forms patches."
+    - "Two variables made that way, separate shocks." → "Two variables are made this way, each from its own shocks."
+    - "True correlation between them: exactly zero." → "Their true correlation is exactly zero."
+    - "The sites inside one overlap repeat each other. They count as one piece of evidence, not hundreds." → "The sites inside one overlap have nearly the same values, so together they count as about one observation."
+    - "So the measured correlation falls far from zero. Its sign changes from pair to pair." → "The measured correlation can then fall far from zero, with a sign that changes from pair to pair."
+    - "Each run makes a fresh unrelated pair at ρ = 0.95, records the correlation." → "Each run makes a new unrelated pair at ρ = 0.95 and records the correlation."
+    - "Blue: the world the test assumes. Orange: the world of sites." → "Blue: independent sites, as the test assumes. Orange: sites that depend on their neighbours."
+    - "Outside: the null hypothesis of zero correlation is rejected. Pair called related." → "Outside: the null hypothesis of zero correlation is rejected, and the pair is called related."
+    - "Built to be wrong one time in twenty." → "The test is built to be wrong one time in twenty."
+    - "At ρ = 0.95, wrong about six times in ten instead." → "At ρ = 0.95, it is wrong about six times in ten."
+    - "Weaker dependence, smaller error" → "With weaker dependence, the error is smaller"
+    - "900 sites carry nothing like 900 independent pieces of evidence." → "900 such sites carry far less information than 900 independent rows."
+  Slide 27:
+    - "So far · Sites follow their neighbours. The test then calls unrelated columns related." → "So far · Sites depend on their neighbours. The test then calls unrelated columns related."
+    - "The rows repeat each other: κ" → "The variance factor: κ"
+    - "repairs: A corrected spread repairs κ, not the shift Δ̄." → "correction: Correcting the variance of r̂ accounts for κ, not for the shift Δ̄."
+    - "n_eff, independent rows the data are worth" → "n_eff, effective sample size"
+    - "Blue independent rows, narrow. Orange sites that follow neighbours, wide. Wider spread, smaller n_eff." → "Blue: independent rows, narrow. Orange: sites that depend on their neighbours, wide. The wider the spread, the smaller n_eff."
+    - "sites that follow neighbours, ρ = 0.95" → "sites that depend on neighbours, ρ = 0.95"
+  Slide 28:
+    - "So far · The first quantity, κ: correlated rows widen the spread of the test." → "So far · Correlated rows multiply the variance of r̂ by κ."
+    - "The covariance shifts: Δ̄" → "The shift of the covariance: Δ̄"
+    - "Removing the spatial variation is not obviously safe. Part of it may be the relation the analysis is meant to find." → "Removing the spatial variation may also remove part of the relation the analysis is meant to find."
+    - "A spillover, and the edge it invents" → "A spillover and the false edge it produces"
+  Slides 29 and 30:
+    - "So far · Two quantities: the spread κ of the test, and the shift Δ̄ of the covariance." → "So far · The variance factor κ of the test and the shift Δ̄ of the covariance."
+    - "what is done · example workswhat it leaves open" → "method · example worksnot covered"
+    - "One pair at a time. In a learner, it corrects the spread κ, not the shift Δ̄." → "It works one pair at a time. In a learner, it corrects for the variance factor κ, not for the shift Δ̄."
+    - "What each strategy provides" → "Comparison of the strategies"
+    - "A question, not a claim that no method exists." → "The question concerns PC and GES only."
+  Slide 31: notes without bold lead-ins:
+    - "The neighbours' values, through every column. Here, column C at the neighbouring sites, with weight 0.9, and column A, with weight 0.72." → "The orange term adds the neighbours' values of every column: here column C at the neighbouring sites, with weight 0.9, and column A, with weight 0.72."
+    - "Its own shock. The shock of column C at this site. Inside a site, the shocks follow the graph A → B → C." → "The blue term is the shock of column C at this site. Inside a site, the shocks follow the graph A → B → C."
+  Slides 32-34:
+    - "The model makes the split. The split is not evidence of two causes." → "The split follows from the model; it does not show that two separate causes exist."
+    - "Where the shift comes from" → "Origin of the shift"
+    - "So far · The first quantity: the shift Δ̄, absent from L." → "So far · The shift Δ̄ is absent from L."
+    - "aria-expanded=false>Single tests and single score changes." → "aria-expanded=false>The table covers single tests and single score changes."
+  Slide 33, recap:
+    - "So far · Three tables: Y, L and [L, F]." → "So far · The learner is given Y, L and [L, F]."
+  Slides 36-40:
+    - "So far · The model, the split and the answer to RQ1. Now how the thesis establishes the rest." → "So far · The model, the split and the answer to RQ1."
+    - "Four checks: band radius, PC against GES, learner settings, aggregation. The data year" → "The checks are band radius, PC against GES, learner settings and aggregation. The data year"
+    - "So far · Three workstreams: derivations, simulations, real data." → "So far · The design: derivations, simulations and real data."
+    - "Five graphs on one real table. Four checks." → "Five graphs on one real table."
+    - "[+ Also the cost of running it.]" → "[+ The cost of running the method is also reported.]"
+    - "So far · Workstream 1 of 3: derivations." → "So far · Method 1 of 3: derivations."
+    - "Derivations, and what the thesis needs at minimum" → "Derivations and the minimum for the thesis" (3 places)
+    - "What the thesis needs at minimum" → "The minimum for the thesis"
+    - "So far · Workstream 2 of 3: simulations, truth known." → "So far · Method 2 of 3: simulations, truth known."
+    - "So far · Workstream 3 of 3: real sites, truth unknown." → "So far · Method 3 of 3: real sites, truth unknown."
+    - "[+ Unit count taken from the matched records, not assumed.]" → "[+ The number of towns is taken from the matched records.]"
+    - "then GES on [L, F]. Five graphs." → "then GES on [L, F]: five graphs."
+    - "From sites to a graph that holds up ·" → "From sites to a checked graph ·"
+    - "The last stage exists to find out which results depend on those choices." → "The last stage tests which results depend on those choices." (2 places)
+  Slide 41:
+    - "Towns. About 1,600 of them [+, the count taken from the matched records]." → "Towns, about 1,600 of them [+, counted from the matched records]."
+    - "[+ Islands, unreachable pairs, disconnected components.]" → "[+ It accounts for islands, pairs with no route and parts of the network that are not connected.]"
+    - "log(1 + count) [+,] [+ with its limits stated rather than assumed away.]" → "log(1 + count) [+;] [+ its limits are stated.]"
+    - "why here:" → "setting:"
+    - "Also boundary changes, and a transform that is not Gaussian. Town size" → "Further risks: boundary changes and a transform that is not Gaussian. Town size"
+    - "[+ Nothing in this workstream validates the method.]" → "[+ So the application does not validate the method.]"
+  Slides 42 and 43:
+    - "the picture:" → "the setting:"
+    - "[+, and a network threading through them.]" → "[+, and a network that runs through them.]"
+    - "share a border count for nothing unless the network joins them there." → "share a border get no weight unless the network joins them there."
+    - "[+ so a weight is a share rather than a count.]" → "[+ so each weight is a share of its row.]"
+    - "Straight-line distance gives a different W, usually wrong." → "Straight-line distance gives a different W, one that ignores the network."
+    - "in each, the marked pair is a step apart and a long way along the network" → "in each, the marked pair is close in space but far along the network"
+    - "In each picture the two marked sites sit in regions that touch, and nothing runs between them [+: the meander has to be followed round, the strait has to be crossed where the ferry runs, the blood has to go up to the branching point and back down]. The orange trace is the whole route. The dashed line is not one." → "In each drawing, the two marked sites are in regions that touch, but no link joins them directly [+: the route follows the bend of the river, crosses the strait where the ferry runs, or goes up the vessel to the branching point and back down]. The orange line is the whole route; the dashed line is not a route."
+    - "two patches a step apart,,the river has to be followed round" → "two neighbouring patches,,the route follows the river's bend"
+    - "A ferry kilometre counts the same as a road kilometre. No route, no weight." → "A ferry kilometre counts the same as a road kilometre. A pair with no route gets no weight."
+  Slide 44:
+    - "What the application can show" → "The application can show"
+    - "What it cannot show" → "The application cannot show"
+  Slide 7 demo, score-based note:
+    - "Score-based. Each candidate graph gets one number. Nothing is deleted, and nothing is tested: whole graphs are compared." → "Score-based. Each candidate graph gets one number, and whole graphs are compared."
+  Glossary:
+    - "One meaning per symbol, on every screen. A + beside an equation opens it: where it comes from, and each component in full." → "Each symbol has one meaning on every screen. A + beside an equation opens it: the whole equation, and each component in full."
+    - "blocks every path between the two in the picture." → "blocks every path between the two in the graph."
+    - "Completed partially directed acyclic graph. Several graphs can fit the data equally well. The CPDAG draws them as one picture, leaving a line undirected where the direction cannot be decided." → "Completed partially directed acyclic graph. All DAGs with the same independencies, drawn as one graph: an arrow where they agree on the direction, a plain line where they differ."
+    - "The reverse. If the data show two columns as unrelated, it is because the graph separates them, not because two effects cancelled." → "The reverse. If the data show two columns as unrelated, the graph separates them; effects that cancel each other are ruled out."
+    - "its log-likelihood, minus a price for every free parameter." → "its log-likelihood, minus a penalty for every free parameter."
+    - "A score-based procedure: it searches over graphs by that score instead of testing." → "A score-based procedure: it searches over graphs and compares them by that score."
+    - "Effective sample size: how many independent rows the data are really worth." → "Effective sample size: the number of independent rows that would give the same spread."
+    - "how strongly a site follows its neighbours. With one column, Λ is this number. Never a correlation." → "how strongly a site depends on its neighbours. With one column, Λ is this number. It is not a correlation."
+    - "Dim[G]. Six differences:" → "Dim[G]. The differences:"
+    - "the bookthis pagewhy" → "the bookthis pagereason"
+  Sheets: the first entry and the first panel of every equation sheet:
+    - "Where it comes from." → "The whole equation." (26 places)
+    - "Where it comes from" → "The whole equation" (26 places)
+  Sheets: other lines:
+    - "If rows repeat each other, n overstates it." → "If the rows are correlated, n overstates it."
+    - "towns are tied by the road-and-ferry network." → "towns are linked by the road-and-ferry network."
+    - "A fact about the picture." → "A fact about the graph."
+    - "The result is a CPDAG: one picture for all the graphs the data cannot tell apart." → "The result is a CPDAG: one graph for all the DAGs the data cannot tell apart."
+    - "Why an inverse, a minus sign and a square root: rows" → "The inverse, the minus sign and the square root are explained in rows"
+    - "What the zero means." → "Meaning of the zero."
+    - "What to look for." → "The zero in Ω."
+    - "What it is." → "Definition."
+    - "What it is for." → "Role in PC."
+    - "Where odds come in." → "Odds."
+    - "The price of one parameter." → "The penalty for one parameter."
+    - "Number of free parameters. Counts what the extra fit has cost." → "Number of free parameters. Each one adds the penalty once."
+    - "The penalty is not chosen by hand: it is what averaging over the parameters costs." → "The penalty is not chosen by hand: it comes from averaging over the parameters."
+    - "The price grows with n, but slowly." → "The penalty grows with n, but slowly."
+    - "each column held fixed costs one row's worth of evidence." → "each column held fixed removes one degree of freedom."
+    - "Independent draws: the model behind every textbook test." → "Independent draws: the model behind the classical tests."
+    - "Zero elsewhere: no site is tied to another." → "Zero elsewhere: no site depends on another."
+    - "Each shock is normal with the same variance, and no shock is tied to another." → "Each shock is normal with the same variance, and the shocks are independent of each other."
+    - "The next step changes one thing only: the sites start to follow their neighbours." → "The next step changes one thing only: each site now depends on its neighbours."
+    - "What changes when sites follow their neighbours?" → "What changes when each site depends on its neighbours?"
+    - "The neighbours' average. A site is tied to the sites connected to it, not to all sites equally." → "The neighbours' average. Only the sites connected to a site enter its average."
+    - "When sites follow their neighbours, chance often produces" → "When sites depend on their neighbours, chance often produces"
+    - "How many independent rows are the data worth?" → "How many independent rows would give the same spread?"
+    - "When sites follow their neighbours, A_h is close to A_i." → "When sites depend on their neighbours, A_h is close to A_i."
+    - "The target is G, the same in every site; more precisely, its skeleton." → "The target is the skeleton of G, the same in every site."
+    - "Three choices, each standard in spatial econometrics. One change is made here: distance is the shortest route" → "Inverse distance, a band and rows scaled to one are common choices in spatial econometrics (Anselin 1988; LeSage and Pace 2009). Here, distance is the shortest route"
+    - "Small sets first, for two reasons: the test is more reliable, and many edges are gone before the large sets are reached." → "Small sets come first: the test is more reliable with few columns held fixed, and many edges are gone before the large sets are reached."
+  Related-work sheets:
+    - "What is done." → "Method." (6 places)
+    - "What it leaves open." → "Not covered." (6 places)
+    - "Placed inside a learner, it corrects the spread of the test, the factor κ = n/n_eff." → "Placed inside a learner, it corrects for the variance factor κ = n/n_eff of the test."
+    - "This is the target of these works, not a limit of their model." → "That is the aim of these works."
+  Outline sheets:
+    - "The flow." → "Order of the slides." (4 places)
+    - "The flow" → "Order of the slides" (4 places)
+    - "Slide 19. What the two share: both read the data only through the covariance." → "Slide 19. Both read the data only through the covariance."
+    - "The data identify it only up to a set of graphs with the same independencies. That set is written as one graph, the CPDAG: completed partially directed acyclic graph." → "Independencies identify an equivalence class of DAGs, not a unique G. The class is drawn as one graph, the CPDAG: Completed Partially Directed Acyclic Graph."
+    - "Tests, or scores." → "PC uses tests; GES uses scores."
+    - "What goes wrong when the rows are sites?" → "What fails when the rows are sites?"
+    - "Order of the slides. Two quantities: first the spread of the test, then the shift of the covariance. Then what earlier work leaves open." → "Order of the slides. The variance factor of the test, then the shift of the covariance, then what earlier work leaves open."
+    - "Effective sample size and the variance factor κ" → "The variance factor: κ"
+    - "Effective sample size and the variance factor κ" → "The variance factor: κ"
+    - "The covariance shifts: Δ̄" → "The shift of the covariance: Δ̄"
+    - "The covariance shifts: Δ̄" → "The shift of the covariance: Δ̄"
+    - "Slides 21–26. The first, built in six steps:" → "Slides 21–26. The variance factor, built in six steps:"
+    - "Slide 27. Why: correlated rows carry less evidence than independent rows; the effective sample size and the factor κ." → "Slide 27. The reason: correlated rows carry less information than independent rows; the effective sample size and the variance factor κ."
+    - "Slide 28. The second: a spillover" → "Slide 28. The shift: a spillover"
+    - "The rows repeat each other: the spread κ. The covariance shifts: the term Δ̄." → "Correlated rows: the variance factor κ. A shifted covariance: the term Δ̄."
+    - "They are kept apart, because a method can repair one without repairing the other." → "They are treated separately, because a method can correct one without correcting the other."
+    - "Built to be wrong 5% of the time. At ρ = 0.95 it is wrong about 60% of the time." → "The test is built to be wrong 5% of the time; at ρ = 0.95 it is wrong about 60% of the time."
+    - "900 sites do not carry 900 independent pieces of evidence." → "900 such sites carry far less information than 900 independent rows."
+    - "the number of independent rows that the data are worth." → "the number of independent rows that would give the same spread."
+    - "A corrected spread repairs this quantity, not the next one." → "A corrected variance accounts for κ, not for the shift of the next slide."
+    - "For each: what is done, example works, and what it leaves open." → "For each: the method, example works, and what it does not cover."
+    - "Correlated rows widen the spread of r̂ by κ. On L, kappa=1." → "Correlated rows multiply the variance of r̂ by κ. On L, kappa=1."
+    - "Order of the slides. Three workstreams, the real data," → "Order of the slides. The three methods, the real data,"
+    - "Slides 36–37. Three workstreams, and the research question each one answers." → "Slides 36–37. The three methods, and the research question each one answers."
+    - "Then what the application can show, and what it cannot." → "It also lists what the application can show and what it cannot."
+  Checked: no slide runs past the window at 1536 x 730, 1366 x 700, 1280 x 720 or 2048 x 1000; no "+" detail or sheet, when opened, runs past its box (the three sheets flagged as before are the same false alarms: their bodies scroll by design); slides 31, 32 and 35 still do not move on interaction, at eight window sizes; patch_deck.py still changes nothing.
+
+Fifth pass, same day: American spelling; derivations and simulations as just started
+Follows the proposal of 6 December 2026, version 4, where the results for RQ1 and RQ2 are preliminary and in the appendix.
+  - American spelling in the visible text, the tooltips and the text strings of the scripts (analyze, center, centered, centering, defense, factorize, gray, kilometer, modeling, neighbor, standardize). Code and comments are unchanged.
+  - Slides 33 and 34: "What the learner reads (1) ... (2)" becomes "Preliminary results for RQ1 (1) ... (2)"; the label above them, "the answer to RQ1", becomes "preliminary results for RQ1"; their sheets cite "Proposal, Appendices A to C" and "Appendices A and C" (was "Section 4.3; Appendices A and B" and "Section 4.3; Appendix B").
+  - Slide 35: label "5 · Illustrative simulation · preliminary results for RQ2".
+  - Outline: part 4 "...; preliminary results for RQ1", proposal "4, appendix A" (was 4.1–4.3); part 5 "Preliminary results for RQ2: ...", proposal "appendix D" (was 4.4). The sheet of part 4 follows.
+  - Slide 36: "So far · The model, the split and preliminary results for RQ1"; "Written: Appendices A and B of the proposal" becomes "Just started: preliminary results in Appendices A to C of the proposal".
+  - Slide 37: RQ1 expected result "Derived:" becomes "Preliminary, to be checked:"; its sheet cites Table 3 (was Table 5).
+  - Slide 38: "written: Appendices A and B" becomes "started: Appendices B and C ... Preliminary results."; "checked: Every formula quoted" becomes "first check: The main formulas and the quoted numbers"; "essential: Appendices B and C"; the route of the derivations: Appendices B and C.
+  - Slide 45: the derivations "written" becomes "started", with "preliminary results in Appendices A to C; every step still to be checked"; the simulations "a preliminary result"; in the chart the derivations bar is drawn as started (was done, written), and the legend reads "done" (was "done, written"); the sheet cites Table 5 (was Table 7).
+  - Not changed: sfsl, still the name of the package on slide 45 and its chart.
+  Checked: no changed slide runs past the window at 1536 x 730, 1366 x 700, 1280 x 720 or 1920 x 950; no "+" detail or sheet runs past its box (the same three sheets flagged as before); slides 31, 32 and 35 still do not move on interaction; patch_deck.py still changes nothing.

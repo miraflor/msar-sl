@@ -1,0 +1,55 @@
+Changes of 11 December 2026, version 4, to the HTML presentation: a new slide 3, from a table to a graph; the research questions just before the generating model; the problem statement names the variance factor first; a title that stays over the slides on spatial dependence; slide 7 in the colors of the presentation; slide 40 can step back; no compulsive counting
+
+The presentation has 51 slides (was 50): slide 3 is new, and the slide of research questions moved from 3 to 33. The Beamer slides are not changed. The proposal is changed separately (same day, version 2).
+
+Reason: the author asked for the following.
+- Slide 7: orange instead of violet for the distribution form, as in "in general", and no box around the product.
+- A button to go back one round in the animation of slide 40 (was 36).
+- The first slide of Section 3 says that it is the problem statement, with the title "Problem statement: spatial dependence".
+- The research questions just before "The generating model", with "Research questions" as the title.
+- A new slide 3 made from Figure 1 of the proposal: from data, a learner deduces a graph, but it assumes i.i.d. rows; below it, the question of what happens when the rows are not i.i.d., as in space, which the problem statement explores.
+- On the slide of the shift (was 22, now 29): the line "Previously" visible, the box of the right column a little lower, and "not n_eff" in the right column.
+- A large title that stays in the left column over the slides that build spatial dependence, and no "step 1" to "step 6".
+- The variance factor before the shift of the covariance, in the presentation and in the proposal.
+- No compulsive counting.
+- Above the title "Spatial dependence", "Problem statement" in place of "Effects of spatial dependence".
+
+Checked: built from the source without a KaTeX error; no message in the browser console; every slide number in the outline, its sheets and the text points at the slide it names (no mismatch), and each reference in the text was read; the light theme is still the default; patch_deck.py, katex.css, fonts.css and the fonts are unchanged. At 1216 x 691, every slide fits with its "+" details closed except slides 32 and 37 (see the end). With one "+" detail open at a time, no slide spills more than in version 3. No displayed equation is wider than its box at 1216 x 691 or 1536 x 864 at the default size. The title that stays was checked over each of slides 22 to 27 and at the end of that sequence, at 1216 x 691 and 1536 x 864: it covers no card, and it moves away before slide 28. Slide 40: the buttons Previous round, Next round, Play and Start over, the theme switch and a change of window size give no error; Previous round stops at round 0. Slides 3, 21, 22, 24, 27, 28, 29, 33, 35, 38, 44, 45 and 46 were examined as images at 1216 x 691, and slides 3, 7, 21, 22 and 40 also in the dark theme.
+
+New order of the slides (old number in brackets)
+- 3 From a table to a graph (new).
+- 4 to 20 as before.
+- 21 Problem statement: spatial dependence [21, "Spatial dependence: two quantities"].
+- 22 to 27, the slides that build spatial dependence [23 to 28].
+- 28 The variance factor: kappa [29].
+- 29 The shift of the covariance: Delta-bar [22].
+- 30 to 32 as before.
+- 33 Research questions [3].
+- 34 to 51 [33 to 50].
+
+Slide by slide
+- Slide 2, outline: a row for slide 3 ("From a table to a graph"); a row for the research questions (slide 33); Section 3 reads "Problem statement: correlated rows, shifted covariance." The sheets of Sections 3 to 5 follow the new numbers and order.
+- Slide 3 (new), "From a table to a graph", eyebrow "Introduction": Figure 1 of the proposal, redrawn. The table Y (n sites by p columns) goes into a structure learner (PC or GES), marked "assumes i.i.d. rows", which returns a graph over the columns (edges without directions). Lines "given", "returned" and "assumed", then: "The question: what if the rows are not i.i.d.? In space they are not: neighboring sites influence each other. The problem statement, Section 3, explores this case." Source: proposal, Section 1.1, Figure 1.
+- Slide 7: the distribution form (the words in the heading, the conditional distributions, their product, the second line of "in general") is orange; the noise is gray; the equation form stays in ink. No box around the product. Violet is no longer used anywhere.
+- Slide 21: title "Problem statement: spatial dependence"; eyebrow "3 · Effects of spatial dependence · problem statement". The card "1 · The variance factor: kappa" comes first, then "2 · The shift of the covariance: Delta-bar"; in the figure, the variance factor is on the left and the shift on the right.
+- Slides 22 to 27: a title stays in the left column while they pass: "3 · Problem statement · the variance factor", "Spatial dependence", "what it does to the test of two unrelated columns". The labels "step 1" to "step 6" are removed. The cards start lower, so that the title covers none of them.
+- Slide 29 (was 22): moved after the variance factor. The box of the right column is lower, so the line "Previously" shows; "not n_eff: No correction for correlated rows removes it." is in the right column.
+- Recap lines ("Previously") of slides 22 to 30 follow the new order.
+- Slide 33 (was 3): title "Research questions"; eyebrow "3 · Effects of spatial dependence · from the research gap"; recap line "Not settled: how spatial dependence reaches PC and GES, and how much removing it helps."
+- Slide 40 (was 39): button "Previous round", before "Next round". Column A is blue and column C orange (C was green).
+- Slide 41: the line "next: kappa" reads "The variance that the test assumes is also wrong." (was "A second problem: the test is too sure of what it measures.").
+- Slide 44 (was 43): title "Preliminary results for RQ2" (was "Preliminary results for RQ2: graph recovery from three input tables"); the question is on the left under the title; the table is alone in the right column; the note on the exact filters is behind its "+".
+- Slide 48 (was 47): "The check repeats the analysis at a shorter and a longer radius, also fixed in advance." (was "... are the first check"; the band radius is the only check, as slide 36 says).
+
+No compulsive counting: a number that only announces how many items follow is removed, or the items are named.
+- Titles and labels: slide 1 "Quantities measured at the same connected sites" (was "Three quantities ..."); slide 5 "The same shape, in other fields" (was "..., five fields"); slide 8 "The same table for either family" (was "One table, two families of learner"); slide 9 "Variables A, B, C, D" (was "Four variables ..."); slide 15 "A graph and its matrices" (was "One graph, two matrices"); slide 18 "Fit, penalty and score of candidate graphs" (was "... of four graphs"); slide 19 "GES on the columns of the PC example"; slide 35 "The decomposition and the input tables" (was "... the three tables"); slide 38 "from the model to the decisions" (was "four steps"); slide 43 "Organized as in Morris et al. (2019)." (was "In five parts, ..."); slide 44 "A grid of 900 sites", "spillover matrix", "A learner on the input tables"; slide 45 "Decompose each column into a field part and a local part", "PC and GES on Y and on L; as an exploratory analysis, GES on [L,F]." (without "five graphs"), "The check of the band radius" (was "One check: the band radius"), and its animation without "four stages", "of 4" and "five graphs"; slide 46 "The table · illustrative rows" (was "One field, one table ..."); slide 47 "Spaces and their networks" (was "Three spaces, three networks"); slide 49 "The variance factor kappa and the shift Delta-bar, derived step by step" (was "The two quantities, ..."); slide 50 "PC and GES on Y, L and [L,F]"; slides 37 and 45 "at every radius tested" (was "at all three radii"); slide 37 "PC and GES on one real table." (was "Five graphs on one real table, the fifth exploratory.").
+- Eyebrows of the methodology: "5 · Methodology · derivations", "· simulations" and "· real data" (were "01 of 03", "02 of 03" and "03 of 03").
+- Recap lines: none starts with a count ("Two kinds of learner", "Six strategies", "Method 1 of 3", "Three contributions" and similar are gone); each names what it summarizes.
+- Sheets: "The tables built from it", "A condition for each direction", "The edges A–D and C–D are removed; A–B, B–C and B–D are left", "The possible arrangements", "From the columns to r_jk|S", "Only the entries of the pair are used", "Read the entries", "Only the entries K_jk, K_jj, K_kk are needed", "How is the table decomposed?", and the outline sheets.
+- Kept: numbers that carry content (900 sites, the six edges of four columns, the 543 graphs of four columns, the size of a worked example) and the labels "1 ·" and "2 ·" of slide 21.
+
+Not changed, waiting for the author's decision
+- Section 3 is still called "Effects of spatial dependence" on slides 21 and 28 to 33, in the outline and in its sheet; only the title that stays over slides 22 to 27 says "Problem statement".
+- The preliminary results for RQ1 (slides 39 to 42) still treat the shift before the variance factor.
+- At 1216 x 691 with every "+" closed, slide 32, Research gap, is 20 pixels too tall and slide 37, Questions, methods, expected results, 80 pixels; "Previously" is hidden on slides 30 and 32 because it would cover the slide. With a "+" detail open, slides 28, 30, 37, 43 and 50 spill by 17 to 103 pixels. All of these were the same in version 3.
+- The corrections from the review of the bibliography, now in the proposal of 11 December 2026, are not in this presentation.

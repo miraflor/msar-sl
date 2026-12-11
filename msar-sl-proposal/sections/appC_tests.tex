@@ -1,0 +1,264 @@
+%######################################################################
+\section{\texorpdfstring{Effect of spatial dependence on Fisher's $z$-test and the BIC \mbox{(preliminary results for RQ1)}}{Effect of spatial dependence on Fisher's z-test and the BIC (preliminary results for RQ1)}}\label{app:tests}
+%######################################################################
+
+This appendix continues from Appendix~\ref{app:cov}: for large $n$ the learners read $M_Y=\SigG+\bar\Delta$ from the original columns and $M_L=\SigG$ from the local parts, and the rows of $Y$ can be correlated. It derives what this does to one test of PC and to one score change of GES \citep{Spirtes2000,Chickering2002}. Partial correlations, Fisher's $z$-test and the BIC are defined in Section~\ref{sec:learning}. The notation and the assumptions are those of Sections~\ref{sec:ap-notation} and~\ref{sec:ap-assumptions}.
+
+%======================================================================
+\subsection{Purpose and outline}\label{sec:ap-outline-tests}
+%======================================================================
+
+\textbf{The question.} How can one test, or one comparison of scores, give an answer that is not the answer of the graph inside a site? Both learners decide with the sample partial correlation $\hat r$ of two columns: the test rejects independence, for the set of columns that it holds fixed, and the score favors adding a parent, when $\hat r$ is far enough from zero. Where the graph gives no dependence between two columns (a zero partial correlation in $\SigG$), $\hat r$ should be close to zero, and the test expects it to have center zero and variance $1/n$. Figure~\ref{fig:rhat} shows the two ways in which the original columns can differ from this: the shift can move the center, and correlated rows can change the variance. The right panel shows the special case that is derived below, in which the variance is larger.
+
+% ---- figure: rhat (begin) ----
+\par\medskip
+\noindent\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize,x=0.29cm,y=5.4cm]
+% the axis, the two limits of the test and their labels: the same in the three panels
+\def\axis{%
+  \draw[->,color=ink2] (-7.4,0) -- (7.7,0) node[right,inner sep=1pt,color=muted] {$\hat r$};
+  \draw[dashed,ink2] (-1.96,0) -- (-1.96,0.45); \draw[dashed,ink2] (1.96,0) -- (1.96,0.45);
+  \node[anchor=south,inner sep=1.5pt,color=ink2] at (-2.5,0.45) {$-\zeta/\!\sqrt n$};
+  \node[anchor=south,inner sep=1.5pt,color=ink2] at (2.3,0.45) {$\zeta/\!\sqrt n$};
+  \draw[ink2] (0,0) -- (0,-0.012);
+  \node[anchor=north,inner sep=1.5pt,color=ink2] at (0,-0.012) {$0$};}
+% ---------- what the test assumes
+\begin{scope}
+\node[font=\scriptsize\bfseries] at (0,0.63) {What the test assumes};
+\fill[black!35] (1.96,0) -- plot[domain=1.96:7.2,samples=40] (\x,{0.39894*exp(-(\x*\x)/2)}) -- (7.2,0) -- cycle;
+\fill[black!35] (-7.2,0) -- plot[domain=-7.2:-1.96,samples=40] (\x,{0.39894*exp(-(\x*\x)/2)}) -- (-1.96,0) -- cycle;
+\draw[thick,black] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-(\x*\x)/2)});
+\axis
+\node[align=flush center,text width=4.6cm,anchor=north] at (0,-0.075) {center $0$, variance $1/n$\\ outside the limits: $\alpha$};
+\end{scope}
+% ---------- the shift
+\begin{scope}[xshift=5.45cm]
+\node[font=\scriptsize\bfseries] at (0,0.63) {1. The shift moves the center};
+\fill[black!35] (1.96,0) -- plot[domain=1.96:7.2,samples=80] (\x,{0.39894*exp(-((\x-4.4)*(\x-4.4))/2)}) -- (7.2,0) -- cycle;
+\draw[black!45,densely dashed] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-(\x*\x)/2)});
+\draw[thick,black] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-((\x-4.4)*(\x-4.4))/2)});
+\axis
+\draw[ink2] (4.4,0) -- (4.4,-0.012);
+\node[anchor=north,inner sep=1.5pt,color=ink2] at (4.4,-0.012) {$r$};
+\node[align=flush center,text width=4.6cm,anchor=north] at (0,-0.075) {center $r\neq0$\\ outside the limits: tends to one as $n$ grows};
+\end{scope}
+% ---------- the correlated rows
+\begin{scope}[xshift=10.9cm]
+\node[font=\scriptsize\bfseries] at (0,0.63) {2. Correlated rows add variance};
+\fill[black!35] (1.96,0) -- plot[domain=1.96:7.2,samples=60] (\x,{0.13904*exp(-(\x*\x)/16.466)}) -- (7.2,0) -- cycle;
+\fill[black!35] (-7.2,0) -- plot[domain=-7.2:-1.96,samples=60] (\x,{0.13904*exp(-(\x*\x)/16.466)}) -- (-1.96,0) -- cycle;
+\draw[black!45,densely dashed] plot[domain=-7.2:7.2,samples=160] (\x,{0.39894*exp(-(\x*\x)/2)});
+\draw[thick,black] plot[domain=-7.2:7.2,samples=160] (\x,{0.13904*exp(-(\x*\x)/16.466)});
+\axis
+\node[align=flush center,text width=4.6cm,anchor=north] at (0,-0.075) {center $0$, variance $\kappa/n$\\ outside the limits: $2\bigl(1-\Phi(\zeta/\sqrt\kappa)\bigr)$};
+\end{scope}
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{The sample partial correlation $\hat r$ of two columns for which the graph gives no dependence (a zero partial correlation in $\SigG$), and the limits $\pm\zeta/\sqrt n$ of Fisher's $z$-test (step~\ref{st:c-fisherrule}). The test rejects when $\hat r$ is outside the limits; the gray area is the probability of this. Left: what the test assumes, and what holds for the local parts. Middle: from the original columns, where the shift $\bar\Delta$ removes the zero. Right: from the original columns, with correlated rows alone, in the special case of two independent columns and no column held fixed; drawn to scale for $\kappa=8.2$, where 49\% of the area is outside the limits. The dashed curve repeats the left panel. For the BIC the limits are $\pm\sqrt{\ln n/n}$ (step~\ref{st:c-bicrule}).}
+\label{fig:rhat}
+\end{minipage}
+\par\medskip
+% ---- figure: rhat (end) ----
+
+\textbf{The steps.}
+\begin{enumerate}[nosep]
+  \item \textbf{One number for both learners} (steps~\ref{st:c-fisher} to~\ref{st:c-bicrule}). Both decide with the sample partial correlation $\hat r$. Fisher's $z$-test rejects independence when about $n\hat r^{2}>\zeta^{2}$; the BIC adds a parent when about $n\hat r^{2}>\ln n$.
+  \item \textbf{The shift} (steps~\ref{st:c-settle} to~\ref{st:c-multiple}). From $Y$, $\hat r$ is close to a partial correlation of $\SigG+\bar\Delta$. Where the graph has a zero and the shift removes it, $n\hat r^{2}$ grows with $n$ and exceeds both thresholds.
+  \item \textbf{The correlated rows} (steps~\ref{st:c-special} to~\ref{st:c-bicdep}). In a special case with a true zero, the variance of $\hat r$ is approximately $\kappa/n$, which can differ from the $1/n$ that the test assumes, and the test rejects with a probability that is not its level.
+  \item \textbf{Scope} (Section~\ref{sec:ap-scope}): what these results do not say about the whole graph.
+\end{enumerate}
+
+%======================================================================
+\Needspace{8\baselineskip}
+\subsection{Both learners decide with the sample partial correlation}\label{sec:ap-rules}
+%======================================================================
+
+\dstep\label{st:c-fisher} Fisher's $z$-test (equation~\eqref{eq:fisher}) rejects independence between columns $j$ and $k$, for a set $S$ of columns held fixed, when the inequality below holds. Here $\hat r$ is the sample partial correlation $\hat r_{jk\mid S}$, and $\zeta$ is the critical value of the level $\alpha$: the number that a standard normal variable exceeds in absolute value with probability $\alpha$; $\zeta=1.96$ for $\alpha=0.05$.
+\[
+\sqrt{n-|S|-3}\;|z| > \zeta, \qquad z=\tfrac12\ln\frac{1+\hat r}{1-\hat r}
+\]
+
+\dstep\label{st:c-fisherrule} For a small $\hat r$, $z$ is close to $\hat r$, because $z=\hat r+\hat r^{3}/3+\cdots$. For a large $n$, $n-|S|-3$ is close to $n$. Square both sides. Approximately, the test rejects independence when
+\[
+n\,\hat r^{2} > \zeta^{2}
+\]
+
+\dstep The BIC (Section~\ref{sec:ges}). Up to a constant that is the same for every graph, the part of the score that belongs to column $j$ is $-\frac n2\ln\hat\sigma^{2}_{j\mid\pa(j)}$, minus $\frac12\ln n$ for each parent of $j$; $\hat\sigma^{2}_{j\mid\pa(j)}$ is the residual variance of column $j$ regressed on its parents, and $\ln$ is the natural logarithm, written $\log$ in equation~\eqref{eq:bic}. Adding one parent $m$ changes only this part. Before and after:
+\[
+-\frac n2\ln\hat\sigma^{2}_{j\mid\pa(j)}
+\qquad\text{and}\qquad
+-\frac n2\ln\hat\sigma^{2}_{j\mid\pa(j)\cup\{m\}}-\frac12\ln n
+\]
+
+\dstep Subtract the first from the second. The difference of two logarithms is the logarithm of the ratio. Definition: $\Delta\BIC$ is the change of the score.
+\[
+\Delta\BIC = \frac n2\ln\frac{\hat\sigma^{2}_{j\mid\pa(j)}}{\hat\sigma^{2}_{j\mid\pa(j)\cup\{m\}}}-\frac12\ln n
+\]
+
+\dstep\label{st:c-regress} Known result for regressions: adding the column $m$ to the regression of column $j$ multiplies the residual variance by $1-\hat r^{2}$, where $\hat r=\hat r_{jm\mid\pa(j)}$ is the sample partial correlation of $j$ and $m$ given the parents that $j$ already has. It is the formula for adding one column to the set held fixed \citep[Section~2.5]{Anderson2003}, used for the variance of column $j$ in the sample covariance. With no parent yet, it is the fact that a regression on one column leaves the share $1-\hat r^{2}$ of the variance.
+\[
+\hat\sigma^{2}_{j\mid\pa(j)\cup\{m\}} = \hat\sigma^{2}_{j\mid\pa(j)}\left(1-\hat r^{2}\right)
+\]
+
+\textbf{Why this result holds.} Remove the parents first. Let $u_i$ be what is left of column $j$ at site $i$ after its regression on the parents that it already has, and $v_i$ what is left of column $m$ after its regression on the same parents. A bar is an average over the $n$ sites, so $\overline{u^{2}}$ is the residual variance $\hat\sigma^{2}_{j\mid\pa(j)}$. The sample partial correlation of $j$ and $m$ is the ordinary correlation of $u$ and $v$:
+\[
+\hat r=\frac{\overline{uv}}{\sqrt{\overline{u^{2}}\cdot\overline{v^{2}}}}
+\]
+A regression of column $j$ on the parents and on $m$ leaves the same residual as a regression of $u$ on $v$ alone; this is a known property of regressions. The coefficient of that regression is $b=\overline{uv}/\overline{v^{2}}$, and its residual is $u-bv$. Expand the square and take the average:
+\begin{align*}
+\overline{(u-bv)^{2}}&=\overline{u^{2}}-2b\,\overline{uv}+b^{2}\,\overline{v^{2}}\\
+&=\overline{u^{2}}-\frac{\overline{uv}^{\,2}}{\overline{v^{2}}}\\
+&=\overline{u^{2}}\left(1-\hat r^{2}\right)
+\end{align*}
+The left side is the residual variance after the parent is added, $\hat\sigma^{2}_{j\mid\pa(j)\cup\{m\}}$: it is the residual variance before, times $1-\hat r^{2}$.
+
+\dstep\label{st:c-dbic} Put this into the ratio, and use $\ln(1/x)=-\ln x$.
+\[
+\Delta\BIC = -\frac n2\ln\left(1-\hat r^{2}\right)-\frac12\ln n
+\]
+
+\dstep\label{st:c-bicrule} The score rises when $\Delta\BIC>0$. For a small $\hat r$, $-\ln(1-\hat r^{2})$ is close to $\hat r^{2}$. Multiply by $2$. Approximately, the BIC favors the parent when
+\[
+n\,\hat r^{2} > \ln n
+\]
+
+Both rules use the same number, $n\hat r^{2}$. Fisher's $z$-test compares it with the fixed number $\zeta^{2}$; the BIC compares it with $\ln n$, which grows with $n$.
+
+%======================================================================
+\subsection{The shift}\label{sec:ap-pcor}
+%======================================================================
+
+\dstep\label{st:c-settle} Write $r_{jk\mid S}(\Sigma)$ for the partial correlation of equation~\eqref{eq:pcor} computed from a covariance matrix $\Sigma$. By \textbf{Large samples}, the sample covariance of $Y$ is close to $M_Y$ and that of $L$ is close to $M_L$ (Appendix~\ref{app:cov}). The learner computes $\hat r$ by the same equation, with the sample covariance in place of $\Sigma$: it takes the rows and columns of $j$, $k$ and $S$, inverts this smaller matrix, and calls the inverse $K$.
+\[
+\hat r_{jk\mid S}=\frac{-K_{jk}}{\sqrt{K_{jj}K_{kk}}}
+\]
+The same computation on $M_Y$ or on $M_L$ gives the value that $\hat r$ is close to: by \textbf{Large samples}, a small error in the covariance gives a small error in the partial correlation.
+\[
+\text{from } Y:\ \ \hat r_{jk\mid S}\approx r_{jk\mid S}(\SigG+\bar\Delta),
+\qquad
+\text{from } L:\ \ \hat r_{jk\mid S}\approx r_{jk\mid S}(\SigG)
+\]
+
+\dstep\label{st:c-shiftY} Take columns $j$, $k$ and a set $S$ for which the graph gives no dependence, $r_{jk\mid S}(\SigG)=0$, but the shift gives $r_{jk\mid S}(\SigG+\bar\Delta)=r\neq0$. $W$ changes with $n$, so $r$ can change with $n$; suppose that it stays away from zero. From $Y$, $\hat r$ is close to $r$, so it also stays away from zero, with probability tending to one. $n\hat r^{2}$ then grows in proportion to $n$: it exceeds the fixed number $\zeta^{2}$, and it exceeds $\ln n$, which grows more slowly than $n$. The exact rules of steps~\ref{st:c-fisher} and~\ref{st:c-dbic} give the same conclusion, because $|z|\ge|\hat r|$, $-\ln(1-\hat r^{2})\ge\hat r^{2}$, and $n-|S|-3$ grows like $n$.
+\[
+\text{from } Y:\quad \Pr\left(n\hat r^{2}>\zeta^{2}\right)\to1, \qquad \Pr\left(n\hat r^{2}>\ln n\right)\to1
+\]
+
+\dstep\label{st:c-shiftL} From $L$, the partial correlation is zero and the rows are independent. The test then rejects with probability approaching $\alpha$, its level (Section~\ref{sec:pc}). $n\hat r^{2}$ is approximately the square of a standard normal variable, which does not grow with $n$, while $\ln n$ grows.
+\[
+\text{from } L:\quad \Pr\left(n\hat r^{2}>\zeta^{2}\right)\to\alpha, \qquad \Pr\left(n\hat r^{2}>\ln n\right)\to0
+\]
+
+\dstep\label{st:c-multiple} A case in which the shift moves no partial correlation: $\Lambda=\rho I$, where $M_Y=s\,\SigG$ with $s>0$ (step~\ref{st:b-rhoI} of Appendix~\ref{app:cov}). The inverse of $s$ times a matrix is $1/s$ times its inverse. So every entry of the matrix $K$ of equation~\eqref{eq:pcor} is divided by $s$, and $s$ cancels.
+\[
+r_{jk\mid S}(s\,\SigG) = \frac{-K_{jk}/s}{\sqrt{(K_{jj}/s)\,(K_{kk}/s)}} = \frac{-K_{jk}}{\sqrt{K_{jj}\,K_{kk}}} = r_{jk\mid S}(\SigG)
+\]
+
+In this case the shift changes no partial correlation; the correlated rows can still change the variance of $\hat r$.
+
+%======================================================================
+\Needspace{8\baselineskip}
+\subsection{The correlated rows}\label{sec:ap-rows}
+%======================================================================
+
+The test and the score treat the rows as independent draws (Sections~\ref{sec:pc} and~\ref{sec:ges}). The rows of $L$ are independent; the rows of $Y$ need not be.
+
+\dstep\label{st:c-special} To see this effect alone, take the \textbf{Special case for correlated rows}: no column is held fixed, the shocks of columns $j$ and $k$ are uncorrelated and normal, and $\Lambda$ is diagonal, with $\lambda_j$ the spillover of column $j$ on itself. Multiplying $E^{*}$ on the right by a diagonal matrix multiplies each column by its diagonal entry. So column $j$ of $Y=\sum_t W^{t}E^{*}\Lambda^{t}$ contains only column $j$ of $E^{*}$. Write $y_j$ and $e_j$ for these two columns: lists of $n$ values, one for each site.
+\[
+y_j = \sum_{t=0}^{\infty}\lambda_j^{\,t}\,W^{t}e_j = G_j\,e_j,
+\qquad G_j=\sum_{t=0}^{\infty}\lambda_j^{\,t}\,W^{t}
+\]
+
+\dstep\label{st:c-indep} Column $j$ contains only the shocks of column $j$, and column $k$ only the shocks of column $k$. These shocks are uncorrelated and normal, so they are independent. The two columns are therefore independent, and their true correlation is zero. For any two sites $i$ and $i'$:
+\[
+\E[y_{ij}\,y_{i'k}] = \E[y_{ij}]\;\E[y_{i'k}] = 0
+\]
+
+\dstep\label{st:c-cov} The covariance of column $j$ between the sites is an $n\times n$ matrix: its entry $(i,i')$ is the covariance of $y_{ij}$ and $y_{i'j}$. By \textbf{Shocks}, the shocks of column $j$ have the variance $[\SigG]_{jj}$ at every site and are uncorrelated between sites, so $\E[e_je_j^{\top}]=[\SigG]_{jj}\,I$. Write $y_j=G_je_j$ twice; the transpose of $G_je_j$ is $e_j^{\top}G_j^{\top}$, and the fixed matrix $G_j$ moves outside the expectation.
+\[
+\E\!\left[y_jy_j^{\top}\right] = G_j\,\E\!\left[e_je_j^{\top}\right]G_j^{\top} = [\SigG]_{jj}\;G_jG_j^{\top}
+\]
+
+When $\lambda_j\neq0$ this matrix can have nonzero off-diagonal entries: the values of the column at different sites can be correlated. For the local parts, $\ell_j=e_j$ and the matrix is $[\SigG]_{jj}\,I$.
+
+\dstep\label{st:c-R} Divide this matrix by the average of its diagonal entries, which is the average variance of the column over the sites. Definition: the result is $R_j$, the matrix of formula~\eqref{eq:neff}.
+\[
+R_j = \frac{n\;G_jG_j^{\top}}{\tr\!\left(G_jG_j^{\top}\right)}
+\]
+
+For the local parts, $R_j=I$.
+
+\dstep\label{st:c-rhat} The sample correlation, to first order: the largest part of its error is kept and smaller parts are dropped. With no column held fixed, $\hat r$ is the average product of the two columns, with the means subtracted, divided by the two standard deviations. A bar is the mean of a column:
+\[
+\hat r=\frac{\frac1n\sum_i y_{ij}\,y_{ik}-\bar y_j\,\bar y_k}
+{\sqrt{\bigl(\frac1n\sum_i y_{ij}^{2}-\bar y_j^{\,2}\bigr)\bigl(\frac1n\sum_i y_{ik}^{2}-\bar y_k^{\,2}\bigr)}}
+\]
+Three simplifications are made for large $n$. Each column mean is an average of $n$ values with mean zero, and by \textbf{Bounded dependence} its size is of the order of $1/\sqrt n$; the products and the squares of the means are then of the order of $1/n$, and they are dropped. The average product $\frac1n\sum_i y_{ij}\,y_{ik}$ has mean zero (step~\ref{st:c-indep}) and is itself of the order of $1/\sqrt n$, so it is kept. Each average of squares is replaced by the value that it is close to, the average variance of its column, which stays above a positive number; write $v_j$ and $v_k$ for the two average variances (\textbf{Large samples}). This is a first-order argument; it is not a complete proof.
+\[
+\hat r \approx \frac{\frac1n\sum_{i} y_{ij}\,y_{ik}}{\sqrt{v_j\,v_k}}
+\]
+
+\dstep\label{st:c-var} \textbf{The variance of the numerator.} Start with a known rule for two random variables $q_1$ and $q_2$:
+\[
+\Var(q_1+q_2)=\Var(q_1)+\Var(q_2)+2\,\Cov(q_1,q_2)
+\]
+For $n$ random variables the same rule gives the sum of the covariances of all pairs $(i,i')$. A pair with $i'=i$ gives a variance, and every other pair appears twice, as $(i,i')$ and as $(i',i)$:
+\[
+\Var\Bigl(\sum_i q_i\Bigr)=\sum_i\sum_{i'}\Cov(q_i,q_{i'})
+\]
+Now let $q_i=y_{ij}\,y_{ik}$, the product of the two columns at site $i$. By step~\ref{st:c-indep}, $\E[q_i]=0$, so the covariance of two of these products is the expectation of their product:
+\begin{align*}
+\Cov(q_i,q_{i'})&=\E[q_i\,q_{i'}]-\E[q_i]\,\E[q_{i'}]\\
+ &=\E[y_{ij}\,y_{ik}\,y_{i'j}\,y_{i'k}]\\
+ &=\E[y_{ij}\,y_{i'j}]\;\E[y_{ik}\,y_{i'k}]
+\end{align*}
+The last line uses that the whole of column $j$ is independent of the whole of column $k$ (step~\ref{st:c-indep}). It does not use independence between sites: inside each column, the sites can be correlated. Last, $\hat r$ is the sum of the $q_i$ times the fixed number $1/(n\sqrt{v_j\,v_k})$, and a fixed factor leaves a variance as its square:
+\[
+\Var(\hat r) \approx \frac{1}{n^{2}\,v_j\,v_k}\sum_{i}\sum_{i'}\E[y_{ij}\,y_{i'j}]\;\E[y_{ik}\,y_{i'k}]
+\]
+
+\dstep\label{st:c-trace} By steps~\ref{st:c-cov} and~\ref{st:c-R}, $\E[y_{ij}\,y_{i'j}]/v_j$ is entry $(i,i')$ of $R_j$, and the same holds for column $k$. The last equality is a fact about the trace: entry $(i,i)$ of the product $R_jR_k$ is $\sum_{i'}[R_j]_{ii'}[R_k]_{i'i}$, where $[R_k]_{i'i}=[R_k]_{ii'}$ because $R_k$ is symmetric, and the trace adds these entries over $i$. The result is formula~\eqref{eq:neff}, the approximation of \citet{Clifford1989}.
+\[
+\Var(\hat r) \approx \frac{1}{n^{2}}\sum_{i}\sum_{i'}[R_j]_{ii'}\,[R_k]_{ii'} = \frac{\tr(R_jR_k)}{n^{2}}
+\]
+
+\dstep\label{st:c-kappa} The test assumes the variance $1/n$. Definition: the variance factor $\kappa$ is $\tr(R_jR_k)/n$. By step~\ref{st:c-trace} it is, to first order, the variance of $\hat r$ divided by $1/n$. The effective sample size $n_{\mathrm{eff}}=n/\kappa$ is the number of independent rows that would give about the same variance.
+\[
+\kappa = \frac{\tr(R_jR_k)}{n}\approx n\,\Var(\hat r),
+\qquad n_{\mathrm{eff}}=\frac{n}{\kappa}\approx\frac{1}{\Var(\hat r)}
+\]
+
+For the local parts, $R_j=R_k=I$, so $\kappa=\tr(I)/n=1$ and $n_{\mathrm{eff}}=n$.
+
+\dstep\label{st:c-reject} By \textbf{Normal limit}, $\sqrt n\,\hat r$ is approximately normal. Its mean is zero and its variance is $\kappa$, so it is $\sqrt\kappa$ times a standard normal variable $Z$. Put this into the rule $n\hat r^{2}>\zeta^{2}$ of step~\ref{st:c-fisherrule}; $\Phi$ is the distribution function of $Z$.
+\[
+\Pr\left(n\hat r^{2}>\zeta^{2}\right) \approx \Pr\left(\kappa Z^{2}>\zeta^{2}\right) = \Pr\left(|Z|>\frac{\zeta}{\sqrt\kappa}\right) = 2\left(1-\Phi\!\left(\frac{\zeta}{\sqrt\kappa}\right)\right)
+\]
+
+With $\kappa=1$ this probability is $\alpha$, the level of the test. With $\kappa>1$ it is more than $\alpha$: the test finds a dependence between unrelated columns too often.
+
+\dstep\label{st:c-bicdep} The same with the rule $n\hat r^{2}>\ln n$ of step~\ref{st:c-bicrule} for the BIC: the probability that a parent that is not needed raises the score.
+\[
+\Pr\left(n\hat r^{2}>\ln n\right) \approx \Pr\left(\kappa Z^{2}>\ln n\right) = 2\left(1-\Phi\!\left(\sqrt{\frac{\ln n}{\kappa}}\right)\right)
+\]
+
+This is a normal approximation: the threshold $\ln n$ grows with $n$, and a normal limit alone does not give its accuracy there.
+
+\textbf{The size of $\kappa$.} $\tr(R_jR_k)$ adds, over all pairs of sites, the product of the dependence of column $j$ between the two sites and the dependence of column $k$ between the same two sites. When the weights are non-negative and both spillovers are positive, every product is non-negative, and with equal variances at all sites, $\kappa\ge1$; $\kappa>1$ as soon as one of these products is positive for two different sites. When one column is alike over pairs of sites where the other alternates, products are negative and $\kappa$ can be below one (Section~\ref{sec:lit-tests}).
+
+The numbers for the grid of the running example are in Appendix~\ref{app:rq1}.
+
+%======================================================================
+\subsection{Scope of these results}\label{sec:ap-scope}
+%======================================================================
+
+The results above concern one test and one score change. For the graph returned by each algorithm:
+
+\begin{itemize}[nosep]
+  \item \textbf{PC.} PC removes the edge between $j$ and $k$ if the test does not reject independence for at least one conditioning set that it tries. The shift therefore keeps the edge in the original columns only if $r_{jk\mid S}(\SigG+\bar\Delta)\neq0$ for every set $S$ that PC tests; this is a statement about all such $S$, not about one.
+  \item \textbf{GES.} In its forward phase GES makes, at each step, the edge addition with the largest score increase; in its backward phase it makes edge deletions in the same way; it stops when no move increases the score \citep{Chickering2002}. A positive $\Delta\BIC$ makes an addition available; whether GES makes it depends on the other available moves.
+  \item \textbf{Consistency results.} The standard guarantees that PC \citep{Spirtes2000,Kalisch2007} and GES \citep{Chickering2002} recover a graph need further conditions, on the independence of the rows and on the graph. For the local parts, the rows are independent and faithfulness concerns $\SigG$; with a test level that stays fixed as $n$ grows, the tests of PC alone still do not guarantee that the graph is recovered. For the original columns, the rows can be correlated and $\SigG+\bar\Delta$ need not be faithful to any directed acyclic graph, so the standard guarantees cannot be used for them directly.
+  \item \textbf{The likelihood.} The BIC adds the rows as if they were independent. For the original columns this likelihood leaves out the correlation between rows; the factor $\kappa$ describes the effect on the variance for one decision, approximately and in the special case only.
+\end{itemize}
+
+Table~\ref{tab:quantities} of Appendix~\ref{app:rq1} summarizes the results of the two appendices.

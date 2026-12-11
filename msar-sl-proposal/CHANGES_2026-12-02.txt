@@ -1,0 +1,150 @@
+Changes of 2 December 2026, after the independent review of 1 December 2026
+
+Only the review points accepted in the discussion of that review are applied. Each change is listed with its place in the proposal.
+
+Abstract
+- The first effect leaves the graph unchanged "on its own"; the two effects can occur together.
+- The second effect changes the zero partial correlations of the population covariance.
+- To first order, estimating the filters does not change the tests on the local parts (Proposition 3(iii)).
+- With a field action, the local parts "can" give a false edge (was: "also give").
+
+Section 1
+- Effect 1 leaves the graph unchanged on its own; the two effects can occur together.
+- Scope: the route through the full spatial coefficient matrix Pi is named and kept outside the scope.
+
+Section 2
+- Markov equivalence: same skeleton and same unshielded colliders (was: same colliders).
+- PC removes an edge when a test does not reject a zero partial correlation (was: "when a test accepts").
+
+Section 3
+- Strategy 6: its published graph has no directions; this is the target of those works, not a limit of their model.
+- Section 3.5: by Lemma 1(iii) the innovations of the full system have covariance Sigma_G in all three cases; why the thesis studies the per-column route (Pi has p^2 entries, 5,184 for 72 columns; identification conditions; common practice).
+- Research gap: the same correction for strategy 6.
+
+Section 4
+- Definition 1: gamma_jk is set to zero when rho_k = 0.
+- Lemma 1(ii): the equivalence holds with that convention; without it the condition is rho_k gamma_jk = 0.
+- Section 4.3: with a field action the per-column model is misspecified and its estimate settles at another value (was: "biased"); the sentence on unbiased filters is replaced by a statement on correct specification.
+- Section 4.4: centring changes the traces; the grid examples are unchanged (kappa_A 0.4789 centred, 0.4889 uncentred); on a 2 x 2 grid the centred kappa_A is negative. The oracle learner reads the zero partial correlations of N(0, M_T), not the conditional independences of a row from a random site.
+- Definition 5: the two effects can occur together; a moved graph can change the skeleton or only the directions; for [L,F] the target columns are the local parts.
+- After Definition 5: the direction of the calibration error depends on the covariance (n/n_eff >= 1 in case 1; factor 0.16 for strengths 0.9 and -0.9).
+- Proposition 2: n_eff <= n; status: the BIC comparison stays consistent but slowly (0.29 at 10,000 sites, 0.19 at one million).
+- Proposition 3(iii): to first order the error of an estimated filter only rescales the columns, so partial correlations change at order 1/n and Fisher's test keeps its null distribution; status updated.
+- Example 2(i): dependence given l_B for every gamma != 0; the skeleton keeps the false edge except at gamma = -beta' beta sigma_A^2 / kappa_A, where oracle PC orients a false collider; values at gamma = -1.309 added.
+- Open questions 4 and 5, Table 4 and Section 4.7 updated to match.
+
+Section 5
+- Table 6: calibration "generally" fails; in case 1 too many edges.
+- Workstream 1: Proposition 3(iii) with explicit remainder bounds and covariates.
+- Performance measures: calibration measured on true zeros (j, k, S) fixed in advance, tested outside the search.
+- Equation (21), the weights: i != h, 0 < d_ih <= d_max, empty rows stay empty; zero distances between different towns are data errors.
+- Four checks: new paragraph "Comparing resolutions" (a fixed mapping between 18, 36 and 72 columns); "What is reported" updated.
+
+Section 6
+- Limitations: estimated filters are misspecified when a field part acts (was: biased).
+- Work done: Proposition 3(iii) to first order.
+
+Appendix A
+- A.1: the proof of Lemma 1(ii) with the convention.
+- A.4: n_eff <= n by the Cauchy-Schwarz inequality; the BIC probability falls slowly with n.
+- A.6: the first-order derivation of Proposition 3(iii), and a simulation check (script estimated_filter_check.py).
+- A.7: the value of gamma where the marginal covariance is zero, and the false collider there.
+
+Appendix B
+- Estimated filters: same rates to first order when Gamma = 0; misspecified models in case 3.
+- Run sheet note: the cancelling value of gamma.
+- Table 10: the aggregation check uses a fixed mapping.
+
+Appendix C
+- New entries: Pi and E*; a_j and D_n; oracle learner; unshielded collider.
+
+Checks
+- review_checks.py: values added in this revision.
+- estimated_filter_check.py: the simulation of Appendix A.6 (needs scipy).
+
+
+Second set of changes, 2 December 2026: alignment with the HTML presentation
+=============================================================================
+The HTML presentation is now the reference. The paper keeps its own chapters; its content was aligned with the presentation.
+
+Research questions
+- Labelled RQ1, RQ2, RQ3 everywhere (were: Question 1, 2, 3). Appendix D lists the labels.
+
+Draft calculations moved to an appendix
+- New Appendix A, "Draft calculations": Lemma 1 (with its reading), Lemma 2 and the misspecification of the per-column model,
+  the check with centred columns, Propositions 1-3, Examples 1-2, the ring example (sufficient, not necessary),
+  Attempted proposition 1, the open questions, the status table, and the evidence in samples (ring table).
+  Statements, numbers and status are unchanged; theorem numbers are unchanged.
+- The former Appendix A is now Appendix B, "Derivations of the draft calculations". The run sheet is Appendix C, the symbols Appendix D.
+
+Section 1
+- Problem statement: the spillover of effect 2 written for one site, equation (1) (as in the presentation).
+- Figure 2 caption and objectives: RQ labels.
+
+Section 4
+- Opening paragraph: what the section contains, and where the draft calculations are.
+- 4.1: three examples of sites that are near on a map and far along the network.
+- 4.2: Lemma 1 replaced by a paragraph that states the condition theta_jk = -rho_k beta_jk for all j != k, equation (15).
+- 4.4: Lemma 2 replaced by one paragraph; the ring estimates 0.810 and 0.922 kept, details moved to Appendix A.2.
+- 4.5: the centring check moved to Appendix A.3.
+- New 4.6 "When is filtering alone enough?": the answers case by case, in words, with references to Appendix A.
+- New 4.7 "An illustrative simulation": the browser simulation of the presentation, run offline with a fixed seed
+  (checks/illustrative_sim.py, 1,000 data sets per case), Table 4.
+
+Abstract, Sections 2, 3, 5, 6, Appendices C and D
+- References to the moved results now point to Appendix A; RQ labels; abstract mentions the draft calculations and the
+  illustrative simulation.
+
+
+Third set of changes, 2 December 2026: definitions moved to Appendix A
+=====================================================================
+Section 4 now states the model in words, as the presentation does; the formal statements are in Appendix A.
+
+Section 4
+- 4.1 Sites and the weights matrix: unchanged (Assumption 1 stays here).
+- 4.2 The decomposition and the three tables: the per-column model and the split; exact and estimated filters and the
+  three tables in words; the generating model described in words (local parts follow one graph inside every site; each
+  column spreads with its own strength; a field part may act on a local part); the ring estimates 0.810 and 0.922.
+- 4.3 When is filtering alone enough?: the three cases in words, condition (15), Figure 3, the answers case by case.
+- 4.4 An illustrative simulation: unchanged (Table 4).
+
+Appendix A, Draft calculations, reorganised
+- A.1 The generating model (Definition 1, the graph G*, the running example)
+- A.2 The model as a spatial Durbin system (Lemma 1)
+- A.3 The three cases and the target (Definitions 2 and 3, Assumption 2)
+- A.4 The operational split (Definition 4, Lemma 2, the misspecified per-column model)
+- A.5 What a learner reads, and the two effects (pooled matrix, oracle learner, centred columns, Definition 5,
+  the direction of the calibration error with the factor 0.16)
+- A.6 Results so far; A.7 Evidence in samples so far (unchanged)
+- Every definition, assumption, lemma, proposition and example keeps its number.
+- Beyond the request: Definition 4 (filters and tables) and Assumption 2 (structure) were moved as well, so that the
+  numbers stay the same; the main text keeps their content in words.
+
+Other sections
+- 3.1: one sentence on the direction of the calibration error, in words (as in the presentation).
+- 3.5: "exactly when Gamma = 0" written as "exactly when no field part acts on a local part".
+- 1.5, 3.3, 3.5, 5.2, 5.3, 6.1, 6.4: references to the definitions now point to Appendix A.
+- 5.2, 5.3: the oracle learner and the pooled matrices explained where they are first used, with a pointer to A.5.
+
+
+Fourth change, 2 December 2026: statement on AI assistance
+==========================================================
+- New unnumbered section "Statement on AI assistance" after Section 6, before the references, listed in the contents
+  (file sections/ai_statement.tex). It names the AI models used (Claude Opus 5.5 and Claude Fable 5.2, by Anthropic;
+  GPT-6.2 Astra and GPT-6.2 Sol, by OpenAI), what they were used for (coding, writing drafts, algebraic derivations),
+  what is the author's own, and that the author is responsible for the whole content.
+
+
+Fifth change, 2 December 2026: the linear Gaussian model and the learner in the Background
+==========================================================================================
+Section 1.1 Background (Section 2 is not changed):
+- After "Both learners assume that the rows are independent draws from one distribution", the model in equations:
+  the chain A -> B -> C at one site, new equation (1); what the learner infers from the table (keeps A-B and B-C,
+  removes A-C); the general linear Gaussian model y_ij = sum over parents of beta_jk y_ik + epsilon_ij, new
+  equation (2); and the conditions that make the rows independent draws. The symbols are those of the rest of the
+  proposal (beta_jk as in Appendix A and the symbols table; the spillover equation of 1.2 keeps beta and epsilon).
+- New Figure 1: table Y -> structure learner (PC or GES) -> graph A - B - C, drawn with the same boxes as the figure
+  of the three input tables. The graph is drawn without directions, because the learner cannot orient a chain.
+  A grey label under the learner: "assumes independent rows".
+- Numbering: the figures after it move up by one (the three input tables are now Figure 3), and the equations after
+  it move up by two (the spillover equation of 1.2 is now (3)). All references in the text follow automatically.
