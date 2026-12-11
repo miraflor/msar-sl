@@ -14,7 +14,7 @@ University of the Philippines Diliman
 
 December 11, 2026
 
-### Abstract
+### Summary
 
 This research investigates how spatial dependence affects
 Gaussian structure learning and evaluates multivariate spatial
@@ -36,3 +36,18 @@ autoregressive filtering for PC and greedy equivalence search.
 
 Ongoing master's thesis research.
 The proposal contains preliminary results.
+
+## Copyright and Reuse
+
+Copyright (c) 2026 James Matthew Miraflor.
+**All rights reserved.**
+
+This repository contains preliminary materials for an
+ongoing master's thesis.
+
+Public access is provided for academic review and reference.
+Reuse of original protected materials requires the author's
+prior written consent, except as permitted by applicable
+law or GitHub's Terms of Service.
+
+See [LICENSE.md](LICENSE.md) for the complete terms.
